@@ -1,928 +1,350 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Serv TV" />
-  <title>Serv TV - عالم من الترفيه</title>
-
-  <link id="siteFavicon" rel="icon" type="image/png" href="" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
-
+  <title>لوحة تحكم الأدمن - Serv TV</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #090b10;
-      --surface: #131722;
-      --surface-2: #1c2230;
+      --card: #131722;
+      --input: #0d1018;
       --accent: #10b981;
-      --accent-2: #06b6d4;
-      --accent-violet: #8b5cf6;
-      --glass: rgba(19, 23, 34, 0.78);
-      --border: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.12);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --glow: rgba(16, 185, 129, 0.22);
+      --danger: #ef4444;
+      --success: #10b981;
     }
 
-    html[data-theme="light"] {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #e2e8f0;
-      --glass: rgba(255, 255, 255, 0.85);
-      --border: rgba(15, 23, 42, 0.1);
-      --text: #0f172a;
-      --muted: #475569;
-      --glow: rgba(16, 185, 129, 0.16);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      font-family: 'Cairo', sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
 
     body {
-      background:
-        radial-gradient(circle at 85% 8%, rgba(16, 185, 129, 0.11), transparent 36%),
-        radial-gradient(circle at 12% 35%, rgba(139, 92, 246, 0.10), transparent 38%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      padding-bottom: 124px;
-      overflow-x: hidden;
-      transition: background 0.25s ease, color 0.25s ease;
+      padding: 16px 14px 104px;
     }
 
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 140;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.25s ease;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .top-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 45;
+    .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
-      background: linear-gradient(to bottom, rgba(9, 11, 16, 0.9), rgba(9, 11, 16, 0));
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    html[data-theme="light"] .top-bar {
-      background: linear-gradient(to bottom, rgba(241, 245, 249, 0.94), rgba(241, 245, 249, 0));
-    }
+    .header h1 { font-size: 20px; font-weight: 900; }
 
-    .top-actions {
-      display: flex;
-      gap: 9px;
-      align-items: center;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .icon-btn:active,
-    .btn-watch:active,
-    .btn-circle:active,
-    .poster-card:active,
-    .cat-tile:active,
-    .live-strip-card:active {
-      transform: scale(0.96);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      font-size: 19px;
-    }
-
-    .brand-logo-wrap {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-violet));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 18px var(--glow);
-      font-size: 14px;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .brand-badge {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    .badge {
+      background: var(--accent);
       color: #061018;
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 10px;
-      font-weight: 900;
-    }
-
-    .hero {
-      position: relative;
-      height: 520px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 20px 16px 22px;
-      background-size: cover;
-      background-position: center;
-      transition: background-image 0.4s ease;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--bg) 5%, rgba(9, 11, 16, 0.35) 55%, rgba(9, 11, 16, 0.72) 100%);
-      z-index: 1;
-    }
-
-    .hero-card {
-      position: relative;
-      z-index: 2;
-      background: var(--glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 20px 18px;
-      text-align: center;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
-    }
-
-    .hero-meta {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tag-accent {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #061018;
-      font-weight: 900;
-      padding: 2px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 12px;
-    }
-
-    .hero-title {
-      font-size: 25px;
       font-weight: 900;
-      margin-bottom: 16px;
     }
 
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-watch {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #061018;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 26px;
-      font-size: 15px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 10px 24px var(--glow);
-    }
-
-    .btn-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .dots {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 14px;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.35);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .dot.active {
-      width: 24px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    }
-
-    .page { display: none; }
-    .page.active { display: block; animation: fadeSlideUp 0.28s ease; }
-    .subpage { padding: 74px 16px 20px; }
-
-    .page-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .page-title { font-size: 24px; font-weight: 900; }
-    .section { padding: 14px 16px 6px; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .section-title { font-size: 20px; font-weight: 800; }
-    .see-all { color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; }
-
-    .row-scroll {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      scrollbar-width: none;
-    }
-
-    .row-scroll::-webkit-scrollbar { display: none; }
-
-    .live-strip-card {
-      min-width: 174px;
-      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 15px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .live-pill {
-      align-self: flex-start;
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
-      border-radius: 999px;
-      padding: 2px 9px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .live-code {
-      font-size: 21px;
-      font-weight: 900;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .live-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .top10-item {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      flex-shrink: 0;
-      padding-right: 26px;
-      cursor: pointer;
-    }
-
-    .rank-num {
-      position: absolute;
-      right: -2px;
-      bottom: -10px;
-      font-size: 84px;
-      font-weight: 900;
-      line-height: 1;
-      background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent-violet) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .poster-card {
-      width: 136px;
-      height: 196px;
-      border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      cursor: pointer;
-    }
-
-    .poster-card img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .poster-overlay {
-      position: relative;
-      z-index: 2;
-      padding: 10px 8px;
-      background: linear-gradient(to top, rgba(9, 11, 16, 0.94), transparent);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .year-pill {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      z-index: 2;
-      background: rgba(9, 11, 16, 0.75);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .banner-card {
-      background: linear-gradient(135deg, var(--accent), var(--accent-violet));
-      color: #fff;
-      border-radius: 22px;
-      padding: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      cursor: pointer;
-      box-shadow: 0 14px 30px var(--glow);
-    }
-
-    .banner-card h3 { font-size: 18px; font-weight: 900; }
-    .banner-card p { font-size: 13px; opacity: 0.94; margin-top: 2px; }
-
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-    }
-
-    .cat-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .cat-tile h4 { font-size: 13px; font-weight: 800; line-height: 1.4; }
-    .cat-tile span { font-size: 12px; color: var(--muted); font-weight: 700; }
-
-    .cat-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      flex-shrink: 0;
-    }
-
-    .search-box {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 16px;
-      padding: 11px 14px;
-      font-size: 14px;
+      padding: 16px;
       margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
       outline: none;
     }
 
-    .profile-hero {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(139, 92, 246, 0.14), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
+    textarea { min-height: 70px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .profile-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .profile-brand-row { display: flex; align-items: center; gap: 12px; }
-
-    .profile-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-violet));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      font-size: 18px;
-      font-weight: 900;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .profile-logo img { width: 100%; height: 100%; object-fit: cover; }
-
-    .sync-btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #061018;
+    .btn {
       border: none;
-      border-radius: 15px;
-      padding: 11px;
+      border-radius: 12px;
+      padding: 11px 16px;
       font-size: 14px;
-      font-weight: 900;
-      margin-top: 14px;
-      cursor: pointer;
-    }
-
-    .list-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .list-item {
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .list-item:last-child { border-bottom: none; }
-
-    .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-
-    .seg-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 10px 8px;
-      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .seg-btn.active {
+    .btn-primary { background: var(--accent); color: #061018; width: 100%; margin-top: 14px; font-weight: 900; }
+    .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .upload-box {
+      background: var(--input);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 6px;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .thumb-preview {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #1a2030;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
       background: var(--accent);
       color: #061018;
       border-color: var(--accent);
+      font-weight: 800;
     }
 
-    .switch {
-      width: 44px;
-      height: 24px;
-      border-radius: 999px;
-      background: var(--surface-2);
+    .item-row {
+      background: var(--input);
       border: 1px solid var(--border);
-      position: relative;
-      cursor: pointer;
-      transition: 0.2s;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
 
-    .switch::after {
-      content: "";
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #fff;
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      transition: 0.2s;
-    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-info h4 { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-info p { font-size: 12px; color: var(--muted); }
+    .item-actions { display: flex; gap: 6px; }
 
-    .switch.on { background: var(--accent); }
-    .switch.on::after { right: 22px; }
-
-    .bottom-nav {
+    .floating-save {
       position: fixed;
       bottom: 14px;
       left: 14px;
       right: 14px;
       z-index: 60;
-      background: var(--glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      padding: 8px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 20px;
+      background: var(--success);
+      color: #061018;
+      border: none;
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 900;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
       cursor: pointer;
     }
 
-    .nav-item.active { background: var(--surface-2); color: var(--accent); }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal.open { display: flex; }
-
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      width: 100%;
-      max-width: 450px;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 18px;
-      animation: fadeSlideUp 0.22s ease;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
-    .grid-2 .poster-card { width: 100%; height: 205px; }
-
-    .support-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    .support-link {
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #061018;
-      padding: 7px 12px;
-      border-radius: 11px;
-      font-size: 12px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    video { width: 100%; border-radius: 14px; background: #000; margin-top: 12px; }
+    .status-bar { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
   </style>
 </head>
 <body>
 
-  <div class="toast" id="toast"></div>
-
-  <div class="top-bar">
-    <div class="top-actions">
-      <button class="icon-btn" onclick="openSupportModal()" title="الدعم الفني">💬</button>
-      <button class="icon-btn" onclick="openGlobalSearch()" title="بحث شامل">🔍</button>
-      <button class="icon-btn" onclick="syncContent()" title="تحديث">↻</button>
-    </div>
-    <div class="brand">
-      <div class="brand-logo-wrap" id="headerLogo">ST</div>
-      <span id="appName">Serv TV</span>
-      <span class="brand-badge" id="appBadge">SERV TV</span>
-    </div>
+  <div class="header">
+    <h1>لوحة تحكم الأدمن</h1>
+    <span class="badge">Serv TV</span>
   </div>
 
-  <div id="page-home" class="page active">
-    <div class="hero" id="heroBg">
-      <div class="hero-card">
-        <div class="hero-meta">
-          <span class="tag-accent" id="heroType">فيلم</span>
-          <span id="heroYear">2026</span>
-          <span>•</span>
-          <span id="heroLang">عربي</span>
-        </div>
-        <div class="hero-title" id="heroTitle">Serv TV</div>
-        <div class="hero-buttons">
-          <button class="btn-watch" onclick="playHero()">▶ شاهد الآن</button>
-          <button class="btn-circle" id="heroFavBtn" onclick="toggleFavorite(currentHeroItem)">+</button>
-          <button class="btn-circle" onclick="showHeroInfo()">i</button>
-        </div>
-      </div>
-      <div class="dots" id="heroDots"></div>
+  <div class="card">
+    <div class="card-title">
+      <span>1. الربط المباشر بقاعدة البيانات (GitHub API)</span>
+      <button class="btn btn-secondary btn-sm" onclick="loadFromGitHub()">جلب البيانات</button>
     </div>
-
-    <div class="section">
-      <div class="section-header">
-        <div class="section-title">بث مباشر الآن</div>
-        <div class="see-all" onclick="switchPage('live')">عرض الكل ›</div>
-      </div>
-      <div class="row-scroll" id="homeLiveStrip"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-header">
-        <div class="section-title">أفضل 10 أفلام</div>
-        <div class="see-all" onclick="openListModal('أفضل 10 أفلام', store.top_10)">عرض الكل ›</div>
-      </div>
-      <div class="row-scroll" id="homeTop10"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-header">
-        <div class="section-title">مسلسلات</div>
-        <div class="see-all" onclick="switchPage('series')">عرض الكل ›</div>
-      </div>
-      <div class="row-scroll" id="homeSeries"></div>
-    </div>
-  </div>
-
-  <div id="page-live" class="page subpage">
-    <div class="page-head">
-      <div class="page-title">البث المباشر</div>
-      <span class="tag-accent" id="liveCatBadge">0</span>
-    </div>
-    <input class="search-box" type="text" placeholder="ابحث عن تصنيف مباشر..." oninput="renderLiveCategories(this.value)" />
-    <div class="banner-card" onclick="openListModal('كل البث المباشر', store.live_channels)">
+    <div class="row-2">
       <div>
-        <h3>كل البث المباشر</h3>
-        <p id="liveSummaryText">0 قناة • 0 تصنيف</p>
+        <label>اسم المستخدم</label>
+        <input id="ghOwner" value="krkrkrkr7249-glitch" />
       </div>
-      <div style="font-size:24px;">📡</div>
-    </div>
-    <div class="section-header"><div class="section-title">التصنيفات</div></div>
-    <div class="cat-grid" id="liveCategoriesGrid"></div>
-  </div>
-
-  <div id="page-movies" class="page subpage">
-    <div class="page-head">
-      <div class="page-title">الأفلام</div>
-      <span class="tag-accent" id="movieCatBadge">0</span>
-    </div>
-    <input class="search-box" type="text" placeholder="ابحث عن تصنيف أو سنة..." oninput="renderMovieCategories(this.value)" />
-    <div class="banner-card" onclick="openListModal('كل الأفلام', allMoviesList())">
       <div>
-        <h3>كل الأفلام</h3>
-        <p id="moviesSummaryText">0 فيلم • 0 تصنيف</p>
+        <label>اسم المستودع</label>
+        <input id="ghRepo" value="My-movies-api" />
       </div>
-      <div style="font-size:24px;">🎬</div>
     </div>
-    <div class="section-header"><div class="section-title">التصنيفات</div></div>
-    <div class="cat-grid" id="movieCategoriesGrid"></div>
+    <label>GitHub Token (يُحفظ في متصفحك فقط)</label>
+    <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" onchange="saveTokenLocal()" />
+    <div class="status-bar" id="syncStatus">جاهز للتحميل والتعديل</div>
   </div>
 
-  <div id="page-series" class="page subpage">
-    <div class="page-head">
-      <div class="page-title">المسلسلات</div>
-      <span class="tag-accent" id="seriesCatBadge">0</span>
-    </div>
-    <input class="search-box" type="text" placeholder="ابحث عن تصنيف أو منصة..." oninput="renderSeriesCategories(this.value)" />
-    <div class="banner-card" onclick="openListModal('كل المسلسلات', store.series)">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openSection('settings', this)">⚙️ إعدادات التطبيق والشعارات</button>
+    <button class="tab-btn" onclick="openSection('featured', this)">⭐ السلايدر الرئيسي</button>
+    <button class="tab-btn" onclick="openSection('top_10', this)">🔥 أفضل 10</button>
+    <button class="tab-btn" onclick="openSection('series', this)">📺 المسلسلات</button>
+    <button class="tab-btn" onclick="openSection('live', this)">📡 البث المباشر</button>
+    <button class="tab-btn" onclick="openSection('export', this)">📋 JSON</button>
+  </div>
+
+  <!-- قسم إعدادات التطبيق والشعارات -->
+  <div id="sec-settings" class="card">
+    <div class="card-title">هوية التطبيق، الشعارات، وبيانات التواصل</div>
+
+    <div class="row-2">
       <div>
-        <h3>كل المسلسلات</h3>
-        <p id="seriesSummaryText">0 مسلسل • 0 تصنيف</p>
+        <label>اسم التطبيق</label>
+        <input id="cfgAppName" value="Serv TV" oninput="syncConfigFields()" />
       </div>
-      <div style="font-size:24px;">📺</div>
-    </div>
-    <div class="section-header"><div class="section-title">التصنيفات</div></div>
-    <div class="cat-grid" id="seriesCategoriesGrid"></div>
-  </div>
-
-  <div id="page-account" class="page subpage">
-    <div id="accountMainView">
-      <div class="page-title" style="margin-bottom:14px;">حسابي</div>
-      <div class="profile-hero">
-        <div class="profile-head">
-          <div class="profile-brand-row">
-            <div class="profile-logo" id="accountLogo">ST</div>
-            <div>
-              <h3 id="accTitle" style="font-size:20px;font-weight:900;">Serv TV</h3>
-              <p style="font-size:13px;color:var(--muted);">عالم من الترفيه بين يديك</p>
-            </div>
-          </div>
-          <span class="brand-badge" id="accBadge">SERV TV</span>
-        </div>
-        <button class="sync-btn" onclick="syncContent()">↻ تحديث المحتوى</button>
-        <p id="lastSyncText" style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">آخر تحديث: غير محدث بعد</p>
+      <div>
+        <label>شارة الشعار</label>
+        <input id="cfgBadge" value="SERV TV" oninput="syncConfigFields()" />
       </div>
-
-      <div class="list-group">
-        <div class="list-item" onclick="openListModal('قائمتي', prefs.favorites)">
-          <span>🤍 قائمتي</span>
-          <span id="favCountLabel">0 ›</span>
-        </div>
-        <div class="list-item" onclick="openListModal('سجل المشاهدة', prefs.history)">
-          <span>🕒 سجل المشاهدة <span class="tag-accent" id="histCountBadge" style="margin-right:6px;">0</span></span>
-          <span>›</span>
-        </div>
-        <div class="list-item" onclick="openGlobalSearch()">
-          <span>🔍 البحث</span>
-          <span>›</span>
-        </div>
-      </div>
-
-      <div class="list-group">
-        <div class="list-item" onclick="openSupportModal()">
-          <span>💬 تواصل معنا</span>
-          <span>›</span>
-        </div>
-        <div class="list-item" onclick="toggleSettingsSubpage(true)">
-          <span>⚙️ الإعدادات</span>
-          <span>›</span>
-        </div>
-      </div>
-
-      <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px;">Serv TV • جاهز للتخصيص</p>
     </div>
 
-    <div id="accountSettingsView" style="display:none;">
-      <div class="page-head">
-        <div class="page-title">الإعدادات</div>
-        <button class="icon-btn" onclick="toggleSettingsSubpage(false)">›</button>
+    <div class="upload-box">
+      <label style="margin-top:0;">🖼️ شعار التطبيق (اختر صورة من ملفات جهازك)</label>
+      <input type="file" accept="image/*" onchange="handleImageUpload(event, 'logo_url', 'logoPreview')" />
+      <div class="preview-row">
+        <img id="logoPreview" class="thumb-preview" alt="شعار التطبيق" />
+        <button class="btn btn-danger btn-sm" onclick="clearBrandingImage('logo_url', 'logoPreview')">إزالة شعار التطبيق</button>
       </div>
+    </div>
 
-      <div class="section-title" style="font-size:15px;margin-bottom:8px;">المحتوى</div>
-      <div class="list-group">
-        <div class="list-item" onclick="syncContent()"><span>🔄 تحديث القنوات والمحتوى</span><span>›</span></div>
-        <div class="list-item"><span>🕒 آخر تحديث</span><span id="settingsLastSync" style="color:var(--muted);font-size:12px;">-</span></div>
+    <div class="upload-box">
+      <label style="margin-top:0;">🌐 شعار الموقع / أيقونة التطبيق (اختر صورة من ملفات جهازك)</label>
+      <input type="file" accept="image/*" onchange="handleImageUpload(event, 'site_icon_url', 'siteIconPreview')" />
+      <div class="preview-row">
+        <img id="siteIconPreview" class="thumb-preview" alt="شعار الموقع" />
+        <button class="btn btn-danger btn-sm" onclick="clearBrandingImage('site_icon_url', 'siteIconPreview')">إزالة شعار الموقع</button>
       </div>
+    </div>
 
-      <div class="section-title" style="font-size:15px;margin-bottom:8px;">المشغّل</div>
-      <div class="list-group">
-        <div class="list-item" onclick="cycleSetting('engine', ['تلقائي', 'مباشر HLS', 'قياسي'])">
-          <span>▶️ محرّك التشغيل</span><span id="setEngine" style="color:var(--muted);">تلقائي</span>
-        </div>
-        <div class="list-item" onclick="cycleSetting('speed', ['سريع', 'فوري', 'متوازن'])">
-          <span>⚡ سرعة الفتح</span><span id="setSpeed" style="color:var(--muted);">سريع</span>
-        </div>
-        <div class="list-item" onclick="toggleSwitch('bgPlay')">
-          <span>🔊 التشغيل في الخلفية</span><div class="switch" id="sw-bgPlay"></div>
-        </div>
-        <div class="list-item" onclick="toggleSwitch('pip')">
-          <span>🖼️ صورة داخل صورة تلقائياً</span><div class="switch" id="sw-pip"></div>
-        </div>
-        <div class="list-item" onclick="toggleSwitch('autoNext')">
-          <span>⏭️ الحلقة التالية تلقائياً</span><div class="switch" id="sw-autoNext"></div>
-        </div>
+    <label>رقم واتساب الدعم</label>
+    <input id="cfgWhatsapp" value="0533715797" oninput="syncConfigFields()" />
+
+    <div class="row-2">
+      <div>
+        <label>يوزر تليجرام الدعم</label>
+        <input id="cfgTgUser" value="serv_store" oninput="syncConfigFields()" />
       </div>
-
-      <div class="section-title" style="font-size:15px;margin-bottom:8px;">المظهر</div>
-      <div class="seg-3" style="margin-bottom:14px;">
-        <button class="seg-btn" id="theme-dark" onclick="setTheme('dark')">🌙 داكن</button>
-        <button class="seg-btn" id="theme-light" onclick="setTheme('light')">☀️ فاتح</button>
-        <button class="seg-btn" id="theme-system" onclick="setTheme('system')">🌗 النظام</button>
-      </div>
-
-      <div class="section-title" style="font-size:15px;margin-bottom:8px;">البيانات</div>
-      <div class="list-group">
-        <div class="list-item" onclick="clearData('cache')"><span>🗂️ مسح التخزين المؤقت</span><span>›</span></div>
-        <div class="list-item" onclick="clearData('history')"><span>🕒 مسح سجل المشاهدة</span><span>›</span></div>
-        <div class="list-item" onclick="clearData('favorites')" style="color:#f87171;"><span>🗑️ حذف كل قائمتي</span><span>›</span></div>
+      <div>
+        <label>قناة تليجرام</label>
+        <input id="cfgTgChan" value="serv_plus1" oninput="syncConfigFields()" />
       </div>
     </div>
   </div>
 
-  <div class="bottom-nav">
-    <div class="nav-item active" id="nav-home" onclick="switchPage('home')"><span>🏠</span><span>الرئيسية</span></div>
-    <div class="nav-item" id="nav-live" onclick="switchPage('live')"><span>📡</span><span>مباشر</span></div>
-    <div class="nav-item" id="nav-movies" onclick="switchPage('movies')"><span>🎬</span><span>أفلام</span></div>
-    <div class="nav-item" id="nav-series" onclick="switchPage('series')"><span>📺</span><span>مسلسلات</span></div>
-    <div class="nav-item" id="nav-account" onclick="switchPage('account')"><span>👤</span><span>حسابي</span></div>
+  <!-- قسم إدارة المحتوى -->
+  <div id="sec-content" class="card" style="display:none;">
+    <div class="card-title">
+      <span id="sectionHeading">إدارة السلايدر الرئيسي</span>
+      <span id="itemsCount" style="font-size:12px;color:var(--muted);">0 عناصر</span>
+    </div>
+
+    <input type="hidden" id="editIndex" value="-1" />
+
+    <div class="row-2">
+      <div>
+        <label>اسم الفيلم / المسلسل / القناة</label>
+        <input id="fTitle" placeholder="مثال: اسم العمل" />
+      </div>
+      <div>
+        <label>السنة أو الجودة</label>
+        <input id="fYear" placeholder="2026 أو HD" />
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label>النوع</label>
+        <input id="fType" placeholder="فيلم / مسلسل / مباشر" />
+      </div>
+      <div>
+        <label>اللغة أو الترتيب (1-10)</label>
+        <input id="fLangOrRank" placeholder="عربي أو 1" />
+      </div>
+    </div>
+
+    <label>رابط البوستر أو الخلفية (صورة)</label>
+    <input id="fPoster" placeholder="https://..." />
+
+    <label>رابط الفيديو أو البث المباشر (.m3u8 / .mp4)</label>
+    <input id="fStream" placeholder="https://.../video.m3u8" />
+
+    <label>الوصف المختصر</label>
+    <textarea id="fDesc" placeholder="تفاصيل العمل..."></textarea>
+
+    <button class="btn btn-primary" onclick="saveItemForm()">+ إضافة / تحديث في القائمة</button>
+
+    <div id="itemsList" style="margin-top:16px;"></div>
   </div>
 
-  <div class="modal" id="modalBox" onclick="if(event.target===this) closeModal()">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 id="modalTitle" style="font-size:18px;font-weight:900;">Serv TV</h3>
-        <button class="icon-btn" onclick="closeModal()">✕</button>
-      </div>
-      <div id="modalBody" style="margin-top:12px;"></div>
+  <!-- قسم JSON -->
+  <div id="sec-export" class="card" style="display:none;">
+    <div class="card-title">
+      <span>كود JSON النهائي</span>
+      <button class="btn btn-secondary btn-sm" onclick="copyJSON()">نسخ الكود</button>
     </div>
+    <textarea id="rawJsonOutput" style="min-height:240px;direction:ltr;font-family:monospace;font-size:12px;"></textarea>
   </div>
+
+  <button class="floating-save" onclick="pushToGitHub()">💾 حفظ ونشر التعديلات لجميع المستخدمين</button>
 
   <script>
-    const API_URL = "https://raw.githubusercontent.com/krkrkrkr7249-glitch/My-movies-api/main/movies.json";
+    const DEFAULT_TOKEN = "";
+    let currentSection = "settings";
+    let fileSha = null;
 
-    let store = {
+    let db = {
       app_name: "Serv TV",
       app_badge: "SERV TV",
       logo_url: "",
       site_icon_url: "",
-      whatsapp_number: "",
-      telegram_user: "",
-      telegram_channel: "",
+      whatsapp_number: "0533715797",
+      telegram_user: "serv_store",
+      telegram_channel: "serv_plus1",
       featured: [],
       top_10: [],
       series: [],
@@ -932,435 +354,287 @@
       series_categories: []
     };
 
-    let prefs = JSON.parse(localStorage.getItem("servtv_prefs_v1") || "null") || {
-      favorites: [],
-      history: [],
-      lastSync: null,
-      theme: "dark",
-      engine: "تلقائي",
-      speed: "سريع",
-      bgPlay: false,
-      pip: true,
-      autoNext: true
-    };
+    const savedToken = localStorage.getItem("servtv_gh_token") || DEFAULT_TOKEN;
+    if (savedToken) document.getElementById("ghToken").value = savedToken;
 
-    let heroIdx = 0;
-    let currentHeroItem = null;
-
-    function savePrefs() {
-      localStorage.setItem("servtv_prefs_v1", JSON.stringify(prefs));
+    function saveTokenLocal() {
+      localStorage.setItem("servtv_gh_token", document.getElementById("ghToken").value.trim());
     }
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2000);
+    function compressImageFile(file, maxSize, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else if (h >= w && h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
-    function applyBranding() {
-      const name = store.app_name || "Serv TV";
-      const badge = store.app_badge || "SERV TV";
-      const logo = store.logo_url || "";
-      const siteIcon = store.site_icon_url || logo || "";
-
-      document.title = `${name} - عالم من الترفيه`;
-      document.getElementById("appName").textContent = name;
-      document.getElementById("appBadge").textContent = badge;
-      document.getElementById("accTitle").textContent = name;
-      document.getElementById("accBadge").textContent = badge;
-
-      const fallbackText = name.slice(0, 2).toUpperCase();
-      const logoHtml = logo
-        ? `<img src="${logo}" alt="${name}" onerror="this.parentElement.textContent='${fallbackText}'">`
-        : fallbackText;
-
-      document.getElementById("headerLogo").innerHTML = logoHtml;
-      document.getElementById("accountLogo").innerHTML = logoHtml;
-
-      if (siteIcon) {
-        document.getElementById("siteFavicon").href = siteIcon;
-        document.getElementById("appleTouchIcon").href = siteIcon;
-      }
-    }
-
-    function applyTheme() {
-      let mode = prefs.theme;
-      if (mode === "system") {
-        mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.setAttribute("data-theme", mode);
-      ["dark", "light", "system"].forEach(m => {
-        const btn = document.getElementById("theme-" + m);
-        if (btn) btn.classList.toggle("active", prefs.theme === m);
+    function handleImageUpload(event, fieldKey, previewId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 320, 0.82, function(dataUrl) {
+        db[fieldKey] = dataUrl;
+        document.getElementById(previewId).src = dataUrl;
       });
     }
 
-    function setTheme(mode) {
-      prefs.theme = mode;
-      savePrefs();
-      applyTheme();
-      showToast("تم تحديث المظهر");
+    function clearBrandingImage(fieldKey, previewId) {
+      db[fieldKey] = "";
+      document.getElementById(previewId).removeAttribute("src");
     }
 
-    function switchPage(page) {
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById("page-" + page).classList.add("active");
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-      document.getElementById("nav-" + page).classList.add("active");
+    function openSection(sec, btn) {
+      currentSection = sec;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
 
-      if (page === "live") renderLiveCategories("");
-      if (page === "movies") renderMovieCategories("");
-      if (page === "series") renderSeriesCategories("");
-      if (page === "account") {
-        toggleSettingsSubpage(false);
-        renderAccountInfo();
+      document.getElementById("sec-settings").style.display = sec === "settings" ? "block" : "none";
+      document.getElementById("sec-export").style.display = sec === "export" ? "block" : "none";
+      document.getElementById("sec-content").style.display = ["featured", "top_10", "series", "live"].includes(sec) ? "block" : "none";
+
+      if (sec === "export") {
+        document.getElementById("rawJsonOutput").value = JSON.stringify(db, null, 2);
+      } else if (["featured", "top_10", "series", "live"].includes(sec)) {
+        const titles = {
+          featured: "إدارة السلايدر الرئيسي",
+          top_10: "إدارة قائمة أفضل 10",
+          series: "إدارة المسلسلات",
+          live: "إدارة البث المباشر"
+        };
+        document.getElementById("sectionHeading").textContent = titles[sec];
+        resetForm();
+        renderItemsList();
       }
+    }
+
+    function syncConfigFields() {
+      db.app_name = document.getElementById("cfgAppName").value.trim();
+      db.app_badge = document.getElementById("cfgBadge").value.trim();
+      db.whatsapp_number = document.getElementById("cfgWhatsapp").value.trim();
+      db.telegram_user = document.getElementById("cfgTgUser").value.trim();
+      db.telegram_channel = document.getElementById("cfgTgChan").value.trim();
+    }
+
+    function fillConfigFields() {
+      document.getElementById("cfgAppName").value = db.app_name || "Serv TV";
+      document.getElementById("cfgBadge").value = db.app_badge || "SERV TV";
+      document.getElementById("cfgWhatsapp").value = db.whatsapp_number || "";
+      document.getElementById("cfgTgUser").value = db.telegram_user || "";
+      document.getElementById("cfgTgChan").value = db.telegram_channel || "";
+
+      const logoEl = document.getElementById("logoPreview");
+      const siteEl = document.getElementById("siteIconPreview");
+      if (db.logo_url) logoEl.src = db.logo_url; else logoEl.removeAttribute("src");
+      if (db.site_icon_url) siteEl.src = db.site_icon_url; else siteEl.removeAttribute("src");
+    }
+
+    function getListKey() {
+      return currentSection === "live" ? "live_channels" : currentSection;
+    }
+
+    function resetForm() {
+      document.getElementById("editIndex").value = "-1";
+      document.getElementById("fTitle").value = "";
+      document.getElementById("fYear").value = "";
+      document.getElementById("fType").value = "";
+      document.getElementById("fLangOrRank").value = "";
+      document.getElementById("fPoster").value = "";
+      document.getElementById("fStream").value = "";
+      document.getElementById("fDesc").value = "";
+    }
+
+    function saveItemForm() {
+      const title = document.getElementById("fTitle").value.trim();
+      if (!title) return alert("اكتب اسم العمل أولاً");
+
+      const key = getListKey();
+      const list = db[key] || [];
+      const editIdx = parseInt(document.getElementById("editIndex").value, 10);
+      const langOrRank = document.getElementById("fLangOrRank").value.trim();
+
+      const itemObj = {
+        id: editIdx > -1 && list[editIdx]?.id ? list[editIdx].id : Date.now(),
+        title,
+        year: document.getElementById("fYear").value.trim() || "2026",
+        type: document.getElementById("fType").value.trim() || "فيلم",
+        language: langOrRank || "عربي",
+        rank: currentSection === "top_10" ? (parseInt(langOrRank, 10) || list.length + 1) : undefined,
+        code: currentSection === "live" ? (langOrRank || "LIVE") : undefined,
+        poster_url: document.getElementById("fPoster").value.trim(),
+        backdrop_url: document.getElementById("fPoster").value.trim(),
+        stream_url: document.getElementById("fStream").value.trim(),
+        description: document.getElementById("fDesc").value.trim()
+      };
+
+      if (editIdx > -1) list[editIdx] = itemObj;
+      else list.push(itemObj);
+
+      if (currentSection === "top_10") {
+        list.sort((a, b) => (a.rank || 99) - (b.rank || 99));
+      }
+
+      db[key] = list;
+      resetForm();
+      renderItemsList();
+    }
+
+    function editItem(idx) {
+      const key = getListKey();
+      const item = (db[key] || [])[idx];
+      if (!item) return;
+      document.getElementById("editIndex").value = idx;
+      document.getElementById("fTitle").value = item.title || "";
+      document.getElementById("fYear").value = item.year || "";
+      document.getElementById("fType").value = item.type || "";
+      document.getElementById("fLangOrRank").value =
+        currentSection === "top_10" ? (item.rank || "") :
+        currentSection === "live" ? (item.code || "") : (item.language || "");
+      document.getElementById("fPoster").value = item.poster_url || item.backdrop_url || "";
+      document.getElementById("fStream").value = item.stream_url || "";
+      document.getElementById("fDesc").value = item.description || "";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function allMoviesList() {
-      return [...(store.featured || []), ...(store.top_10 || [])];
+    function moveItem(idx, dir) {
+      const key = getListKey();
+      const list = db[key] || [];
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      [list[idx], list[target]] = [list[target], list[idx]];
+      if (currentSection === "top_10") list.forEach((it, i) => it.rank = i + 1);
+      renderItemsList();
     }
 
-    function renderHome() {
-      applyBranding();
-      renderHero();
+    function deleteItem(idx) {
+      if (!confirm("هل تريد حذف هذا العنصر؟")) return;
+      const key = getListKey();
+      db[key].splice(idx, 1);
+      renderItemsList();
+    }
 
-      document.getElementById("homeLiveStrip").innerHTML = (store.live_channels || []).slice(0, 10).map(ch => `
-        <div class="live-strip-card" onclick='openPlayer(${JSON.stringify(ch.title)}, ${JSON.stringify(ch.stream_url || "")}, ${JSON.stringify(ch)})'>
-          <span class="live-pill">● مباشر</span>
-          <div class="live-code">${ch.code || "TV"}</div>
-          <div class="live-name">${ch.title}</div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);font-size:13px;">أضف قنوات مباشرة من لوحة الأدمن.</p>`;
-
-      document.getElementById("homeTop10").innerHTML = (store.top_10 || []).map((item, i) => `
-        <div class="top10-item" onclick='openPlayer(${JSON.stringify(item.title)}, ${JSON.stringify(item.stream_url || "")}, ${JSON.stringify(item)})'>
-          <div class="rank-num">${item.rank || (i + 1)}</div>
-          <div class="poster-card">
-            <img src="${item.poster_url || ""}" alt="${item.title}" onerror="this.style.display='none'">
-            <div class="poster-overlay">${item.title} (${item.year || ""})</div>
+    function renderItemsList() {
+      const key = getListKey();
+      const list = db[key] || [];
+      document.getElementById("itemsCount").textContent = `${list.length} عناصر`;
+      document.getElementById("itemsList").innerHTML = list.map((item, idx) => `
+        <div class="item-row">
+          <div class="item-info">
+            <h4>${currentSection === "top_10" ? `#${item.rank || idx + 1} - ` : ""}${item.title}</h4>
+            <p>${item.year || ""} • ${item.stream_url ? "رابط بث جاهز ✓" : "بدون رابط بث"}</p>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-secondary btn-sm" onclick="moveItem(${idx}, -1)">↑</button>
+            <button class="btn btn-secondary btn-sm" onclick="moveItem(${idx}, 1)">↓</button>
+            <button class="btn btn-secondary btn-sm" onclick="editItem(${idx})">تعديل</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteItem(${idx})">حذف</button>
           </div>
         </div>
-      `).join("") || `<p style="color:var(--muted);font-size:13px;">لا توجد عناصر في أفضل 10 بعد.</p>`;
-
-      document.getElementById("homeSeries").innerHTML = (store.series || []).map(item => `
-        <div class="poster-card" style="flex-shrink:0;" onclick='openPlayer(${JSON.stringify(item.title)}, ${JSON.stringify(item.stream_url || "")}, ${JSON.stringify(item)})'>
-          ${item.year ? `<span class="year-pill">${item.year}</span>` : ""}
-          <img src="${item.poster_url || ""}" alt="${item.title}" onerror="this.style.display='none'">
-          <div class="poster-overlay">${item.title}</div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);font-size:13px;">لا توجد مسلسلات مضافة بعد.</p>`;
+      `).join("");
     }
 
-    function renderHero() {
-      const list = store.featured || [];
-      currentHeroItem = list[heroIdx] || list[0] || {
-        title: store.app_name || "Serv TV",
-        type: "منصة",
-        year: "2026",
-        language: "عربي",
-        description: "أضف المحتوى والشعارات من لوحة الأدمن لتظهر هنا."
-      };
+    async function loadFromGitHub() {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const token = document.getElementById("ghToken").value.trim();
+      const status = document.getElementById("syncStatus");
 
-      document.getElementById("heroTitle").textContent = currentHeroItem.title;
-      document.getElementById("heroType").textContent = currentHeroItem.type || "فيلم";
-      document.getElementById("heroYear").textContent = currentHeroItem.year || "2026";
-      document.getElementById("heroLang").textContent = currentHeroItem.language || "عربي";
-
-      if (currentHeroItem.backdrop_url) {
-        document.getElementById("heroBg").style.backgroundImage = `url('${currentHeroItem.backdrop_url}')`;
-      } else {
-        document.getElementById("heroBg").style.backgroundImage = "none";
-      }
-
-      const exists = prefs.favorites.some(f => f.title === currentHeroItem.title);
-      document.getElementById("heroFavBtn").textContent = exists ? "✓" : "+";
-
-      document.getElementById("heroDots").innerHTML = list.map((_, idx) =>
-        `<span class="dot ${idx === heroIdx ? "active" : ""}" onclick="heroIdx=${idx};renderHero();"></span>`
-      ).join("");
-    }
-
-    function toggleFavorite(item) {
-      if (!item || !item.title) return;
-      const idx = prefs.favorites.findIndex(f => f.title === item.title);
-      if (idx > -1) {
-        prefs.favorites.splice(idx, 1);
-        showToast("أزيل من قائمتي");
-      } else {
-        prefs.favorites.push(item);
-        showToast("أضيف إلى قائمتي");
-      }
-      savePrefs();
-      renderHero();
-      renderAccountInfo();
-    }
-
-    function addToHistory(item) {
-      if (!item || !item.title) return;
-      prefs.history = [item, ...prefs.history.filter(h => h.title !== item.title)].slice(0, 30);
-      savePrefs();
-      renderAccountInfo();
-    }
-
-    function renderLiveCategories(q) {
-      const term = (q || "").trim().toLowerCase();
-      const cats = (store.live_categories || []).filter(c => (c.name || "").toLowerCase().includes(term));
-      const totalCh = (store.live_channels || []).length;
-      const totalCats = (store.live_categories || []).length;
-      document.getElementById("liveCatBadge").textContent = totalCats;
-      document.getElementById("liveSummaryText").textContent = `${totalCh.toLocaleString()} قناة • ${totalCats.toLocaleString()} تصنيف`;
-      document.getElementById("liveCategoriesGrid").innerHTML = cats.map(c => `
-        <div class="cat-tile" onclick='openListModal(${JSON.stringify(c.name)}, ${JSON.stringify(c.items || [])})'>
-          <div><h4>${c.name}</h4><span>${(c.items || []).length || c.count || 0}</span></div>
-          <div class="cat-icon">📡</div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد تصنيفات بعد.</p>`;
-    }
-
-    function renderMovieCategories(q) {
-      const term = (q || "").trim().toLowerCase();
-      const cats = (store.movie_categories || []).filter(c => (c.name || "").toLowerCase().includes(term));
-      const totalM = allMoviesList().length;
-      const totalCats = (store.movie_categories || []).length;
-      document.getElementById("movieCatBadge").textContent = totalCats;
-      document.getElementById("moviesSummaryText").textContent = `${totalM.toLocaleString()} فيلم • ${totalCats.toLocaleString()} تصنيف`;
-      document.getElementById("movieCategoriesGrid").innerHTML = cats.map(c => `
-        <div class="cat-tile" onclick='openListModal(${JSON.stringify(c.name)}, ${JSON.stringify(c.items || [])})'>
-          <div><h4>${c.name}</h4><span>${(c.items || []).length || c.count || 0}</span></div>
-          <div class="cat-icon">🎬</div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد تصنيفات أفلام بعد.</p>`;
-    }
-
-    function renderSeriesCategories(q) {
-      const term = (q || "").trim().toLowerCase();
-      const cats = (store.series_categories || []).filter(c => (c.name || "").toLowerCase().includes(term));
-      const totalS = (store.series || []).length;
-      const totalCats = (store.series_categories || []).length;
-      document.getElementById("seriesCatBadge").textContent = totalCats;
-      document.getElementById("seriesSummaryText").textContent = `${totalS.toLocaleString()} مسلسل • ${totalCats.toLocaleString()} تصنيف`;
-      document.getElementById("seriesCategoriesGrid").innerHTML = cats.map(c => `
-        <div class="cat-tile" onclick='openListModal(${JSON.stringify(c.name)}, ${JSON.stringify(c.items || [])})'>
-          <div><h4>${c.name}</h4><span>${(c.items || []).length || c.count || 0}</span></div>
-          <div class="cat-icon">📺</div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد تصنيفات مسلسلات بعد.</p>`;
-    }
-
-    function renderAccountInfo() {
-      applyBranding();
-      const txt = prefs.lastSync || "لم يتم التحديث بعد";
-      document.getElementById("lastSyncText").textContent = "آخر تحديث: " + txt;
-      document.getElementById("settingsLastSync").textContent = txt;
-      document.getElementById("favCountLabel").textContent = `${prefs.favorites.length} ›`;
-      document.getElementById("histCountBadge").textContent = prefs.history.length;
-      document.getElementById("setEngine").textContent = prefs.engine;
-      document.getElementById("setSpeed").textContent = prefs.speed;
-      ["bgPlay", "pip", "autoNext"].forEach(k => {
-        const sw = document.getElementById("sw-" + k);
-        if (sw) sw.classList.toggle("on", !!prefs[k]);
-      });
-    }
-
-    function toggleSettingsSubpage(show) {
-      document.getElementById("accountMainView").style.display = show ? "none" : "block";
-      document.getElementById("accountSettingsView").style.display = show ? "block" : "none";
-      renderAccountInfo();
-    }
-
-    function cycleSetting(key, options) {
-      const i = options.indexOf(prefs[key]);
-      prefs[key] = options[(i + 1) % options.length];
-      savePrefs();
-      renderAccountInfo();
-      showToast("تم التحديث");
-    }
-
-    function toggleSwitch(key) {
-      prefs[key] = !prefs[key];
-      savePrefs();
-      renderAccountInfo();
-      showToast("تم حفظ الإعداد");
-    }
-
-    function clearData(type) {
-      if (type === "history") prefs.history = [];
-      if (type === "favorites") prefs.favorites = [];
-      if (type === "cache") showToast("تم مسح التخزين المؤقت");
-      savePrefs();
-      renderAccountInfo();
-      renderHero();
-      if (type !== "cache") showToast("تم المسح بنجاح");
-    }
-
-    function playHero() {
-      openPlayer(currentHeroItem.title, currentHeroItem.stream_url, currentHeroItem);
-    }
-
-    function showHeroInfo() {
-      document.getElementById("modalTitle").textContent = currentHeroItem.title || "تفاصيل";
-      document.getElementById("modalBody").innerHTML = `
-        <p style="color:var(--muted);font-size:14px;line-height:1.8;">${currentHeroItem.description || "لا يوجد وصف متاح حالياً."}</p>
-        <p style="margin-top:10px;font-size:13px;">النوع: ${currentHeroItem.type || "-"} • السنة: ${currentHeroItem.year || "-"} • اللغة: ${currentHeroItem.language || "-"}</p>
-      `;
-      document.getElementById("modalBox").classList.add("open");
-    }
-
-    function openPlayer(title, url, metaObj) {
-      addToHistory(metaObj || { title, stream_url: url });
-      document.getElementById("modalTitle").textContent = title || "Serv TV";
-      document.getElementById("modalBody").innerHTML = url
-        ? `<p style="color:var(--muted);font-size:13px;">المحرّك: ${prefs.engine}</p><video controls autoplay playsinline src="${url}"></video>`
-        : `<p style="color:var(--accent);font-size:14px;">لا يوجد رابط بث مضاف لهذا العنصر حالياً.</p>`;
-      document.getElementById("modalBox").classList.add("open");
-    }
-
-    function openListModal(title, items = []) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = items.length
-        ? `<div class="grid-2">${items.map(it => `
-            <div class="poster-card" onclick='closeModal();openPlayer(${JSON.stringify(it.title)}, ${JSON.stringify(it.stream_url || "")}, ${JSON.stringify(it)})'>
-              ${it.year ? `<span class="year-pill">${it.year}</span>` : ""}
-              <img src="${it.poster_url || it.backdrop_url || ""}" alt="${it.title}" onerror="this.style.display='none'">
-              <div class="poster-overlay">${it.title}</div>
-            </div>
-          `).join("")}</div>`
-        : `<p style="color:var(--muted);text-align:center;">القائمة فارغة حالياً.</p>`;
-      document.getElementById("modalBox").classList.add("open");
-    }
-
-    function openGlobalSearch() {
-      const pool = [
-        ...(store.featured || []),
-        ...(store.top_10 || []),
-        ...(store.series || []),
-        ...(store.live_channels || [])
-      ];
-      document.getElementById("modalTitle").textContent = `البحث في ${store.app_name || "Serv TV"}`;
-      document.getElementById("modalBody").innerHTML = `
-        <input class="search-box" type="text" placeholder="اكتب اسم فيلم أو مسلسل أو قناة..." oninput="runModalSearch(this.value)" />
-        <div id="modalSearchGrid" class="grid-2"></div>
-      `;
-      window._searchPool = pool;
-      document.getElementById("modalBox").classList.add("open");
-      runModalSearch("");
-    }
-
-    function runModalSearch(q) {
-      const term = (q || "").trim().toLowerCase();
-      const res = (window._searchPool || []).filter(i => (i.title || "").toLowerCase().includes(term)).slice(0, 30);
-      document.getElementById("modalSearchGrid").innerHTML = res.length
-        ? res.map(it => `
-            <div class="poster-card" onclick='closeModal();openPlayer(${JSON.stringify(it.title)}, ${JSON.stringify(it.stream_url || "")}, ${JSON.stringify(it)})'>
-              <img src="${it.poster_url || it.backdrop_url || ""}" alt="${it.title}" onerror="this.style.display='none'">
-              <div class="poster-overlay">${it.title}</div>
-            </div>
-          `).join("")
-        : `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد نتائج.</p>`;
-    }
-
-    function copyValue(val, label) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(() => showToast(`تم نسخ ${label}`));
-      } else {
-        showToast(val);
+      status.textContent = "جاري جلب البيانات من GitHub...";
+      try {
+        const headers = token ? { Authorization: `token ${token}` } : {};
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/movies.json`, { headers });
+        if (!res.ok) throw new Error("تعذر قراءة الملف");
+        const data = await res.json();
+        fileSha = data.sha;
+        const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
+        db = { ...db, ...JSON.parse(decoded) };
+        fillConfigFields();
+        if (["featured", "top_10", "series", "live"].includes(currentSection)) renderItemsList();
+        status.textContent = "تم جلب أحدث بيانات Serv TV بنجاح ✓";
+      } catch (e) {
+        fillConfigFields();
+        status.textContent = "تعذر الجلب التلقائي — تأكد من اسم المستودع أو التوكن";
       }
     }
 
-    function openSupportModal() {
-      const waRaw = (store.whatsapp_number || "").replace(/\D/g, "");
-      const waLinkNum = waRaw ? (waRaw.startsWith("0") ? "966" + waRaw.slice(1) : waRaw) : "";
-      const waDisplay = waRaw ? (waRaw.startsWith("966") ? "0" + waRaw.slice(3) : waRaw) : "";
-      const tgUser = (store.telegram_user || "").replace(/^@/, "");
-      const tgChan = (store.telegram_channel || "").replace(/^@/, "");
+    async function pushToGitHub() {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const token = document.getElementById("ghToken").value.trim();
+      const status = document.getElementById("syncStatus");
 
-      const cards = [];
-      if (waLinkNum) {
-        cards.push(`
-          <div class="support-card">
-            <div>
-              <div style="font-size:13px;font-weight:800;">💬 واتساب الدعم</div>
-              <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:right;">${waDisplay}</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-circle" style="width:34px;height:34px;font-size:12px;" onclick="copyValue('${waDisplay}', 'رقم الواتساب')">نسخ</button>
-              <a class="support-link" href="https://wa.me/${waLinkNum}" target="_blank">فتح</a>
-            </div>
-          </div>
-        `);
-      }
-      if (tgUser) {
-        cards.push(`
-          <div class="support-card">
-            <div>
-              <div style="font-size:13px;font-weight:800;">✈️ تليجرام الدعم</div>
-              <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:right;">@${tgUser}</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-circle" style="width:34px;height:34px;font-size:12px;" onclick="copyValue('@${tgUser}', 'يوزر التليجرام')">نسخ</button>
-              <a class="support-link" href="https://t.me/${tgUser}" target="_blank">فتح</a>
-            </div>
-          </div>
-        `);
-      }
-      if (tgChan) {
-        cards.push(`
-          <div class="support-card">
-            <div>
-              <div style="font-size:13px;font-weight:800;">📢 قناة التليجرام</div>
-              <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:right;">@${tgChan}</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn-circle" style="width:34px;height:34px;font-size:12px;" onclick="copyValue('@${tgChan}', 'قناة التليجرام')">نسخ</button>
-              <a class="support-link" href="https://t.me/${tgChan}" target="_blank">فتح</a>
-            </div>
-          </div>
-        `);
+      if (!token) {
+        alert("ضع GitHub Token أولاً في الخانة بالأعلى.");
+        return;
       }
 
-      document.getElementById("modalTitle").textContent = "تواصل معنا";
-      document.getElementById("modalBody").innerHTML = cards.length
-        ? `<p style="color:var(--muted);font-size:13px;text-align:center;margin-bottom:14px;">للدعم الفني والاشتراكات عبر ${store.app_name || "Serv TV"}</p>${cards.join("")}`
-        : `<p style="color:var(--muted);font-size:13px;text-align:center;">أضف بيانات التواصل من لوحة الأدمن.</p>`;
-      document.getElementById("modalBox").classList.add("open");
-    }
+      syncConfigFields();
+      status.textContent = "جاري حفظ ونشر التعديلات...";
 
-    function closeModal() {
-      document.getElementById("modalBody").innerHTML = "";
-      document.getElementById("modalBox").classList.remove("open");
-    }
+      try {
+        if (!fileSha) {
+          const check = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/movies.json`, {
+            headers: { Authorization: `token ${token}` }
+          });
+          if (check.ok) {
+            const info = await check.json();
+            fileSha = info.sha;
+          }
+        }
 
-    function syncContent() {
-      showToast("جاري تحديث المحتوى...");
-      fetch(`${API_URL}?t=${Date.now()}`)
-        .then(r => {
-          if (!r.ok) throw new Error("fetch failed");
-          return r.json();
-        })
-        .then(data => {
-          store = { ...store, ...data };
-          prefs.lastSync = new Date().toLocaleString("en-US");
-          savePrefs();
-          renderHome();
-          renderAccountInfo();
-          showToast("تم التحديث بنجاح");
-        })
-        .catch(() => {
-          prefs.lastSync = new Date().toLocaleString("en-US");
-          savePrefs();
-          renderHome();
-          renderAccountInfo();
-          showToast("تعذر جلب البيانات من المصدر");
+        const jsonStr = JSON.stringify(db, null, 2);
+        const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/movies.json`, {
+          method: "PUT",
+          headers: {
+            Authorization: `token ${token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Update Serv TV branding and content",
+            content: encoded,
+            sha: fileSha || undefined
+          })
         });
+
+        if (!res.ok) throw new Error("فشل الحفظ");
+        const result = await res.json();
+        fileSha = result.content.sha;
+        status.textContent = "تم الحفظ والنشر لجميع المستخدمين بنجاح ✓";
+        alert("تم حفظ ونشر التعديلات بنجاح! ستظهر الصورة والتحديثات لكل المستخدمين.");
+      } catch (err) {
+        status.textContent = "حدث خطأ أثناء الحفظ — تأكد أن التوكن يملك صلاحية repo";
+        alert("فشل الحفظ التلقائي، تأكد من صلاحية التوكن.");
+      }
     }
 
-    applyTheme();
-    renderHome();
-    renderAccountInfo();
-    syncContent();
+    function copyJSON() {
+      const box = document.getElementById("rawJsonOutput");
+      box.select();
+      document.execCommand("copy");
+      alert("تم نسخ كود JSON بنجاح!");
+    }
+
+    fillConfigFields();
+    loadFromGitHub();
   </script>
 </body>
 </html>
