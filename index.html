@@ -20,20 +20,22 @@
       --accent: #10b981;
       --accent-2: #06b6d4;
       --accent-violet: #8b5cf6;
-      --glass: rgba(16, 20, 31, 0.84);
+      --glass: rgba(16, 20, 31, 0.86);
       --border: rgba(255, 255, 255, 0.11);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --glow: rgba(16, 185, 129, 0.24);
+      --glow: rgba(16, 185, 129, 0.22);
       --safe-top: env(safe-area-inset-top, 47px);
       --safe-bottom: env(safe-area-inset-bottom, 20px);
+      --safe-left: env(safe-area-inset-left, 16px);
+      --safe-right: env(safe-area-inset-right, 16px);
     }
 
     html[data-theme="amoled"] {
       --bg: #000000;
       --surface: #0a0c10;
       --surface-2: #131720;
-      --glass: rgba(8, 10, 14, 0.9);
+      --glass: rgba(8, 10, 14, 0.92);
       --border: rgba(255, 255, 255, 0.13);
       --text: #ffffff;
       --muted: #94a3b8;
@@ -43,11 +45,10 @@
       --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-2: #e2e8f0;
-      --glass: rgba(255, 255, 255, 0.9);
+      --glass: rgba(255, 255, 255, 0.92);
       --border: rgba(15, 23, 42, 0.1);
       --text: #0f172a;
       --muted: #475569;
-      --glow: rgba(16, 185, 129, 0.16);
     }
 
     * {
@@ -59,15 +60,35 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 85% 4%, rgba(16, 185, 129, 0.09), transparent 34%),
+        radial-gradient(circle at 12% 32%, rgba(139, 92, 246, 0.08), transparent 38%),
+        var(--bg);
       color: var(--text);
       padding-bottom: calc(var(--safe-bottom) + 110px);
       overflow-x: hidden;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
+    svg.ic {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    svg.ic-sm { width: 15px; height: 15px; }
+    svg.ic-lg { width: 22px; height: 22px; }
+    svg.ic-fill { fill: currentColor; stroke: none; }
+
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -80,28 +101,34 @@
       100% { transform: translateX(100%); }
     }
 
+    .spinning svg { animation: spin 0.8s linear infinite; }
+
     .toast {
       position: fixed;
       top: calc(var(--safe-top) + 64px);
       left: 50%;
       transform: translateX(-50%) translateY(-16px);
-      background: rgba(24, 24, 28, 0.95);
+      background: rgba(22, 24, 32, 0.96);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 8px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 800;
-      z-index: 450;
+      z-index: 600;
       opacity: 0;
       pointer-events: none;
       transition: 0.25s ease;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* الشريط العلوي */
     .top-bar {
       position: fixed;
       top: 0;
@@ -111,12 +138,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: calc(var(--safe-top) + 10px) 16px 12px;
-      background: linear-gradient(to bottom, rgba(8, 10, 15, 0.96) 60%, rgba(8, 10, 15, 0));
+      padding: calc(var(--safe-top) + 8px) max(16px, var(--safe-right)) 12px max(16px, var(--safe-left));
+      background: linear-gradient(to bottom, rgba(8, 10, 15, 0.96) 62%, rgba(8, 10, 15, 0));
     }
 
     html[data-theme="light"] .top-bar {
-      background: linear-gradient(to bottom, rgba(241, 245, 249, 0.96) 60%, rgba(241, 245, 249, 0));
+      background: linear-gradient(to bottom, rgba(241, 245, 249, 0.96) 62%, rgba(241, 245, 249, 0));
     }
 
     .top-actions { display: flex; gap: 8px; align-items: center; }
@@ -126,16 +153,15 @@
       height: 38px;
       border-radius: 50%;
       background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .icon-btn:active,
@@ -146,8 +172,9 @@
     .live-strip-card:active,
     .pill-btn:active,
     .kd-play-btn:active,
-    .kd-fav-btn:active {
-      transform: scale(0.96);
+    .kd-fav-btn:active,
+    .p-circle-btn:active {
+      transform: scale(0.95);
     }
 
     .server-dot {
@@ -158,7 +185,7 @@
       box-shadow: 0 0 8px var(--accent);
     }
 
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 19px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 18px; }
 
     .brand-logo-wrap {
       width: 34px;
@@ -170,7 +197,7 @@
       justify-content: center;
       overflow: hidden;
       border: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       color: #fff;
     }
@@ -205,14 +232,15 @@
 
     .notice-bar span { display: inline-block; animation: marquee 16s linear infinite; }
 
+    /* الواجهة الرئيسية */
     .hero {
       position: relative;
-      height: calc(520px + var(--safe-top));
+      height: calc(515px + var(--safe-top));
       width: 100%;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: calc(var(--safe-top) + 64px) 16px 22px;
+      padding: calc(var(--safe-top) + 64px) 16px 20px;
       background-size: cover;
       background-position: center;
       transition: background-image 0.5s ease;
@@ -262,14 +290,14 @@
     .tag-4k {
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       font-weight: 900;
       padding: 1px 8px;
       border-radius: 7px;
       font-size: 10px;
     }
 
-    .hero-title { font-size: 24px; font-weight: 900; margin-bottom: 16px; }
+    .hero-title { font-size: 23px; font-weight: 900; margin-bottom: 16px; }
     .hero-buttons { display: flex; justify-content: center; align-items: center; gap: 10px; }
 
     .btn-watch {
@@ -277,10 +305,10 @@
       color: #090b10;
       border: none;
       border-radius: 999px;
-      padding: 10px 26px;
+      padding: 10px 24px;
       font-size: 14px;
       font-weight: 900;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
       cursor: pointer;
@@ -293,8 +321,6 @@
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 16px;
-      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -322,15 +348,15 @@
     .dot.active { width: 24px; background: #ffffff; }
 
     .page { display: none; }
-    .page.active { display: block; animation: fadeSlideUp 0.28s ease; }
+    .page.active { display: block; animation: fadeSlideUp 0.25s ease; }
     .subpage { padding: calc(var(--safe-top) + 66px) 16px 20px; }
 
     .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .page-title { font-size: 24px; font-weight: 900; }
     .section { padding: 14px 16px 6px; }
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .section-title { font-size: 19px; font-weight: 800; }
-    .see-all { color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .section-title { font-size: 18px; font-weight: 800; }
+    .see-all { color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
 
     .filter-pills {
       display: flex;
@@ -351,6 +377,9 @@
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .pill-btn.active { background: #ffffff; color: #061018; border-color: #ffffff; }
@@ -385,9 +414,12 @@
       padding: 2px 9px;
       font-size: 11px;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .live-code { font-size: 20px; font-weight: 900; color: #fff; }
+    .live-code { font-size: 19px; font-weight: 900; color: var(--text); }
 
     .live-name {
       font-size: 13px;
@@ -411,11 +443,11 @@
       position: absolute;
       right: -2px;
       bottom: -10px;
-      font-size: 84px;
+      font-size: 82px;
       font-weight: 900;
       line-height: 1;
       color: rgba(255, 255, 255, 0.85);
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
       z-index: 3;
       pointer-events: none;
     }
@@ -432,6 +464,7 @@
       flex-direction: column;
       justify-content: flex-end;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
 
     .poster-card img {
@@ -445,12 +478,13 @@
     .poster-overlay {
       position: relative;
       z-index: 2;
-      padding: 10px 8px;
-      background: linear-gradient(to top, rgba(8, 10, 15, 0.96), transparent);
+      padding: 12px 8px 9px;
+      background: linear-gradient(to top, rgba(8, 10, 15, 0.96) 25%, transparent);
       color: #fff;
       font-size: 12px;
       font-weight: 700;
       text-align: center;
+      line-height: 1.35;
     }
 
     .progress-track { position: relative; z-index: 3; height: 4px; background: rgba(255, 255, 255, 0.2); width: 100%; }
@@ -462,6 +496,7 @@
       left: 8px;
       z-index: 2;
       background: rgba(8, 10, 15, 0.78);
+      backdrop-filter: blur(6px);
       color: #fff;
       padding: 2px 8px;
       border-radius: 999px;
@@ -498,6 +533,17 @@
     .banner-card h3 { font-size: 18px; font-weight: 900; }
     .banner-card p { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
+    .banner-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
     .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
 
     .cat-tile {
@@ -520,10 +566,10 @@
       height: 38px;
       border-radius: 12px;
       background: var(--surface-2);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
       flex-shrink: 0;
     }
 
@@ -539,6 +585,7 @@
       outline: none;
     }
 
+    /* صفحة تفاصيل الفيلم / المسلسل */
     .details-screen {
       position: fixed;
       inset: 0;
@@ -549,7 +596,7 @@
       padding-bottom: calc(var(--safe-bottom) + 100px);
     }
 
-    .details-screen.open { display: block; animation: fadeSlideUp 0.24s ease; }
+    .details-screen.open { display: block; animation: fadeSlideUp 0.22s ease; }
 
     .details-backdrop {
       position: absolute;
@@ -580,7 +627,7 @@
       padding: calc(var(--safe-top) + 12px) 18px 20px;
     }
 
-    .details-top-nav { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+    .details-top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
 
     .details-back-btn {
       width: 42px;
@@ -590,8 +637,6 @@
       backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
-      font-size: 18px;
-      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -603,7 +648,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-top: 90px;
+      margin-top: 75px;
       margin-bottom: 20px;
     }
 
@@ -621,10 +666,10 @@
     .details-info-col { flex: 1; text-align: right; }
 
     .details-title {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 900;
       color: #fff;
-      line-height: 1.25;
+      line-height: 1.28;
       margin-bottom: 10px;
     }
 
@@ -682,6 +727,7 @@
 
     .details-desc { font-size: 13px; color: #cbd5e1; line-height: 1.8; margin-bottom: 22px; }
 
+    /* مشغل ملء الشاشة المتوافق مع Dynamic Island في الآيفون 15 برو */
     .player-overlay {
       position: fixed;
       inset: 0;
@@ -702,12 +748,14 @@
       align-items: center;
       justify-content: center;
       background: #000;
+      z-index: 1;
     }
 
     .player-video-stage video { width: 100%; height: 100%; object-fit: contain; background: #000; }
     .player-video-stage.fill-mode video { object-fit: cover; }
     .player-video-stage iframe { width: 100%; height: 100%; border: none; }
 
+    /* في وضع Iframe نُبقي شريط الأدوات العلوي والسفلي عائماً بدون حجب النقرات عن منتصف الفيديو */
     .player-hud {
       position: relative;
       z-index: 5;
@@ -715,44 +763,57 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(var(--safe-top) + 10px) 18px calc(var(--safe-bottom) + 14px);
-      background: linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, transparent 28%, transparent 72%, rgba(0,0,0,0.78) 100%);
+      padding:
+        max(16px, calc(var(--safe-top) + 8px))
+        max(22px, calc(var(--safe-right) + 12px))
+        max(16px, calc(var(--safe-bottom) + 10px))
+        max(22px, calc(var(--safe-left) + 12px));
+      background: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, transparent 22%, transparent 78%, rgba(0,0,0,0.78) 100%);
       transition: opacity 0.25s ease;
     }
 
+    .player-hud.embed-mode {
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, transparent 18%, transparent 84%, rgba(0,0,0,0.72) 100%);
+    }
+
+    .player-hud.embed-mode .player-top-bar,
+    .player-hud.embed-mode .player-bottom-bar {
+      pointer-events: auto;
+    }
+
     .player-hud.hidden-hud { opacity: 0; pointer-events: none; }
-    .player-top-bar { display: flex; justify-content: space-between; align-items: flex-start; }
-    .player-left-tools { display: flex; gap: 10px; align-items: center; }
+    .player-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .player-left-tools { display: flex; gap: 9px; align-items: center; }
 
     .p-circle-btn {
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: rgba(38, 38, 42, 0.78);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(34, 36, 42, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
-      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .player-title-box { display: flex; align-items: center; gap: 12px; text-align: right; }
-    .player-title-box h4 { font-size: 16px; font-weight: 900; color: #fff; }
+    .player-title-box { display: flex; align-items: center; gap: 12px; text-align: right; max-width: 55%; }
+    .player-title-box h4 { font-size: 15px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .player-title-box p { font-size: 11px; color: #94a3b8; font-weight: 700; }
 
     .player-center-controls { display: flex; align-items: center; justify-content: center; gap: 44px; }
 
     .p-center-btn {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: rgba(38, 38, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(34, 36, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
-      font-size: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -760,24 +821,25 @@
     }
 
     .p-spinner {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border: 3px solid rgba(255, 255, 255, 0.25);
       border-top-color: #fff;
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
 
-    .player-bottom-bar { display: flex; flex-direction: column; gap: 12px; }
+    .player-bottom-bar { display: flex; flex-direction: column; gap: 10px; }
     .p-seek-row { display: flex; align-items: center; gap: 10px; direction: ltr; }
     .p-seek-row input[type="range"] { flex: 1; accent-color: #ffffff; height: 4px; }
     .p-time-txt { font-size: 11px; color: #cbd5e1; font-weight: 700; min-width: 42px; }
-    .p-bottom-actions { display: flex; justify-content: space-between; align-items: center; }
+    .p-bottom-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     .p-pill-btn {
-      background: rgba(38, 38, 42, 0.82);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(34, 36, 42, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       border-radius: 999px;
       padding: 8px 16px;
@@ -789,30 +851,32 @@
       cursor: pointer;
     }
 
+    /* قائمة إعدادات المشغل بعيدة عن الكاميرا والحواف */
     .p-settings-popover {
       position: absolute;
-      top: calc(var(--safe-top) + 60px);
-      left: 18px;
-      width: 245px;
-      background: rgba(30, 30, 34, 0.94);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      top: max(66px, calc(var(--safe-top) + 56px));
+      left: max(22px, calc(var(--safe-left) + 12px));
+      width: 250px;
+      background: rgba(28, 30, 36, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 22px;
       padding: 8px;
-      z-index: 20;
+      z-index: 25;
       display: none;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
     }
 
     .p-settings-popover.open { display: block; animation: fadeSlideUp 0.18s ease; }
 
     .p-pop-item {
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       border-radius: 14px;
       cursor: pointer;
@@ -823,11 +887,15 @@
     .p-audio-sheet {
       position: absolute;
       inset: 0;
-      background: rgba(14, 14, 16, 0.96);
-      z-index: 25;
+      background: rgba(14, 14, 16, 0.97);
+      z-index: 30;
       display: none;
       flex-direction: column;
-      padding: calc(var(--safe-top) + 14px) 20px calc(var(--safe-bottom) + 20px);
+      padding:
+        max(18px, calc(var(--safe-top) + 12px))
+        max(24px, calc(var(--safe-right) + 14px))
+        max(20px, calc(var(--safe-bottom) + 14px))
+        max(24px, calc(var(--safe-left) + 14px));
       overflow-y: auto;
     }
 
@@ -858,22 +926,22 @@
 
     .unlock-float-btn {
       position: absolute;
-      top: calc(var(--safe-top) + 14px);
-      left: 18px;
-      z-index: 30;
+      top: max(18px, calc(var(--safe-top) + 10px));
+      left: max(22px, calc(var(--safe-left) + 12px));
+      z-index: 35;
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.3);
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
       cursor: pointer;
     }
 
+    /* حسابي */
     .profile-hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -914,6 +982,10 @@
       font-weight: 900;
       margin-top: 14px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .list-group {
@@ -936,6 +1008,8 @@
     }
     .list-item:last-child { border-bottom: none; }
 
+    .list-item-lead { display: inline-flex; align-items: center; gap: 10px; }
+
     .seg-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
     .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 
@@ -948,6 +1022,10 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     .seg-btn.active { background: #ffffff; color: #061018; border-color: #ffffff; }
@@ -974,11 +1052,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       color: var(--muted);
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 20px;
       cursor: pointer;
     }
@@ -988,7 +1066,7 @@
     .modal {
       position: fixed;
       inset: 0;
-      z-index: 350;
+      z-index: 450;
       background: rgba(0, 0, 0, 0.90);
       backdrop-filter: blur(12px);
       display: none;
@@ -1008,7 +1086,7 @@
       max-height: 88vh;
       overflow-y: auto;
       padding: 18px;
-      animation: fadeSlideUp 0.24s ease;
+      animation: fadeSlideUp 0.22s ease;
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
@@ -1040,7 +1118,7 @@
     .lock-screen {
       position: fixed;
       inset: 0;
-      z-index: 400;
+      z-index: 500;
       background: var(--bg);
       display: none;
       flex-direction: column;
@@ -1055,32 +1133,41 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- شاشة قفل الاشتراك عند تفعيلها من الأدمن -->
+  <!-- شاشة قفل الاشتراك -->
   <div class="lock-screen" id="activationScreen">
     <div class="brand-logo-wrap" style="width:68px;height:68px;font-size:24px;margin-bottom:14px;" id="lockLogo">ST</div>
     <h2 style="font-size:22px;font-weight:900;margin-bottom:6px;">تفعيل اشتراك <span id="lockAppName">ServTV</span></h2>
     <p style="font-size:13px;color:var(--muted);max-width:320px;margin-bottom:18px;">أدخل كود التفعيل الخاص بك لفتح جميع القنوات والأفلام والمسلسلات.</p>
     <input id="actCodeInput" class="search-box" style="max-width:320px;text-align:center;font-weight:900;letter-spacing:2px;" placeholder="SERV-XXXXXX" dir="ltr" />
-    <button class="btn-watch" style="width:100%;max-width:320px;justify-content:center;padding:12px;" onclick="verifyActivationCode()">🔓 تفعيل التطبيق الآن</button>
-    <button class="pill-btn" style="margin-top:14px;" onclick="openSupportModal()">💬 طلب كود اشتراك من الدعم</button>
+    <button class="btn-watch" style="width:100%;max-width:320px;justify-content:center;padding:12px;" onclick="verifyActivationCode()">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+      <span>تفعيل التطبيق الآن</span>
+    </button>
+    <button class="pill-btn" style="margin-top:14px;" onclick="openSupportModal()">طلب كود اشتراك من الدعم</button>
   </div>
 
   <!-- الشريط العلوي -->
   <div class="top-bar">
     <div class="top-actions">
-      <button class="icon-btn" onclick="openSupportModal()" title="الدعم الفني">💬</button>
-      <button class="icon-btn" onclick="openGlobalSearch()" title="بحث شامل">🔍</button>
-      <button class="icon-btn" onclick="syncContent()" title="تحديث">↻</button>
+      <button class="icon-btn" onclick="openSupportModal()" title="الدعم الفني">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="icon-btn" onclick="openGlobalSearch()" title="بحث شامل">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" id="topSyncBtn" onclick="syncContent(true)" title="تحديث">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+      </button>
     </div>
     <div class="brand">
-      <span class="server-dot" id="serverStatusDot" title="متصل"></span>
+      <span class="server-dot" id="serverStatusDot"></span>
       <div class="brand-logo-wrap" id="headerLogo">ST</div>
       <span id="appName">ServTV</span>
       <span class="brand-badge" id="appBadge">SERV TV</span>
     </div>
   </div>
 
-  <!-- شريط التنبيه العلوي المتحرك -->
+  <!-- شريط التنبيه العلوي -->
   <div class="notice-bar" id="topNoticeBar"><span id="topNoticeText"></span></div>
 
   <!-- الصفحة الرئيسية -->
@@ -1096,10 +1183,19 @@
         </div>
         <div class="hero-title" id="heroTitle">ServTV</div>
         <div class="hero-buttons">
-          <button class="btn-watch" onclick="openDetailsView(currentHeroItem)">▶ شاهد الآن</button>
-          <button class="btn-circle" id="heroFavBtn" onclick="toggleFavorite(currentHeroItem)">+</button>
-          <button class="btn-circle" onclick="shareItem(currentHeroItem)">↗</button>
-          <button class="btn-circle" onclick="openDetailsView(currentHeroItem)">i</button>
+          <button class="btn-watch" onclick="openDetailsByRef(currentHeroItem)">
+            <svg class="ic ic-sm ic-fill" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>شاهد الآن</span>
+          </button>
+          <button class="btn-circle" id="heroFavBtn" onclick="toggleFavorite(currentHeroItem)">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button class="btn-circle" onclick="shareItem(currentHeroItem)">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          </button>
+          <button class="btn-circle" onclick="openDetailsByRef(currentHeroItem)">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </button>
         </div>
       </div>
       <div class="dots" id="heroDots"></div>
@@ -1108,7 +1204,7 @@
     <div class="section" id="continueSection" style="display:none;">
       <div class="section-header">
         <div class="section-title">أكمل المشاهدة</div>
-        <div class="see-all" onclick="openListModal('سجل المشاهدة', prefs.history)">الكل ›</div>
+        <div class="see-all" onclick="openRegisteredList('سجل المشاهدة', 'history')">الكل ›</div>
       </div>
       <div class="row-scroll" id="homeContinueRow"></div>
     </div>
@@ -1124,7 +1220,7 @@
     <div class="section">
       <div class="section-header">
         <div class="section-title">أفضل 10 أفلام</div>
-        <div class="see-all" onclick="openListModal('أفضل 10 أفلام', store.top_10)">عرض الكل ›</div>
+        <div class="see-all" onclick="openRegisteredList('أفضل 10 أفلام', 'top10')">عرض الكل ›</div>
       </div>
       <div class="row-scroll" id="homeTop10"></div>
     </div>
@@ -1132,7 +1228,7 @@
     <div class="section" id="recentSection" style="display:none;">
       <div class="section-header">
         <div class="section-title">أُضيف حديثاً</div>
-        <div class="see-all" onclick="openListModal('أُضيف حديثاً', allMoviesList().slice(0, 60))">عرض الكل ›</div>
+        <div class="see-all" onclick="openRegisteredList('أُضيف حديثاً', 'recent')">عرض الكل ›</div>
       </div>
       <div class="row-scroll" id="homeRecent"></div>
     </div>
@@ -1153,12 +1249,14 @@
       <span class="tag-accent" id="liveCatBadge">0</span>
     </div>
     <input class="search-box" type="text" placeholder="ابحث عن قناة أو تصنيف مباشر..." oninput="renderLiveCategories(this.value)" />
-    <div class="banner-card" onclick="openListModal('كل البث المباشر', store.live_channels)">
+    <div class="banner-card" onclick="openRegisteredList('كل البث المباشر', 'all_live')">
       <div>
         <h3>كل البث المباشر</h3>
         <p id="liveSummaryText">0 قناة • 0 تصنيف</p>
       </div>
-      <div style="font-size:24px;">📡</div>
+      <div class="banner-icon-box">
+        <svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+      </div>
     </div>
     <div class="section-header"><div class="section-title">التصنيفات</div></div>
     <div class="cat-grid" id="liveCategoriesGrid"></div>
@@ -1175,14 +1273,17 @@
       <button class="pill-btn active" onclick="filterMoviesQuick('all', this)">الكل</button>
       <button class="pill-btn" onclick="filterMoviesQuick('2026', this)">2026</button>
       <button class="pill-btn" onclick="filterMoviesQuick('2025', this)">2025</button>
+      <button class="pill-btn" onclick="filterMoviesQuick('ar', this)">عربي</button>
       <button class="pill-btn" onclick="filterMoviesQuick('top', this)">الأعلى تقييماً</button>
     </div>
-    <div class="banner-card" onclick="openListModal('كل الأفلام', allMoviesList())">
+    <div class="banner-card" onclick="openRegisteredList('كل الأفلام', 'all_movies')">
       <div>
         <h3>كل الأفلام</h3>
         <p id="moviesSummaryText">0 فيلم • 0 تصنيف</p>
       </div>
-      <div style="font-size:24px;">🎬</div>
+      <div class="banner-icon-box">
+        <svg class="ic ic-lg" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></svg>
+      </div>
     </div>
     <div class="section-header"><div class="section-title">التصنيفات</div></div>
     <div class="cat-grid" id="movieCategoriesGrid"></div>
@@ -1195,12 +1296,14 @@
       <span class="tag-accent" id="seriesCatBadge">0</span>
     </div>
     <input class="search-box" type="text" placeholder="ابحث عن تصنيف أو مسلسل..." oninput="renderSeriesCategories(this.value)" />
-    <div class="banner-card" onclick="openListModal('كل المسلسلات', store.series)">
+    <div class="banner-card" onclick="openRegisteredList('كل المسلسلات', 'all_series')">
       <div>
         <h3>كل المسلسلات</h3>
         <p id="seriesSummaryText">0 مسلسل • 0 تصنيف</p>
       </div>
-      <div style="font-size:24px;">📺</div>
+      <div class="banner-icon-box">
+        <svg class="ic ic-lg" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+      </div>
     </div>
     <div class="section-header"><div class="section-title">التصنيفات</div></div>
     <div class="cat-grid" id="seriesCategoriesGrid"></div>
@@ -1221,40 +1324,60 @@
           </div>
           <span class="brand-badge" id="accBadge">SERV TV</span>
         </div>
-        <button class="sync-btn" onclick="syncContent()">↻ تحديث المحتوى</button>
+        <button class="sync-btn" id="accSyncBtn" onclick="syncContent(true)">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>تحديث المحتوى</span>
+        </button>
         <p id="lastSyncText" style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">آخر تحديث: غير محدث بعد</p>
       </div>
 
-      <!-- بطاقة إضافة رابط M3U خاص للمستخدم -->
       <div class="list-group">
         <div class="list-item" onclick="openCustomM3UModal()">
-          <span>📡 إضافة رابط M3U خاص</span>
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+            <span>إضافة رابط M3U خاص</span>
+          </span>
           <span id="customM3UBadge" style="color:var(--accent);font-size:12px;">غير مضاف ›</span>
         </div>
       </div>
 
       <div class="list-group">
-        <div class="list-item" onclick="openListModal('قائمتي', prefs.favorites)">
-          <span>🤍 قائمتي</span>
+        <div class="list-item" onclick="openRegisteredList('قائمتي', 'favorites')">
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span>قائمتي</span>
+          </span>
           <span id="favCountLabel">0 ›</span>
         </div>
-        <div class="list-item" onclick="openListModal('سجل المشاهدة', prefs.history)">
-          <span>🕒 سجل المشاهدة <span class="tag-accent" id="histCountBadge" style="margin-right:6px;">0</span></span>
+        <div class="list-item" onclick="openRegisteredList('سجل المشاهدة', 'history')">
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>سجل المشاهدة <span class="tag-accent" id="histCountBadge" style="margin-right:6px;">0</span></span>
+          </span>
           <span>›</span>
         </div>
         <div class="list-item" onclick="openGlobalSearch()">
-          <span>🔍 البحث الشامل</span>
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>البحث الشامل</span>
+          </span>
           <span>›</span>
         </div>
       </div>
 
       <div class="list-group">
         <div class="list-item" onclick="openSupportModal()">
-          <span>💬 تواصل معنا</span>
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>تواصل معنا</span>
+          </span>
           <span>›</span>
         </div>
         <div class="list-item" onclick="toggleSettingsSubpage(true)">
-          <span>⚙️ الإعدادات والمشغلات</span>
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>الإعدادات والمشغلات</span>
+          </span>
           <span>›</span>
         </div>
       </div>
@@ -1263,29 +1386,56 @@
     <div id="accountSettingsView" style="display:none;">
       <div class="page-head">
         <div class="page-title">الإعدادات</div>
-        <button class="icon-btn" onclick="toggleSettingsSubpage(false)">›</button>
+        <button class="icon-btn" onclick="toggleSettingsSubpage(false)">
+          <svg class="ic" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
 
       <div class="section-title" style="font-size:15px;margin-bottom:8px;">المشغّل الافتراضي</div>
       <div class="seg-3" style="margin-bottom:14px;">
-        <button class="seg-btn" id="plr-avplayer" onclick="setPlayerPref('avplayer')">📱 AVPlayer</button>
-        <button class="seg-btn" id="plr-vlc" onclick="setPlayerPref('vlc')">🧡 VLC</button>
-        <button class="seg-btn" id="plr-ask" onclick="setPlayerPref('ask')">🎛️ اسألني</button>
+        <button class="seg-btn" id="plr-avplayer" onclick="setPlayerPref('avplayer')">AVPlayer</button>
+        <button class="seg-btn" id="plr-vlc" onclick="setPlayerPref('vlc')">VLC</button>
+        <button class="seg-btn" id="plr-ask" onclick="setPlayerPref('ask')">اسألني</button>
       </div>
 
       <div class="section-title" style="font-size:15px;margin-bottom:8px;">المظهر</div>
       <div class="seg-4" style="margin-bottom:14px;">
-        <button class="seg-btn" id="theme-dark" onclick="setTheme('dark')">🌙 داكن</button>
-        <button class="seg-btn" id="theme-amoled" onclick="setTheme('amoled')">🖤 AMOLED</button>
-        <button class="seg-btn" id="theme-light" onclick="setTheme('light')">☀️ فاتح</button>
-        <button class="seg-btn" id="theme-system" onclick="setTheme('system')">🌗 النظام</button>
+        <button class="seg-btn" id="theme-dark" onclick="setTheme('dark')">داكن</button>
+        <button class="seg-btn" id="theme-amoled" onclick="setTheme('amoled')">AMOLED</button>
+        <button class="seg-btn" id="theme-light" onclick="setTheme('light')">فاتح</button>
+        <button class="seg-btn" id="theme-system" onclick="setTheme('system')">النظام</button>
       </div>
 
-      <div class="section-title" style="font-size:15px;margin-bottom:8px;">البيانات</div>
+      <div class="section-title" style="font-size:15px;margin-bottom:8px;">البيانات والنسخ الاحتياطي</div>
       <div class="list-group">
-        <div class="list-item" onclick="clearData('cache')"><span>🗂️ مسح التخزين المؤقت</span><span>›</span></div>
-        <div class="list-item" onclick="clearData('history')"><span>🕒 مسح سجل المشاهدة</span><span>›</span></div>
-        <div class="list-item" onclick="clearData('favorites')" style="color:#f87171;"><span>🗑️ حذف كل قائمتي</span><span>›</span></div>
+        <div class="list-item" onclick="exportFavoritesBackup()">
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>نسخ قائمتي للحافظة</span>
+          </span>
+          <span>›</span>
+        </div>
+        <div class="list-item" onclick="clearData('cache')">
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            <span>مسح التخزين المؤقت</span>
+          </span>
+          <span>›</span>
+        </div>
+        <div class="list-item" onclick="clearData('history')">
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>مسح سجل المشاهدة</span>
+          </span>
+          <span>›</span>
+        </div>
+        <div class="list-item" onclick="clearData('favorites')" style="color:#f87171;">
+          <span class="list-item-lead">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>
+            <span>حذف كل قائمتي</span>
+          </span>
+          <span>›</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1297,23 +1447,35 @@
 
     <div class="details-content">
       <div class="details-top-nav">
-        <button class="details-back-btn" onclick="closeDetailsView()">›</button>
+        <button class="details-back-btn" onclick="shareItem(activeDetailItem)">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </button>
+        <button class="details-back-btn" onclick="closeDetailsView()">
+          <svg class="ic" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
 
       <div class="details-hero-row">
         <div class="details-info-col">
           <h1 class="details-title" id="detTitle">اسم العمل</h1>
           <div class="details-badges">
-            <span class="kd-chip" id="detTypeBadge">🎬 فيلم</span>
-            <span class="kd-chip" id="detYearBadge">📅 2026</span>
+            <span class="kd-chip" id="detTypeBadge">فيلم</span>
+            <span class="kd-chip" id="detYearBadge">2026</span>
+            <span class="kd-chip" id="detRatingBadge" style="display:none;">8.5</span>
           </div>
           <div class="details-cat-sub" id="detCatSub">SERVTV - MOVIES</div>
         </div>
         <img class="details-poster" id="detPoster" src="" alt="" onerror="this.style.visibility='hidden'" />
       </div>
 
-      <button class="kd-play-btn" onclick="startFullscreenPlayer(activeDetailItem)">▶ تشغيل</button>
-      <button class="kd-fav-btn" id="detFavBtn" onclick="toggleFavorite(activeDetailItem);updateDetailFavBtn();">+ أضف لقائمتي</button>
+      <button class="kd-play-btn" onclick="startFullscreenPlayer(activeDetailItem)">
+        <svg class="ic ic-sm ic-fill" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span>تشغيل</span>
+      </button>
+      <button class="kd-fav-btn" id="detFavBtn" onclick="toggleFavorite(activeDetailItem);updateDetailFavBtn();">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        <span>أضف لقائمتي</span>
+      </button>
 
       <p class="details-desc" id="detDesc"></p>
 
@@ -1326,33 +1488,37 @@
 
   <!-- مشغل ملء الشاشة الكامل -->
   <div class="player-overlay" id="fullscreenPlayer">
-    <button class="unlock-float-btn" id="unlockPlayerBtn" onclick="togglePlayerLock(false)">🔓</button>
+    <button class="unlock-float-btn" id="unlockPlayerBtn" onclick="togglePlayerLock(false)">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+    </button>
 
     <div class="player-video-stage" id="playerStage" onclick="toggleHudVisibility()"></div>
 
+    <!-- قائمة الإعدادات المنبثقة -->
     <div class="p-settings-popover" id="playerSettingsMenu">
       <div class="p-pop-item" onclick="openAudioSpeedSheet()">
         <span>سرعة التشغيل</span>
         <span style="color:#94a3b8;" id="popSpeedLabel">عادي ›</span>
       </div>
       <div class="p-pop-item" onclick="toggleFillScreen()">
-        <span>ملء الشاشة</span>
-        <span>⤢</span>
+        <span>ملء الشاشة الكامل</span>
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
       </div>
       <div class="p-pop-item" onclick="toggleOrientationHint()">
-        <span>عرض عمودي / أفقي</span>
-        <span>📱</span>
+        <span>تدوير أفقي / عمودي</span>
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
       </div>
       <div class="p-pop-item" onclick="switchPlayerEngine()">
-        <span id="switchEngineLabel">تبديل المشغّل (VLC)</span>
-        <span>↻</span>
+        <span id="switchEngineLabel">تبديل السيرفر</span>
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       </div>
       <div class="p-pop-item" onclick="restartCurrentMedia()">
         <span>إعادة التشغيل</span>
-        <span>↺</span>
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
       </div>
     </div>
 
+    <!-- لوحة الصوت والترجمة والسرعة -->
     <div class="p-audio-sheet" id="playerAudioSheet">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
         <span style="width:60px;"></span>
@@ -1364,7 +1530,7 @@
       <div style="background:#1c1c20;padding:14px;border-radius:14px;color:#fff;font-size:14px;margin-bottom:20px;">مسار صوت واحد</div>
 
       <div style="font-size:14px;font-weight:800;color:#cbd5e1;margin-bottom:8px;">الترجمة</div>
-      <div style="background:#1c1c20;padding:14px;border-radius:14px;color:#94a3b8;font-size:14px;margin-bottom:24px;">لا توجد ترجمة مدمجة</div>
+      <div style="background:#1c1c20;padding:14px;border-radius:14px;color:#94a3b8;font-size:14px;margin-bottom:24px;">تتحكم بها من أيقونة CC داخل المشغل</div>
 
       <div style="font-size:14px;font-weight:800;color:#cbd5e1;">سرعة التشغيل</div>
       <div class="p-speed-bar">
@@ -1377,13 +1543,22 @@
       </div>
     </div>
 
+    <!-- أزرار التحكم العائمة المتوافقة مع Dynamic Island -->
     <div class="player-hud" id="playerHud">
       <div class="player-top-bar">
         <div class="player-left-tools">
-          <button class="p-circle-btn" onclick="toggleSettingsPopover(event)">⚙️</button>
-          <button class="p-circle-btn" onclick="openAudioSpeedSheet()">💬</button>
-          <button class="p-circle-btn" onclick="togglePlayerLock(true)">🔒</button>
-          <button class="p-circle-btn" onclick="toggleFavorite(activePlayerItem)">+</button>
+          <button class="p-circle-btn" onclick="toggleSettingsPopover(event)">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button class="p-circle-btn" onclick="openAudioSpeedSheet()">
+            <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg>
+          </button>
+          <button class="p-circle-btn" onclick="togglePlayerLock(true)">
+            <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+          <button class="p-circle-btn" onclick="toggleFavorite(activePlayerItem)">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
         </div>
 
         <div class="player-title-box">
@@ -1391,16 +1566,22 @@
             <h4 id="pHudTitle">اسم الفيلم</h4>
             <p id="pHudSub">SERVTV - MOVIES</p>
           </div>
-          <button class="p-circle-btn" onclick="closeFullscreenPlayer()">✕</button>
+          <button class="p-circle-btn" onclick="closeFullscreenPlayer()">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
       </div>
 
       <div class="player-center-controls" id="pCenterControls">
-        <button class="p-center-btn" onclick="seekRelative(-15)">⏮</button>
+        <button class="p-center-btn" onclick="seekRelative(-15)">
+          <svg class="ic" viewBox="0 0 24 24"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></svg>
+        </button>
         <div id="pPlayPauseWrap">
           <div class="p-spinner"></div>
         </div>
-        <button class="p-center-btn" onclick="seekRelative(15)">⏭</button>
+        <button class="p-center-btn" onclick="seekRelative(15)">
+          <svg class="ic" viewBox="0 0 24 24"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></svg>
+        </button>
       </div>
 
       <div class="player-bottom-bar">
@@ -1411,8 +1592,18 @@
         </div>
 
         <div class="p-bottom-actions">
-          <button class="p-pill-btn" onclick="toggleFillScreen()">⤢ ملء</button>
-          <button class="p-pill-btn" onclick="openPlayerPlaylistDrawer()">القائمة 🗂️</button>
+          <button class="p-pill-btn" onclick="toggleFillScreen()">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>ملء</span>
+          </button>
+          <button class="p-pill-btn" id="pSwitchSrvPill" onclick="switchPlayerEngine()">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span id="pActiveSrvName">سيرفر 1</span>
+          </button>
+          <button class="p-pill-btn" onclick="openPlayerPlaylistDrawer()">
+            <span>القائمة</span>
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -1420,11 +1611,26 @@
 
   <!-- شريط التنقل السفلي -->
   <div class="bottom-nav" id="mainBottomNav">
-    <div class="nav-item active" id="nav-home" onclick="switchPage('home')"><span>🏠</span><span>الرئيسية</span></div>
-    <div class="nav-item" id="nav-live" onclick="switchPage('live')"><span>📡</span><span>مباشر</span></div>
-    <div class="nav-item" id="nav-movies" onclick="switchPage('movies')"><span>🎬</span><span>أفلام</span></div>
-    <div class="nav-item" id="nav-series" onclick="switchPage('series')"><span>📺</span><span>مسلسلات</span></div>
-    <div class="nav-item" id="nav-account" onclick="switchPage('account')"><span>👤</span><span>حسابي</span></div>
+    <div class="nav-item active" id="nav-home" onclick="switchPage('home')">
+      <svg class="ic" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>الرئيسية</span>
+    </div>
+    <div class="nav-item" id="nav-live" onclick="switchPage('live')">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+      <span>مباشر</span>
+    </div>
+    <div class="nav-item" id="nav-movies" onclick="switchPage('movies')">
+      <svg class="ic" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></svg>
+      <span>أفلام</span>
+    </div>
+    <div class="nav-item" id="nav-series" onclick="switchPage('series')">
+      <svg class="ic" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+      <span>مسلسلات</span>
+    </div>
+    <div class="nav-item" id="nav-account" onclick="switchPage('account')">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>حسابي</span>
+    </div>
   </div>
 
   <!-- النافذة المنبثقة العامة -->
@@ -1432,7 +1638,9 @@
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 id="modalTitle" style="font-size:17px;font-weight:900;">ServTV</h3>
-        <button class="icon-btn" onclick="closeModal()">✕</button>
+        <button class="icon-btn" onclick="closeModal()">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <div id="modalBody" style="margin-top:12px;"></div>
     </div>
@@ -1443,17 +1651,22 @@
 
     const EMBED_FALLBACKS = [
       {
-        name: "سيرفر 1 (AutoEmbed)",
-        movie: id => `https://player.autoembed.cc/embed/movie/${id}`,
-        tv: (id, s, e) => `https://player.autoembed.cc/embed/tv/${id}/${s}/${e}`
-      },
-      {
-        name: "سيرفر 2 (VidLink)",
+        name: "سيرفر 1 (VidLink)",
         movie: id => `https://vidlink.pro/movie/${id}?primaryColor=ffffff&autoplay=true`,
         tv: (id, s, e) => `https://vidlink.pro/tv/${id}/${s}/${e}?primaryColor=ffffff&autoplay=true`
       },
       {
-        name: "سيرفر 3 (2Embed)",
+        name: "سيرفر 2 (AutoEmbed)",
+        movie: id => `https://player.autoembed.cc/embed/movie/${id}`,
+        tv: (id, s, e) => `https://player.autoembed.cc/embed/tv/${id}/${s}/${e}`
+      },
+      {
+        name: "سيرفر 3 (MoviesAPI)",
+        movie: id => `https://moviesapi.club/movie/${id}`,
+        tv: (id, s, e) => `https://moviesapi.club/tv/${id}-${s}-${e}`
+      },
+      {
+        name: "سيرفر 4 (2Embed)",
         movie: id => `https://www.2embed.cc/embed/${id}`,
         tv: (id, s, e) => `https://www.2embed.cc/embedtv/${id}&s=${s}&e=${e}`
       }
@@ -1495,6 +1708,40 @@
       customM3uItems: []
     };
 
+    // سجل مركزي آمن في الذاكرة لمنع كسر HTML عند النقر على أي قسم أو فيلم
+    window._itemBank = [];
+    window._catBank = { live: [], movie: [], series: [] };
+
+    function registerItem(item) {
+      if (!item) return -1;
+      const idx = window._itemBank.length;
+      window._itemBank.push(item);
+      return idx;
+    }
+
+    function openItemByIdx(idx, catName = "") {
+      const item = window._itemBank[idx];
+      if (item) openDetailsView(item, catName);
+    }
+
+    function openCategoryByIdx(kind, idx) {
+      const cat = (window._catBank[kind] || [])[idx];
+      if (!cat) return;
+      openListModal(cat.name, cat.items || []);
+    }
+
+    function openRegisteredList(title, key) {
+      let list = [];
+      if (key === "history") list = prefs.history || [];
+      else if (key === "favorites") list = prefs.favorites || [];
+      else if (key === "top10") list = store.top_10 || [];
+      else if (key === "recent") list = allMoviesList().slice(0, 80);
+      else if (key === "all_live") list = store.live_channels || [];
+      else if (key === "all_movies") list = allMoviesList();
+      else if (key === "all_series") list = store.series || [];
+      openListModal(title, list);
+    }
+
     let heroIdx = 0;
     let currentHeroItem = null;
     let heroTimer = null;
@@ -1517,7 +1764,6 @@
       setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    /* دمج قائمة M3U الخاصة بالمستخدم مع محتوى التطبيق */
     function mergeCustomM3UIntoStore() {
       const customItems = prefs.customM3uItems || [];
       if (!customItems.length) return;
@@ -1530,13 +1776,13 @@
         const uniqueLive = liveItems.filter(c => !existingUrls.has(c.stream_url));
         store.live_channels = [...uniqueLive, ...(store.live_channels || [])];
 
-        const otherCats = (store.live_categories || []).filter(c => c.name !== "📡 قائمتي الخاصة (M3U)");
-        store.live_categories = [{ name: "📡 قائمتي الخاصة (M3U)", items: liveItems }, ...otherCats];
+        const otherCats = (store.live_categories || []).filter(c => c.name !== "قائمتي الخاصة (M3U)");
+        store.live_categories = [{ name: "قائمتي الخاصة (M3U)", items: liveItems }, ...otherCats];
       }
 
       if (vodItems.length) {
-        const otherMovieCats = (store.movie_categories || []).filter(c => c.name !== "🎬 أفلامي الخاصة (M3U)");
-        store.movie_categories = [{ name: "🎬 أفلامي الخاصة (M3U)", items: vodItems }, ...otherMovieCats];
+        const otherMovieCats = (store.movie_categories || []).filter(c => c.name !== "أفلامي الخاصة (M3U)");
+        store.movie_categories = [{ name: "أفلامي الخاصة (M3U)", items: vodItems }, ...otherMovieCats];
       }
     }
 
@@ -1576,17 +1822,17 @@
     function openCustomM3UModal() {
       const currentUrl = prefs.customM3uUrl || "";
       const count = (prefs.customM3uItems || []).length;
-      document.getElementById("modalTitle").textContent = "📡 إضافة رابط M3U خاص";
+      document.getElementById("modalTitle").textContent = "إضافة رابط M3U خاص";
       document.getElementById("modalBody").innerHTML = `
         <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;">
           أدخل رابط قائمة <strong>M3U / M3U8</strong> الخاصة بك وسيتم سحب القنوات والأفلام وتشغيلها مباشرة في مشغل <strong>AVPlayer</strong> و <strong>VLC</strong> على جهازك.
         </p>
         <input id="customM3uInput" class="search-box" dir="ltr" placeholder="https://example.com/playlist.m3u" value="${currentUrl}" />
-        <button class="kd-play-btn" onclick="saveAndFetchCustomM3U()">⚡ جلب وتشغيل القائمة</button>
+        <button class="kd-play-btn" onclick="saveAndFetchCustomM3U()">جلب وتشغيل القائمة</button>
         ${count > 0 ? `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-            <span style="font-size:12px;color:var(--accent);font-weight:800;">✓ مفعّل حالياً: ${count.toLocaleString()} عنصر</span>
-            <button class="pill-btn" style="color:#f87171;" onclick="removeCustomM3U()">🗑️ حذف القائمة</button>
+            <span style="font-size:12px;color:var(--accent);font-weight:800;">مفعّل حالياً: ${count.toLocaleString()} عنصر</span>
+            <button class="pill-btn" style="color:#f87171;" onclick="removeCustomM3U()">حذف القائمة</button>
           </div>
         ` : ""}
       `;
@@ -1608,18 +1854,18 @@
         .then(txt => {
           const parsed = parseM3UText(txt);
           if (!parsed.length) {
-            showToast("لم يتم العثور على قنوات صالحة في الرابط ❌");
+            showToast("لم يتم العثور على قنوات صالحة في الرابط");
             return;
           }
           prefs.customM3uUrl = url;
           prefs.customM3uItems = parsed;
           savePrefs();
           closeModal();
-          syncContent();
-          showToast(`تمت إضافة ${parsed.length} قناة/فيلم بنجاح ✅`);
+          syncContent(true);
+          showToast(`تمت إضافة ${parsed.length} قناة/فيلم بنجاح`);
         })
         .catch(() => {
-          showToast("تعذر تحميل الرابط، تأكد من صحته أو اتصالك ❌");
+          showToast("تعذر تحميل الرابط، تأكد من صحته");
         });
     }
 
@@ -1628,7 +1874,7 @@
       prefs.customM3uItems = [];
       savePrefs();
       closeModal();
-      syncContent();
+      syncContent(true);
       showToast("تم حذف القائمة الخاصة");
     }
 
@@ -1654,9 +1900,9 @@
         prefs.activatedCode = val;
         savePrefs();
         document.getElementById("activationScreen").style.display = "none";
-        showToast("تم تفعيل الاشتراك بنجاح ✅");
+        showToast("تم تفعيل الاشتراك بنجاح");
       } else {
-        showToast("كود التفعيل غير صحيح أو منتهي ❌");
+        showToast("كود التفعيل غير صحيح أو منتهي");
       }
     }
 
@@ -1747,7 +1993,16 @@
       return Array.from(map.values());
     }
 
+    function escHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function renderHome() {
+      window._itemBank = [];
       applyBranding();
       renderHero();
       startHeroAutoSlide();
@@ -1756,11 +2011,12 @@
       if (prefs.history && prefs.history.length > 0) {
         contSec.style.display = "block";
         document.getElementById("homeContinueRow").innerHTML = prefs.history.slice(0, 10).map(item => {
+          const idx = registerItem(item);
           const pct = prefs.positions[item.title] || 40;
           return `
-            <div class="poster-card" style="flex-shrink:0;" onclick='openDetailsView(${JSON.stringify(item)})'>
-              <img src="${item.poster_url || item.backdrop_url || ""}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'">
-              <div class="poster-overlay">${item.title}</div>
+            <div class="poster-card" style="flex-shrink:0;" onclick="openItemByIdx(${idx}, 'أكمل المشاهدة')">
+              <img src="${item.poster_url || item.backdrop_url || ""}" alt="" loading="lazy" onerror="this.style.display='none'">
+              <div class="poster-overlay">${escHtml(item.title)}</div>
               <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
             </div>
           `;
@@ -1769,48 +2025,64 @@
         contSec.style.display = "none";
       }
 
-      document.getElementById("homeLiveStrip").innerHTML = (store.live_channels || []).slice(0, 12).map(ch => `
-        <div class="live-strip-card" onclick='openDetailsView(${JSON.stringify(ch)}, "بث مباشر")'>
-          <span class="live-pill">● مباشر</span>
-          <div class="live-code">${ch.code || "LIVE"}</div>
-          <div class="live-name">${ch.title}</div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);font-size:13px;">أضف قنوات مباشرة من لوحة الأدمن أو من حسابي.</p>`;
-
-      document.getElementById("homeTop10").innerHTML = (store.top_10 || []).map((item, i) => `
-        <div class="top10-item" onclick='openDetailsView(${JSON.stringify(item)}, "أفضل 10 أفلام")'>
-          <div class="rank-num">${item.rank || (i + 1)}</div>
-          <div class="poster-card">
-            <span class="quality-pill">4K</span>
-            <img src="${item.poster_url || ""}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'">
-            <div class="poster-overlay">${item.title} (${item.year || ""})</div>
+      document.getElementById("homeLiveStrip").innerHTML = (store.live_channels || []).slice(0, 14).map(ch => {
+        const idx = registerItem(ch);
+        return `
+          <div class="live-strip-card" onclick="openItemByIdx(${idx}, 'بث مباشر')">
+            <span class="live-pill">● مباشر</span>
+            <div class="live-code">${escHtml(ch.code || "LIVE")}</div>
+            <div class="live-name">${escHtml(ch.title)}</div>
           </div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);font-size:13px;">لا توجد أفلام بعد.</p>`;
+        `;
+      }).join("") || `<p style="color:var(--muted);font-size:13px;">اضغط زر التحديث في الأعلى لجلب القنوات.</p>`;
+
+      document.getElementById("homeTop10").innerHTML = (store.top_10 || []).map((item, i) => {
+        const idx = registerItem(item);
+        return `
+          <div class="top10-item" onclick="openItemByIdx(${idx}, 'أفضل 10 أفلام')">
+            <div class="rank-num">${item.rank || (i + 1)}</div>
+            <div class="poster-card">
+              <span class="quality-pill">4K</span>
+              <img src="${item.poster_url || ""}" alt="" loading="lazy" onerror="this.style.display='none'">
+              <div class="poster-overlay">${escHtml(item.title)}</div>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--muted);font-size:13px;">لا توجد أفلام بعد.</p>`;
 
       const allM = allMoviesList();
       const recSec = document.getElementById("recentSection");
       if (allM.length > 0) {
         recSec.style.display = "block";
-        document.getElementById("homeRecent").innerHTML = allM.slice(0, 18).map(item => `
-          <div class="poster-card" style="flex-shrink:0;" onclick='openDetailsView(${JSON.stringify(item)}, "أُضيف حديثاً")'>
-            ${item.year ? `<span class="year-pill">${item.year}</span>` : ""}
-            <span class="quality-pill">FHD</span>
-            <img src="${item.poster_url || ""}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'">
-            <div class="poster-overlay">${item.title}</div>
-          </div>
-        `).join("");
+        document.getElementById("homeRecent").innerHTML = allM.slice(0, 18).map(item => {
+          const idx = registerItem(item);
+          return `
+            <div class="poster-card" style="flex-shrink:0;" onclick="openItemByIdx(${idx}, 'أُضيف حديثاً')">
+              ${item.year ? `<span class="year-pill">${escHtml(item.year)}</span>` : ""}
+              <span class="quality-pill">FHD</span>
+              <img src="${item.poster_url || ""}" alt="" loading="lazy" onerror="this.style.display='none'">
+              <div class="poster-overlay">${escHtml(item.title)}</div>
+            </div>
+          `;
+        }).join("");
       } else {
         recSec.style.display = "none";
       }
 
-      document.getElementById("homeSeries").innerHTML = (store.series || []).slice(0, 18).map(item => `
-        <div class="poster-card" style="flex-shrink:0;" onclick='openDetailsView(${JSON.stringify(item)}, "مسلسلات")'>
-          ${item.year ? `<span class="year-pill">${item.year}</span>` : ""}
-          <img src="${item.poster_url || ""}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'">
-          <div class="poster-overlay">${item.title}</div>
-        </div>
-      `).join("") || `<p style="color:var(--muted);font-size:13px;">لا توجد مسلسلات بعد.</p>`;
+      document.getElementById("homeSeries").innerHTML = (store.series || []).slice(0, 18).map(item => {
+        const idx = registerItem(item);
+        return `
+          <div class="poster-card" style="flex-shrink:0;" onclick="openItemByIdx(${idx}, 'مسلسلات')">
+            ${item.year ? `<span class="year-pill">${escHtml(item.year)}</span>` : ""}
+            <img src="${item.poster_url || ""}" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="poster-overlay">${escHtml(item.title)}</div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--muted);font-size:13px;">لا توجد مسلسلات بعد.</p>`;
+    }
+
+    function openDetailsByRef(item) {
+      if (item) openDetailsView(item);
     }
 
     function startHeroAutoSlide() {
@@ -1845,13 +2117,16 @@
       }
 
       const exists = prefs.favorites.some(f => f.title === currentHeroItem.title);
-      document.getElementById("heroFavBtn").textContent = exists ? "✓" : "+";
+      document.getElementById("heroFavBtn").innerHTML = exists
+        ? `<svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`
+        : `<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>`;
 
       document.getElementById("heroDots").innerHTML = list.map((_, idx) =>
         `<span class="dot ${idx === heroIdx ? "active" : ""}" onclick="heroIdx=${idx};renderHero();"></span>`
       ).join("");
     }
 
+    /* صفحة تفاصيل العمل */
     function openDetailsView(item, catName = "") {
       if (!item) return;
       activeDetailItem = item;
@@ -1862,8 +2137,17 @@
       document.getElementById("detPoster").src = item.poster_url || bg || "";
       document.getElementById("detPoster").style.visibility = (item.poster_url || bg) ? "visible" : "hidden";
       document.getElementById("detTitle").textContent = item.title || "بدون عنوان";
-      document.getElementById("detTypeBadge").textContent = item.type === "مسلسل" ? "📺 مسلسل" : (item.stream_url && item.type !== "فيلم" ? "📡 بث مباشر" : `🎬 ${item.type || "فيلم"}`);
-      document.getElementById("detYearBadge").textContent = `📅 ${item.year || "2026"}`;
+      document.getElementById("detTypeBadge").textContent = item.type === "مسلسل" ? "مسلسل" : (item.stream_url && item.type !== "فيلم" ? "بث مباشر" : (item.type || "فيلم"));
+      document.getElementById("detYearBadge").textContent = item.year || "2026";
+
+      const ratEl = document.getElementById("detRatingBadge");
+      if (item.rating) {
+        ratEl.style.display = "inline-flex";
+        ratEl.textContent = `★ ${item.rating}`;
+      } else {
+        ratEl.style.display = "none";
+      }
+
       document.getElementById("detCatSub").textContent = activeDetailCategory;
       document.getElementById("detDesc").textContent = item.description || "";
 
@@ -1871,13 +2155,16 @@
 
       const pool = item.type === "مسلسل" ? (store.series || []) : allMoviesList();
       const related = pool.filter(x => x.title !== item.title).slice(0, 12);
-      document.getElementById("detRelatedRow").innerHTML = related.map(rel => `
-        <div class="poster-card" style="flex-shrink:0;" onclick='openDetailsView(${JSON.stringify(rel)}, ${JSON.stringify(activeDetailCategory)})'>
-          ${rel.year ? `<span class="year-pill">${rel.year}</span>` : ""}
-          <img src="${rel.poster_url || rel.backdrop_url || ""}" alt="${rel.title}" loading="lazy" onerror="this.style.display='none'">
-          <div class="poster-overlay">${rel.title}</div>
-        </div>
-      `).join("");
+      document.getElementById("detRelatedRow").innerHTML = related.map(rel => {
+        const rIdx = registerItem(rel);
+        return `
+          <div class="poster-card" style="flex-shrink:0;" onclick="openItemByIdx(${rIdx}, '${escHtml(activeDetailCategory)}')">
+            ${rel.year ? `<span class="year-pill">${escHtml(rel.year)}</span>` : ""}
+            <img src="${rel.poster_url || rel.backdrop_url || ""}" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div class="poster-overlay">${escHtml(rel.title)}</div>
+          </div>
+        `;
+      }).join("");
 
       document.getElementById("detailsView").classList.add("open");
       document.getElementById("detailsView").scrollTop = 0;
@@ -1890,9 +2177,12 @@
     function updateDetailFavBtn() {
       if (!activeDetailItem) return;
       const exists = prefs.favorites.some(f => f.title === activeDetailItem.title);
-      document.getElementById("detFavBtn").textContent = exists ? "✓ في قائمتي" : "+ أضف لقائمتي";
+      document.getElementById("detFavBtn").innerHTML = exists
+        ? `<svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>في قائمتي</span>`
+        : `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>أضف لقائمتي</span>`;
     }
 
+    /* مشغل ملء الشاشة */
     function startFullscreenPlayer(item) {
       if (!item) return;
       activePlayerItem = item;
@@ -1914,11 +2204,18 @@
       document.getElementById("fullscreenPlayer").classList.add("open");
 
       const stage = document.getElementById("playerStage");
+      const hud = document.getElementById("playerHud");
+      const centerCtrls = document.getElementById("pCenterControls");
       const playWrap = document.getElementById("pPlayPauseWrap");
       const seekRow = document.getElementById("pSeekRow");
+      const srvPill = document.getElementById("pSwitchSrvPill");
 
+      // 1. الروابط المباشرة (.mp4 / .m3u8) عبر مشغل AVPlayer الأصلي
       if (url && !url.includes("embed")) {
+        hud.classList.remove("embed-mode", "hidden-hud");
+        centerCtrls.style.display = "flex";
         seekRow.style.display = "flex";
+        srvPill.style.display = "none";
         playWrap.innerHTML = `<div class="p-spinner"></div>`;
         stage.innerHTML = `<video id="nativeVideoPlayer" playsinline webkit-playsinline autoplay src="${url}"></video>`;
         const vid = document.getElementById("nativeVideoPlayer");
@@ -1927,10 +2224,10 @@
           document.getElementById("pDurTime").textContent = formatTime(vid.duration);
         };
         vid.onplaying = () => {
-          playWrap.innerHTML = `<button class="p-center-btn" onclick="togglePlayPause()">⏸</button>`;
+          playWrap.innerHTML = `<button class="p-center-btn" onclick="togglePlayPause()"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button>`;
         };
         vid.onpause = () => {
-          playWrap.innerHTML = `<button class="p-center-btn" onclick="togglePlayPause()">▶</button>`;
+          playWrap.innerHTML = `<button class="p-center-btn" onclick="togglePlayPause()"><svg class="ic ic-fill" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg></button>`;
         };
         vid.onwaiting = () => {
           playWrap.innerHTML = `<div class="p-spinner"></div>`;
@@ -1945,16 +2242,22 @@
           }
         };
         vid.onerror = () => {
-          playWrap.innerHTML = `<button class="p-pill-btn" onclick="openInVLC('${url}')">🧡 فتح في VLC</button>`;
+          playWrap.innerHTML = `<button class="p-pill-btn" onclick="openInVLC('${url}')">فتح في VLC</button>`;
         };
         return;
       }
 
+      // 2. مشغل السيرفرات التلقائية: تمرير اللمس مباشرة للفيديو في المنتصف بدون حجب
       if (item.tmdb_id) {
+        hud.classList.add("embed-mode");
+        hud.classList.remove("hidden-hud");
+        centerCtrls.style.display = "none";
         seekRow.style.display = "none";
-        playWrap.innerHTML = "";
+        srvPill.style.display = "inline-flex";
+
         const isTv = item.type === "مسلسل";
         const srv = EMBED_FALLBACKS[activeFallbackSrv] || EMBED_FALLBACKS[0];
+        document.getElementById("pActiveSrvName").textContent = srv.name;
         const embUrl = isTv ? srv.tv(item.tmdb_id, activeSeason, activeEpisode) : srv.movie(item.tmdb_id);
         stage.innerHTML = `<iframe src="${embUrl}" allowfullscreen frameborder="0" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>`;
         return;
@@ -1971,7 +2274,9 @@
     function toggleHudVisibility() {
       if (isPlayerLocked) return;
       document.getElementById("playerSettingsMenu").classList.remove("open");
-      document.getElementById("playerHud").classList.toggle("hidden-hud");
+      if (!document.getElementById("playerHud").classList.contains("embed-mode")) {
+        document.getElementById("playerHud").classList.toggle("hidden-hud");
+      }
     }
 
     function togglePlayPause() {
@@ -2025,6 +2330,10 @@
 
     function toggleFillScreen() {
       document.getElementById("playerSettingsMenu").classList.remove("open");
+      const vid = document.getElementById("nativeVideoPlayer");
+      if (vid && vid.webkitEnterFullscreen) {
+        try { vid.webkitEnterFullscreen(); return; } catch {}
+      }
       document.getElementById("playerStage").classList.toggle("fill-mode");
       showToast("تم تبديل وضع ملء الشاشة");
     }
@@ -2062,7 +2371,7 @@
       isPlayerLocked = lock;
       document.getElementById("playerHud").classList.toggle("hidden-hud", lock);
       document.getElementById("unlockPlayerBtn").style.display = lock ? "flex" : "none";
-      showToast(lock ? "تم قفل أزرار الشاشة 🔒" : "تم إلغاء القفل 🔓");
+      showToast(lock ? "تم قفل أزرار الشاشة" : "تم إلغاء القفل");
     }
 
     function openPlayerPlaylistDrawer() {
@@ -2080,7 +2389,7 @@
               <input id="plEpIn" class="search-box" type="number" min="1" value="${activeEpisode}" />
             </div>
           </div>
-          <button class="kd-play-btn" onclick="applyEpisodeChoice()">▶ تشغيل الحلقة</button>
+          <button class="kd-play-btn" onclick="applyEpisodeChoice()">تشغيل الحلقة</button>
         `;
         document.getElementById("modalBox").classList.add("open");
       } else {
@@ -2117,6 +2426,11 @@
       renderAccountInfo();
     }
 
+    function exportFavoritesBackup() {
+      const dataStr = JSON.stringify(prefs.favorites || []);
+      copyValue(dataStr, "نسخة قائمتي");
+    }
+
     function shareItem(item) {
       if (!item || !item.title) return;
       const text = `شاهد ${item.title} الآن على تطبيق ${store.app_name || "ServTV"}`;
@@ -2140,55 +2454,65 @@
       btn.classList.add("active");
       const all = allMoviesList();
       if (mode === "all") return renderMovieCategories("");
-      const filtered = mode === "top"
-        ? store.top_10
-        : all.filter(m => String(m.year || "").includes(mode));
-      openListModal(`أفلام (${mode})`, filtered);
+      let filtered = [];
+      if (mode === "top") filtered = store.top_10 || [];
+      else if (mode === "ar") filtered = all.filter(m => m.language === "عربي");
+      else filtered = all.filter(m => String(m.year || "").includes(mode));
+      openListModal(`أفلام (${btn.textContent})`, filtered);
     }
 
     function renderLiveCategories(q) {
       const term = (q || "").trim().toLowerCase();
       const cats = (store.live_categories || []).filter(c => (c.name || "").toLowerCase().includes(term));
+      window._catBank.live = cats;
       const totalCh = (store.live_channels || []).length;
       const totalCats = (store.live_categories || []).length;
       document.getElementById("liveCatBadge").textContent = totalCats;
       document.getElementById("liveSummaryText").textContent = `${totalCh.toLocaleString()} قناة • ${totalCats.toLocaleString()} تصنيف`;
-      document.getElementById("liveCategoriesGrid").innerHTML = cats.map(c => `
-        <div class="cat-tile" onclick='openListModal(${JSON.stringify(c.name)}, ${JSON.stringify(c.items || [])})'>
-          <div><h4>${c.name}</h4><span>${(c.items || []).length || c.count || 0}</span></div>
-          <div class="cat-icon">📡</div>
+      document.getElementById("liveCategoriesGrid").innerHTML = cats.map((c, idx) => `
+        <div class="cat-tile" onclick="openCategoryByIdx('live', ${idx})">
+          <div><h4>${escHtml(c.name)}</h4><span>${(c.items || []).length || c.count || 0}</span></div>
+          <div class="cat-icon">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+          </div>
         </div>
-      `).join("") || `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد تصنيفات بعد.</p>`;
+      `).join("") || `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد تصنيفات مطابقة.</p>`;
     }
 
     function renderMovieCategories(q) {
       const term = (q || "").trim().toLowerCase();
       const cats = (store.movie_categories || []).filter(c => (c.name || "").toLowerCase().includes(term));
+      window._catBank.movie = cats;
       const totalM = allMoviesList().length;
       const totalCats = (store.movie_categories || []).length;
       document.getElementById("movieCatBadge").textContent = totalCats;
       document.getElementById("moviesSummaryText").textContent = `${totalM.toLocaleString()} فيلم • ${totalCats.toLocaleString()} تصنيف`;
-      document.getElementById("movieCategoriesGrid").innerHTML = cats.map(c => `
-        <div class="cat-tile" onclick='openListModal(${JSON.stringify(c.name)}, ${JSON.stringify(c.items || [])})'>
-          <div><h4>${c.name}</h4><span>${(c.items || []).length || c.count || 0}</span></div>
-          <div class="cat-icon">🎬</div>
+      document.getElementById("movieCategoriesGrid").innerHTML = cats.map((c, idx) => `
+        <div class="cat-tile" onclick="openCategoryByIdx('movie', ${idx})">
+          <div><h4>${escHtml(c.name)}</h4><span>${(c.items || []).length || c.count || 0}</span></div>
+          <div class="cat-icon">
+            <svg class="ic" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></svg>
+          </div>
         </div>
-      `).join("") || `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد تصنيفات أفلام بعد.</p>`;
+      `).join("") || `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد تصنيفات مطابقة.</p>`;
     }
 
     function renderSeriesCategories(q) {
       const term = (q || "").trim().toLowerCase();
       const cats = (store.series_categories || []).filter(c => (c.name || "").toLowerCase().includes(term));
+      window._catBank.series = cats;
       const totalS = (store.series || []).length;
       const totalCats = (store.series_categories || []).length;
       document.getElementById("seriesCatBadge").textContent = totalCats;
       document.getElementById("seriesSummaryText").textContent = `${totalS.toLocaleString()} مسلسل • ${totalCats.toLocaleString()} تصنيف`;
-      document.getElementById("seriesCategoriesGrid").innerHTML = cats.map(c => `
-        <div class="cat-tile" onclick='openListModal(${JSON.stringify(c.name)}, ${JSON.stringify(c.items || [])})'>
-          <div><h4>${c.name}</h4><span>${(c.items || []).length || c.count || 0}</span></div>
-          <div class="cat-icon">📺</div>
+      document.getElementById("seriesCategoriesGrid").innerHTML = cats.map((c, idx) => `
+        <div class="cat-tile" onclick="openCategoryByIdx('series', ${idx})">
+          <div><h4>${escHtml(c.name)}</h4><span>${(c.items || []).length || c.count || 0}</span></div>
+          <div class="cat-icon">
+            <svg class="ic" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+          </div>
         </div>
-      `).join("") || `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد تصنيفات مسلسلات بعد.</p>`;
+      `).join("") || `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد تصنيفات مطابقة.</p>`;
     }
 
     function renderAccountInfo() {
@@ -2200,9 +2524,7 @@
 
       const cCount = (prefs.customM3uItems || []).length;
       const badgeEl = document.getElementById("customM3UBadge");
-      if (badgeEl) {
-        badgeEl.textContent = cCount > 0 ? `${cCount} مفعّل ›` : "غير مضاف ›";
-      }
+      if (badgeEl) badgeEl.textContent = cCount > 0 ? `${cCount} مفعّل ›` : "غير مضاف ›";
 
       const activePlr = prefs.playerMode || store.default_player || "avplayer";
       ["ask", "avplayer", "vlc"].forEach(p => {
@@ -2230,13 +2552,16 @@
     function openListModal(title, items = []) {
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalBody").innerHTML = items.length
-        ? `<div class="grid-2">${items.slice(0, 100).map(it => `
-            <div class="poster-card" onclick='closeModal();closeFullscreenPlayer();openDetailsView(${JSON.stringify(it)}, ${JSON.stringify(title)})'>
-              ${it.year ? `<span class="year-pill">${it.year}</span>` : ""}
-              <img src="${it.poster_url || it.backdrop_url || ""}" alt="${it.title}" loading="lazy" onerror="this.style.display='none'">
-              <div class="poster-overlay">${it.title}</div>
-            </div>
-          `).join("")}</div>`
+        ? `<div class="grid-2">${items.slice(0, 120).map(it => {
+            const idx = registerItem(it);
+            return `
+              <div class="poster-card" onclick="closeModal();closeFullscreenPlayer();openItemByIdx(${idx}, '${escHtml(title)}')">
+                ${it.year ? `<span class="year-pill">${escHtml(it.year)}</span>` : ""}
+                <img src="${it.poster_url || it.backdrop_url || ""}" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="poster-overlay">${escHtml(it.title)}</div>
+              </div>
+            `;
+          }).join("")}</div>`
         : `<p style="color:var(--muted);text-align:center;">القائمة فارغة حالياً.</p>`;
       document.getElementById("modalBox").classList.add("open");
     }
@@ -2263,14 +2588,18 @@
 
     function runModalSearch(q) {
       const term = normalizeAr(q.trim());
-      const res = (window._searchPool || []).filter(i => normalizeAr(i.title).includes(term)).slice(0, 50);
+      const res = (window._searchPool || []).filter(i => normalizeAr(i.title).includes(term)).slice(0, 60);
       document.getElementById("modalSearchGrid").innerHTML = res.length
-        ? res.map(it => `
-            <div class="poster-card" onclick='closeModal();openDetailsView(${JSON.stringify(it)})'>
-              <img src="${it.poster_url || it.backdrop_url || ""}" alt="${it.title}" loading="lazy" onerror="this.style.display='none'">
-              <div class="poster-overlay">${it.title}</div>
-            </div>
-          `).join("")
+        ? res.map(it => {
+            const idx = registerItem(it);
+            return `
+              <div class="poster-card" onclick="closeModal();openItemByIdx(${idx})">
+                ${it.year ? `<span class="year-pill">${escHtml(it.year)}</span>` : ""}
+                <img src="${it.poster_url || it.backdrop_url || ""}" alt="" loading="lazy" onerror="this.style.display='none'">
+                <div class="poster-overlay">${escHtml(it.title)}</div>
+              </div>
+            `;
+          }).join("")
         : `<p style="color:var(--muted);grid-column:span 2;text-align:center;">لا توجد نتائج مطابقة.</p>`;
     }
 
@@ -2294,11 +2623,11 @@
         cards.push(`
           <div class="support-card">
             <div>
-              <div style="font-size:13px;font-weight:800;">💬 واتساب الدعم</div>
+              <div style="font-size:13px;font-weight:800;">واتساب الدعم</div>
               <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:right;">${waDisplay}</div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="btn-circle" style="width:34px;height:34px;font-size:12px;" onclick="copyValue('${waDisplay}', 'رقم الواتساب')">نسخ</button>
+              <button class="btn-circle" style="width:36px;height:36px;font-size:11px;" onclick="copyValue('${waDisplay}', 'رقم الواتساب')">نسخ</button>
               <a class="support-link" href="https://wa.me/${waLinkNum}" target="_blank">فتح</a>
             </div>
           </div>
@@ -2308,11 +2637,11 @@
         cards.push(`
           <div class="support-card">
             <div>
-              <div style="font-size:13px;font-weight:800;">✈️ تليجرام الدعم</div>
+              <div style="font-size:13px;font-weight:800;">تليجرام الدعم</div>
               <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:right;">@${tgUser}</div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="btn-circle" style="width:34px;height:34px;font-size:12px;" onclick="copyValue('@${tgUser}', 'يوزر التليجرام')">نسخ</button>
+              <button class="btn-circle" style="width:36px;height:36px;font-size:11px;" onclick="copyValue('@${tgUser}', 'يوزر التليجرام')">نسخ</button>
               <a class="support-link" href="https://t.me/${tgUser}" target="_blank">فتح</a>
             </div>
           </div>
@@ -2322,11 +2651,11 @@
         cards.push(`
           <div class="support-card">
             <div>
-              <div style="font-size:13px;font-weight:800;">📢 قناة التليجرام</div>
+              <div style="font-size:13px;font-weight:800;">قناة التليجرام</div>
               <div style="font-size:12px;color:var(--muted);direction:ltr;text-align:right;">@${tgChan}</div>
             </div>
             <div style="display:flex;gap:6px;">
-              <button class="btn-circle" style="width:34px;height:34px;font-size:12px;" onclick="copyValue('@${tgChan}', 'قناة التليجرام')">نسخ</button>
+              <button class="btn-circle" style="width:36px;height:36px;font-size:11px;" onclick="copyValue('@${tgChan}', 'قناة التليجرام')">نسخ</button>
               <a class="support-link" href="https://t.me/${tgChan}" target="_blank">فتح</a>
             </div>
           </div>
@@ -2335,7 +2664,7 @@
 
       document.getElementById("modalTitle").textContent = "تواصل معنا";
       document.getElementById("modalBody").innerHTML = cards.length
-        ? `<p style="color:var(--muted);font-size:13px;text-align:center;margin-bottom:14px;">للدعم الفني والاشتراكات عبر ${store.app_name || "ServTV"}</p>${cards.join("")}`
+        ? `<p style="color:var(--muted);font-size:13px;text-align:center;margin-bottom:14px;">للدعم الفني والاشتراكات عبر ${escHtml(store.app_name || "ServTV")}</p>${cards.join("")}`
         : `<p style="color:var(--muted);font-size:13px;text-align:center;">أضف بيانات التواصل من لوحة الأدمن.</p>`;
       document.getElementById("modalBox").classList.add("open");
     }
@@ -2343,9 +2672,9 @@
     function showPopupIfNeeded() {
       if (!store.popup_text || sessionStorage.getItem("servtv_popup_shown")) return;
       sessionStorage.setItem("servtv_popup_shown", "1");
-      document.getElementById("modalTitle").textContent = `📢 ${store.app_name || "ServTV"}`;
+      document.getElementById("modalTitle").textContent = escHtml(store.app_name || "ServTV");
       document.getElementById("modalBody").innerHTML = `
-        <p style="font-size:14px;line-height:1.8;text-align:center;margin-bottom:14px;">${store.popup_text}</p>
+        <p style="font-size:14px;line-height:1.8;text-align:center;margin-bottom:14px;">${escHtml(store.popup_text)}</p>
         ${store.popup_link ? `<a class="btn-watch" style="justify-content:center;text-decoration:none;" href="${store.popup_link}" target="_blank">فتح الرابط</a>` : ""}
       `;
       document.getElementById("modalBox").classList.add("open");
@@ -2356,9 +2685,15 @@
       document.getElementById("modalBox").classList.remove("open");
     }
 
-    function syncContent() {
+    function syncContent(manual = false) {
+      const topBtn = document.getElementById("topSyncBtn");
+      const accBtn = document.getElementById("accSyncBtn");
+      if (topBtn) topBtn.classList.add("spinning");
+      if (accBtn) accBtn.classList.add("spinning");
+      if (manual) showToast("جاري تحديث المحتوى...");
+
       const cached = localStorage.getItem("servtv_cache_store");
-      if (cached) {
+      if (cached && !manual) {
         try {
           store = { ...store, ...JSON.parse(cached) };
           mergeCustomM3UIntoStore();
@@ -2374,14 +2709,18 @@
         .then(data => {
           store = { ...store, ...data };
           mergeCustomM3UIntoStore();
-          localStorage.setItem("servtv_cache_store", JSON.stringify(data));
+          try { localStorage.setItem("servtv_cache_store", JSON.stringify(data)); } catch {}
           prefs.lastSync = new Date().toLocaleString("en-US");
           savePrefs();
           document.getElementById("serverStatusDot").style.background = "#10b981";
           checkActivation();
           renderHome();
           renderAccountInfo();
+          if (document.getElementById("page-live").classList.contains("active")) renderLiveCategories("");
+          if (document.getElementById("page-movies").classList.contains("active")) renderMovieCategories("");
+          if (document.getElementById("page-series").classList.contains("active")) renderSeriesCategories("");
           showPopupIfNeeded();
+          if (manual) showToast("تم تحديث المكتبة بنجاح");
         })
         .catch(() => {
           document.getElementById("serverStatusDot").style.background = "#ef4444";
@@ -2389,13 +2728,18 @@
           checkActivation();
           renderHome();
           renderAccountInfo();
+          if (manual) showToast("تعذر الاتصال بالسيرفر، تم عرض النسخة المحفوظة");
+        })
+        .finally(() => {
+          if (topBtn) topBtn.classList.remove("spinning");
+          if (accBtn) accBtn.classList.remove("spinning");
         });
     }
 
     applyTheme();
     renderHome();
     renderAccountInfo();
-    syncContent();
+    syncContent(false);
   </script>
 </body>
 </html>
