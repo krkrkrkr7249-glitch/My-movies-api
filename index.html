@@ -74,20 +74,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-
     @keyframes marquee {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(100%); }
-    }
-
-    .skeleton {
-      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite linear;
     }
 
     .toast {
@@ -761,7 +750,7 @@
       position: fixed;
       inset: 0;
       z-index: 110;
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(0, 0, 0, 0.90);
       backdrop-filter: blur(12px);
       display: none;
       align-items: flex-end;
@@ -776,8 +765,8 @@
       border: 1px solid var(--border);
       border-radius: 28px;
       width: 100%;
-      max-width: 480px;
-      max-height: 86vh;
+      max-width: 540px;
+      max-height: 88vh;
       overflow-y: auto;
       padding: 18px;
       animation: fadeSlideUp 0.24s ease;
@@ -824,6 +813,53 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .mini-chip.active {
+      background: var(--accent);
+      color: #041014;
+      border-color: var(--accent);
+    }
+
+    .embed-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .embed-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .ep-selector-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .ep-selector-row input {
+      width: 64px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px;
+      text-align: center;
+      font-weight: 800;
     }
 
     .support-card {
@@ -956,7 +992,7 @@
     <div class="section" id="recentSection" style="display:none;">
       <div class="section-header">
         <div class="section-title">أُضيف حديثاً</div>
-        <div class="see-all" onclick="openListModal('أُضيف حديثاً', allMoviesList().slice(0, 40))">عرض الكل ›</div>
+        <div class="see-all" onclick="openListModal('أُضيف حديثاً', allMoviesList().slice(0, 60))">عرض الكل ›</div>
       </div>
       <div class="row-scroll" id="homeRecent"></div>
     </div>
@@ -1076,7 +1112,7 @@
         </div>
       </div>
 
-      <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px;">ServTV Pro • AVPlayer & VLC Ready</p>
+      <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px;">ServTV Pro • TMDB Auto-Embed + AVPlayer & VLC</p>
     </div>
 
     <div id="accountSettingsView" style="display:none;">
@@ -1085,24 +1121,11 @@
         <button class="icon-btn" onclick="toggleSettingsSubpage(false)">›</button>
       </div>
 
-      <div class="section-title" style="font-size:15px;margin-bottom:8px;">المشغّل الافتراضي (AVPlayer / VLC)</div>
+      <div class="section-title" style="font-size:15px;margin-bottom:8px;">المشغّل الافتراضي (للبث المباشر والروابط الخاصة)</div>
       <div class="seg-3" style="margin-bottom:14px;">
         <button class="seg-btn" id="plr-ask" onclick="setPlayerPref('ask')">🎛️ اسألني</button>
         <button class="seg-btn" id="plr-avplayer" onclick="setPlayerPref('avplayer')">📱 AVPlayer</button>
         <button class="seg-btn" id="plr-vlc" onclick="setPlayerPref('vlc')">🧡 VLC</button>
-      </div>
-
-      <div class="section-title" style="font-size:15px;margin-bottom:8px;">خيارات العرض</div>
-      <div class="list-group">
-        <div class="list-item" onclick="cycleSetting('speed', ['سريع', 'فوري', 'متوازن'])">
-          <span>⚡ سرعة الفتح</span><span id="setSpeed" style="color:var(--muted);">سريع</span>
-        </div>
-        <div class="list-item" onclick="toggleSwitch('pip')">
-          <span>🖼️ صورة داخل صورة تلقائياً</span><div class="switch" id="sw-pip"></div>
-        </div>
-        <div class="list-item" onclick="toggleSwitch('autoNext')">
-          <span>⏭️ الحلقة التالية تلقائياً</span><div class="switch" id="sw-autoNext"></div>
-        </div>
       </div>
 
       <div class="section-title" style="font-size:15px;margin-bottom:8px;">المظهر</div>
@@ -1145,6 +1168,25 @@
   <script>
     const API_URL = "https://raw.githubusercontent.com/krkrkrkr7249-glitch/My-movies-api/main/movies.json";
 
+    // سيرفرات التشغيل التلقائي المعتمدة على رقم TMDB
+    const EMBED_SERVERS = [
+      {
+        name: "سيرفر 1 (الرئيسي)",
+        movie: id => `https://vidsrc.xyz/embed/movie?tmdb=${id}&ds_lang=ar`,
+        tv: (id, s, e) => `https://vidsrc.xyz/embed/tv?tmdb=${id}&season=${s}&episode=${e}&ds_lang=ar`
+      },
+      {
+        name: "سيرفر 2 (سريع)",
+        movie: id => `https://vidsrc.cc/v2/embed/movie/${id}`,
+        tv: (id, s, e) => `https://vidsrc.cc/v2/embed/tv/${id}/${s}/${e}`
+      },
+      {
+        name: "سيرفر 3 (احتياطي)",
+        movie: id => `https://multiembed.mov/?video_id=${id}&tmdb=1`,
+        tv: (id, s, e) => `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${s}&e=${e}`
+      }
+    ];
+
     let store = {
       app_name: "ServTV",
       app_badge: "SERV TV",
@@ -1160,7 +1202,6 @@
       top_notice: "",
       popup_text: "",
       popup_link: "",
-      parental_pin: "",
       featured: [],
       top_10: [],
       series: [],
@@ -1177,15 +1218,14 @@
       lastSync: null,
       theme: "dark",
       playerMode: "default",
-      speed: "سريع",
-      pip: true,
-      autoNext: true,
       activatedCode: null
     };
 
     let heroIdx = 0;
     let currentHeroItem = null;
     let heroTimer = null;
+    let activeEmbedItem = null;
+    let activeServerIdx = 0;
 
     function savePrefs() {
       localStorage.setItem("servtv_prefs_v2", JSON.stringify(prefs));
@@ -1317,12 +1357,11 @@
       renderHero();
       startHeroAutoSlide();
 
-      // صف أكمل المشاهدة
       const contSec = document.getElementById("continueSection");
       if (prefs.history && prefs.history.length > 0) {
         contSec.style.display = "block";
         document.getElementById("homeContinueRow").innerHTML = prefs.history.slice(0, 10).map(item => {
-          const pct = prefs.positions[item.title] || 35;
+          const pct = prefs.positions[item.title] || 40;
           return `
             <div class="poster-card" style="flex-shrink:0;" onclick='handlePlayRequest(${JSON.stringify(item)})'>
               <img src="${item.poster_url || item.backdrop_url || ""}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'">
@@ -1335,7 +1374,6 @@
         contSec.style.display = "none";
       }
 
-      // البث المباشر
       document.getElementById("homeLiveStrip").innerHTML = (store.live_channels || []).slice(0, 12).map(ch => `
         <div class="live-strip-card" onclick='handlePlayRequest(${JSON.stringify(ch)})'>
           <span class="live-pill">● مباشر</span>
@@ -1344,7 +1382,6 @@
         </div>
       `).join("") || `<p style="color:var(--muted);font-size:13px;">أضف قنوات مباشرة من لوحة الأدمن.</p>`;
 
-      // أفضل 10
       document.getElementById("homeTop10").innerHTML = (store.top_10 || []).map((item, i) => `
         <div class="top10-item" onclick='handlePlayRequest(${JSON.stringify(item)})'>
           <div class="rank-num">${item.rank || (i + 1)}</div>
@@ -1354,14 +1391,13 @@
             <div class="poster-overlay">${item.title} (${item.year || ""})</div>
           </div>
         </div>
-      `).join("") || `<p style="color:var(--muted);font-size:13px;">لا توجد عناصر في أفضل 10 بعد.</p>`;
+      `).join("") || `<p style="color:var(--muted);font-size:13px;">اسحب الأفلام من تبويب TMDB في لوحة الأدمن.</p>`;
 
-      // أضيف حديثاً
       const allM = allMoviesList();
       const recSec = document.getElementById("recentSection");
       if (allM.length > 0) {
         recSec.style.display = "block";
-        document.getElementById("homeRecent").innerHTML = allM.slice(0, 15).map(item => `
+        document.getElementById("homeRecent").innerHTML = allM.slice(0, 18).map(item => `
           <div class="poster-card" style="flex-shrink:0;" onclick='handlePlayRequest(${JSON.stringify(item)})'>
             ${item.year ? `<span class="year-pill">${item.year}</span>` : ""}
             <span class="quality-pill">FHD</span>
@@ -1373,14 +1409,13 @@
         recSec.style.display = "none";
       }
 
-      // المسلسلات
-      document.getElementById("homeSeries").innerHTML = (store.series || []).slice(0, 15).map(item => `
+      document.getElementById("homeSeries").innerHTML = (store.series || []).slice(0, 18).map(item => `
         <div class="poster-card" style="flex-shrink:0;" onclick='handlePlayRequest(${JSON.stringify(item)})'>
           ${item.year ? `<span class="year-pill">${item.year}</span>` : ""}
           <img src="${item.poster_url || ""}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'">
           <div class="poster-overlay">${item.title}</div>
         </div>
-      `).join("") || `<p style="color:var(--muted);font-size:13px;">لا توجد مسلسلات مضافة بعد.</p>`;
+      `).join("") || `<p style="color:var(--muted);font-size:13px;">اسحب المسلسلات من تبويب TMDB في لوحة الأدمن.</p>`;
     }
 
     function startHeroAutoSlide() {
@@ -1400,7 +1435,7 @@
         type: "منصة",
         year: "2026",
         language: "عربي",
-        description: "أضف المحتوى والشعارات من لوحة الأدمن لتظهر هنا."
+        description: "اسحب الأفلام والمسلسلات من TMDB في لوحة الأدمن لتظهر هنا."
       };
 
       document.getElementById("heroTitle").textContent = currentHeroItem.title;
@@ -1450,7 +1485,7 @@
     function addToHistory(item) {
       if (!item || !item.title) return;
       prefs.history = [item, ...prefs.history.filter(h => h.title !== item.title)].slice(0, 30);
-      if (!prefs.positions[item.title]) prefs.positions[item.title] = 25;
+      if (!prefs.positions[item.title]) prefs.positions[item.title] = 35;
       savePrefs();
       renderAccountInfo();
     }
@@ -1517,17 +1552,11 @@
       document.getElementById("lastSyncText").textContent = "آخر تحديث: " + txt;
       document.getElementById("favCountLabel").textContent = `${prefs.favorites.length} ›`;
       document.getElementById("histCountBadge").textContent = prefs.history.length;
-      document.getElementById("setSpeed").textContent = prefs.speed;
 
       const activePlr = prefs.playerMode === "default" ? (store.default_player || "ask") : prefs.playerMode;
       ["ask", "avplayer", "vlc"].forEach(p => {
         const b = document.getElementById("plr-" + p);
         if (b) b.classList.toggle("active", activePlr === p);
-      });
-
-      ["pip", "autoNext"].forEach(k => {
-        const sw = document.getElementById("sw-" + k);
-        if (sw) sw.classList.toggle("on", !!prefs[k]);
       });
     }
 
@@ -1535,21 +1564,6 @@
       document.getElementById("accountMainView").style.display = show ? "none" : "block";
       document.getElementById("accountSettingsView").style.display = show ? "block" : "none";
       renderAccountInfo();
-    }
-
-    function cycleSetting(key, options) {
-      const i = options.indexOf(prefs[key]);
-      prefs[key] = options[(i + 1) % options.length];
-      savePrefs();
-      renderAccountInfo();
-      showToast("تم التحديث");
-    }
-
-    function toggleSwitch(key) {
-      prefs[key] = !prefs[key];
-      savePrefs();
-      renderAccountInfo();
-      showToast("تم حفظ الإعداد");
     }
 
     function clearData(type) {
@@ -1584,43 +1598,98 @@
 
     function handlePlayRequest(item) {
       if (!item) return;
-      const url = item.stream_url || "";
+      const url = (item.stream_url || "").trim();
       addToHistory(item);
 
-      if (!url) {
-        document.getElementById("modalTitle").textContent = item.title || "ServTV";
-        document.getElementById("modalBody").innerHTML = `<p style="color:var(--accent);font-size:14px;text-align:center;">لا يوجد رابط بث مضاف لهذا العنصر حالياً.</p>`;
+      // 1. إذا كان هناك رابط بث مباشر (.mp4 أو .m3u8) افتح AVPlayer / VLC
+      if (url && !url.includes("embed")) {
+        const mode = prefs.playerMode === "default" ? (store.default_player || "ask") : prefs.playerMode;
+        if (mode === "vlc" && store.enable_vlc !== false) return openInVLC(url);
+        if (mode === "avplayer") return launchAVPlayer(item);
+
+        document.getElementById("modalTitle").textContent = item.title || "اختر المشغّل";
+        document.getElementById("modalBody").innerHTML = `
+          <p style="color:var(--muted);font-size:13px;text-align:center;">اختر المشغل المفضل لتشغيل <strong>${item.title}</strong></p>
+          <div class="player-choice-grid">
+            <div class="player-card-btn av" onclick='launchAVPlayer(${JSON.stringify(item)})'>
+              <div style="font-size:28px;margin-bottom:6px;">📱</div>
+              <div style="font-size:14px;font-weight:900;">AVPlayer المدمج</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">سريع • يدعم AirPlay</div>
+            </div>
+            <div class="player-card-btn vlc" onclick='openInVLC(${JSON.stringify(url)})'>
+              <div style="font-size:28px;margin-bottom:6px;">🧡</div>
+              <div style="font-size:14px;font-weight:900;">تطبيق VLC</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">يدعم كل الصيغ</div>
+            </div>
+          </div>
+        `;
         document.getElementById("modalBox").classList.add("open");
         return;
       }
 
-      const mode = prefs.playerMode === "default" ? (store.default_player || "ask") : prefs.playerMode;
-
-      if (mode === "vlc" && store.enable_vlc !== false) {
-        return openInVLC(url);
+      // 2. إذا كان مسحوباً من TMDB (يملك tmdb_id) افتح المشغل التلقائي المدمج
+      if (item.tmdb_id) {
+        activeEmbedItem = item;
+        activeServerIdx = 0;
+        launchEmbedPlayer(item, 0, 1, 1);
+        return;
       }
-      if (mode === "avplayer") {
-        return launchAVPlayer(item);
-      }
 
-      // وضع الاختيار بين المشغلين (AVPlayer أو VLC)
-      document.getElementById("modalTitle").textContent = item.title || "اختر المشغّل";
+      document.getElementById("modalTitle").textContent = item.title || "ServTV";
+      document.getElementById("modalBody").innerHTML = `<p style="color:var(--accent);font-size:14px;text-align:center;">لا يوجد رابط تشغيل أو معرف TMDB لهذا العنصر.</p>`;
+      document.getElementById("modalBox").classList.add("open");
+    }
+
+    function launchEmbedPlayer(item, srvIdx, season, episode) {
+      activeEmbedItem = item;
+      activeServerIdx = srvIdx;
+      const isTv = item.type === "مسلسل";
+      const srv = EMBED_SERVERS[srvIdx] || EMBED_SERVERS[0];
+      const embedUrl = isTv ? srv.tv(item.tmdb_id, season, episode) : srv.movie(item.tmdb_id);
+
+      document.getElementById("modalTitle").textContent = item.title || "مشاهدة";
       document.getElementById("modalBody").innerHTML = `
-        <p style="color:var(--muted);font-size:13px;text-align:center;">اختر المشغل المفضل لتشغيل <strong>${item.title}</strong></p>
-        <div class="player-choice-grid">
-          <div class="player-card-btn av" onclick='launchAVPlayer(${JSON.stringify(item)})'>
-            <div style="font-size:28px;margin-bottom:6px;">📱</div>
-            <div style="font-size:14px;font-weight:900;">AVPlayer المدمج</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:3px;">سريع • يدعم AirPlay و PiP</div>
+        <div class="player-controls-bar" style="margin-top:0;">
+          ${EMBED_SERVERS.map((s, i) => `
+            <button class="mini-chip ${i === srvIdx ? "active" : ""}" onclick="switchEmbedServer(${i})">${s.name}</button>
+          `).join("")}
+        </div>
+
+        ${isTv ? `
+          <div class="ep-selector-row">
+            <span style="font-size:12px;font-weight:800;">الموسم:</span>
+            <input id="embSeason" type="number" min="1" value="${season}" />
+            <span style="font-size:12px;font-weight:800;">الحلقة:</span>
+            <input id="embEpisode" type="number" min="1" value="${episode}" />
+            <button class="mini-chip active" style="margin-right:auto;" onclick="reloadEpisodeEmbed()">تشغيل الحلقة</button>
           </div>
-          <div class="player-card-btn vlc" onclick='openInVLC(${JSON.stringify(url)})'>
-            <div style="font-size:28px;margin-bottom:6px;">🧡</div>
-            <div style="font-size:14px;font-weight:900;">تطبيق VLC</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:3px;">يدعم MKV والترجمات</div>
-          </div>
+        ` : ""}
+
+        <div class="embed-frame-wrap">
+          <iframe src="${embedUrl}" allowfullscreen frameborder="0" referrerpolicy="origin" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+        </div>
+
+        <p style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7;">${item.description || ""}</p>
+        <div class="player-controls-bar">
+          <button class="mini-chip" onclick='toggleFavorite(${JSON.stringify(item)})'>🤍 إضافة لقائمتي</button>
+          <button class="mini-chip" onclick='shareItem(${JSON.stringify(item)})'>↗ مشاركة</button>
         </div>
       `;
       document.getElementById("modalBox").classList.add("open");
+    }
+
+    function switchEmbedServer(idx) {
+      if (!activeEmbedItem) return;
+      const s = document.getElementById("embSeason") ? parseInt(document.getElementById("embSeason").value, 10) || 1 : 1;
+      const e = document.getElementById("embEpisode") ? parseInt(document.getElementById("embEpisode").value, 10) || 1 : 1;
+      launchEmbedPlayer(activeEmbedItem, idx, s, e);
+    }
+
+    function reloadEpisodeEmbed() {
+      if (!activeEmbedItem) return;
+      const s = parseInt(document.getElementById("embSeason").value, 10) || 1;
+      const e = parseInt(document.getElementById("embEpisode").value, 10) || 1;
+      launchEmbedPlayer(activeEmbedItem, activeServerIdx, s, e);
     }
 
     function launchAVPlayer(item) {
@@ -1658,7 +1727,7 @@
     function openListModal(title, items = []) {
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalBody").innerHTML = items.length
-        ? `<div class="grid-2">${items.slice(0, 80).map(it => `
+        ? `<div class="grid-2">${items.slice(0, 100).map(it => `
             <div class="poster-card" onclick='closeModal();handlePlayRequest(${JSON.stringify(it)})'>
               ${it.year ? `<span class="year-pill">${it.year}</span>` : ""}
               <img src="${it.poster_url || it.backdrop_url || ""}" alt="${it.title}" loading="lazy" onerror="this.style.display='none'">
@@ -1691,7 +1760,7 @@
 
     function runModalSearch(q) {
       const term = normalizeAr(q.trim());
-      const res = (window._searchPool || []).filter(i => normalizeAr(i.title).includes(term)).slice(0, 40);
+      const res = (window._searchPool || []).filter(i => normalizeAr(i.title).includes(term)).slice(0, 50);
       document.getElementById("modalSearchGrid").innerHTML = res.length
         ? res.map(it => `
             <div class="poster-card" onclick='closeModal();handlePlayRequest(${JSON.stringify(it)})'>
