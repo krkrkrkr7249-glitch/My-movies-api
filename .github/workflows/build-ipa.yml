@@ -30,7 +30,19 @@ jobs:
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/ios
           npx cap add ios
-          sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '15.0'/g" ios/App/Podfile
+          python3 -c '
+          p = "ios/App/Podfile"
+          txt = open(p).read()
+          lines = []
+          replaced = False
+          for line in txt.splitlines():
+              if "platform :ios" in line and not replaced:
+                  lines.append("platform :ios, '\''16.0'\''")
+                  replaced = True
+              else:
+                  lines.append(line)
+          open(p, "w").write("\n".join(lines) + "\n")
+          '
           npx cap sync ios
 
       - name: Build iOS Archive (Unsigned IPA)
