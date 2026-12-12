@@ -1,0 +1,9 @@
+{
+  "appId": "com.servtv.app",
+  "appName": "Serv TV",
+  "webDir": "www",
+  "server": {
+    "url": "https://krkrkrkr7249-glitch.github.io/My-movies-api/",
+    "cleartext": false
+  }
+}
