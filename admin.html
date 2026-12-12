@@ -342,6 +342,7 @@
   <button class="floating-save" onclick="pushToGitHub()">💾 حفظ ونشر التعديلات مباشرة للتطبيق</button>
 
   <script>
+    const DEFAULT_TOKEN = "";
     let currentSection = "settings";
     let fileSha = null;
 
@@ -356,9 +357,8 @@
       live: []
     };
 
-    // استرجاع التوكن المحفوظ محلياً
-    const savedToken = localStorage.getItem("servtv_gh_token");
-    if (savedToken) document.getElementById("ghToken").value = savedToken;
+    const savedToken = localStorage.getItem("servtv_gh_token") || DEFAULT_TOKEN;
+    document.getElementById("ghToken").value = savedToken;
 
     function saveTokenLocal() {
       localStorage.setItem("servtv_gh_token", document.getElementById("ghToken").value.trim());
@@ -502,7 +502,7 @@
     async function loadFromGitHub() {
       const owner = document.getElementById("ghOwner").value.trim();
       const repo = document.getElementById("ghRepo").value.trim();
-      const token = document.getElementById("ghToken").value.trim();
+      const token = document.getElementById("ghToken").value.trim() || DEFAULT_TOKEN;
       const status = document.getElementById("syncStatus");
 
       status.textContent = "جاري جلب البيانات من GitHub...";
@@ -525,7 +525,7 @@
     async function pushToGitHub() {
       const owner = document.getElementById("ghOwner").value.trim();
       const repo = document.getElementById("ghRepo").value.trim();
-      const token = document.getElementById("ghToken").value.trim();
+      const token = document.getElementById("ghToken").value.trim() || DEFAULT_TOKEN;
       const status = document.getElementById("syncStatus");
 
       if (!token) {
