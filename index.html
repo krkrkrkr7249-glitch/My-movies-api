@@ -687,32 +687,6 @@
       border-color: var(--accent);
     }
 
-    .switch {
-      width: 44px;
-      height: 24px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      position: relative;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .switch::after {
-      content: "";
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #fff;
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      transition: 0.2s;
-    }
-
-    .switch.on { background: var(--accent); }
-    .switch.on::after { right: 22px; }
-
     .bottom-nav {
       position: fixed;
       bottom: calc(var(--safe-bottom) + 6px);
@@ -799,7 +773,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       margin-top: 10px;
       flex-wrap: wrap;
     }
@@ -809,8 +783,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 12px;
+      padding: 6px 10px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1168,22 +1142,27 @@
   <script>
     const API_URL = "https://raw.githubusercontent.com/krkrkrkr7249-glitch/My-movies-api/main/movies.json";
 
-    // سيرفرات التشغيل التلقائي المعتمدة على رقم TMDB
+    // سيرفرات التشغيل التلقائي المحدثة
     const EMBED_SERVERS = [
       {
-        name: "سيرفر 1 (الرئيسي)",
-        movie: id => `https://vidsrc.xyz/embed/movie?tmdb=${id}&ds_lang=ar`,
-        tv: (id, s, e) => `https://vidsrc.xyz/embed/tv?tmdb=${id}&season=${s}&episode=${e}&ds_lang=ar`
+        name: "سيرفر 1 (VidLink)",
+        movie: id => `https://vidlink.pro/movie/${id}?primaryColor=10b981&autoplay=false`,
+        tv: (id, s, e) => `https://vidlink.pro/tv/${id}/${s}/${e}?primaryColor=10b981&autoplay=false`
       },
       {
-        name: "سيرفر 2 (سريع)",
-        movie: id => `https://vidsrc.cc/v2/embed/movie/${id}`,
-        tv: (id, s, e) => `https://vidsrc.cc/v2/embed/tv/${id}/${s}/${e}`
+        name: "سيرفر 2 (AutoEmbed)",
+        movie: id => `https://player.autoembed.cc/embed/movie/${id}`,
+        tv: (id, s, e) => `https://player.autoembed.cc/embed/tv/${id}/${s}/${e}`
       },
       {
-        name: "سيرفر 3 (احتياطي)",
-        movie: id => `https://multiembed.mov/?video_id=${id}&tmdb=1`,
-        tv: (id, s, e) => `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${s}&e=${e}`
+        name: "سيرفر 3 (MoviesAPI)",
+        movie: id => `https://moviesapi.club/movie/${id}`,
+        tv: (id, s, e) => `https://moviesapi.club/tv/${id}-${s}-${e}`
+      },
+      {
+        name: "سيرفر 4 (2Embed)",
+        movie: id => `https://www.2embed.cc/embed/${id}`,
+        tv: (id, s, e) => `https://www.2embed.cc/embedtv/${id}&s=${s}&e=${e}`
       }
     ];
 
@@ -1226,6 +1205,7 @@
     let heroTimer = null;
     let activeEmbedItem = null;
     let activeServerIdx = 0;
+    let sandboxEnabled = true;
 
     function savePrefs() {
       localStorage.setItem("servtv_prefs_v2", JSON.stringify(prefs));
@@ -1627,10 +1607,11 @@
         return;
       }
 
-      // 2. إذا كان مسحوباً من TMDB (يملك tmdb_id) افتح المشغل التلقائي المدمج
+      // 2. إذا كان مسحوباً من TMDB (يملك tmdb_id) افتح المشغل التلقائي المدمج مع حظر التحويلات
       if (item.tmdb_id) {
         activeEmbedItem = item;
         activeServerIdx = 0;
+        sandboxEnabled = true;
         launchEmbedPlayer(item, 0, 1, 1);
         return;
       }
@@ -1646,6 +1627,9 @@
       const isTv = item.type === "مسلسل";
       const srv = EMBED_SERVERS[srvIdx] || EMBED_SERVERS[0];
       const embedUrl = isTv ? srv.tv(item.tmdb_id, season, episode) : srv.movie(item.tmdb_id);
+      const sandboxAttr = sandboxEnabled
+        ? `sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"`
+        : "";
 
       document.getElementById("modalTitle").textContent = item.title || "مشاهدة";
       document.getElementById("modalBody").innerHTML = `
@@ -1666,16 +1650,26 @@
         ` : ""}
 
         <div class="embed-frame-wrap">
-          <iframe src="${embedUrl}" allowfullscreen frameborder="0" referrerpolicy="origin" allow="autoplay; fullscreen; picture-in-picture"></iframe>
+          <iframe src="${embedUrl}" ${sandboxAttr} allowfullscreen frameborder="0" referrerpolicy="no-referrer" allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
+        </div>
+
+        <div class="player-controls-bar">
+          <button class="mini-chip ${sandboxEnabled ? "active" : ""}" onclick="toggleSandboxMode()">${sandboxEnabled ? "🛡️ حظر الإعلانات: مفعّل" : "🛡️ حظر الإعلانات: متوقف"}</button>
+          <a class="mini-chip" style="text-decoration:none;" href="${embedUrl}" target="_blank" rel="noopener">🌐 فتح في Safari</a>
+          <button class="mini-chip" onclick='toggleFavorite(${JSON.stringify(item)})'>🤍 قائمتي</button>
         </div>
 
         <p style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7;">${item.description || ""}</p>
-        <div class="player-controls-bar">
-          <button class="mini-chip" onclick='toggleFavorite(${JSON.stringify(item)})'>🤍 إضافة لقائمتي</button>
-          <button class="mini-chip" onclick='shareItem(${JSON.stringify(item)})'>↗ مشاركة</button>
-        </div>
       `;
       document.getElementById("modalBox").classList.add("open");
+    }
+
+    function toggleSandboxMode() {
+      sandboxEnabled = !sandboxEnabled;
+      const s = document.getElementById("embSeason") ? parseInt(document.getElementById("embSeason").value, 10) || 1 : 1;
+      const e = document.getElementById("embEpisode") ? parseInt(document.getElementById("embEpisode").value, 10) || 1 : 1;
+      launchEmbedPlayer(activeEmbedItem, activeServerIdx, s, e);
+      showToast(sandboxEnabled ? "تم تفعيل حظر التحويلات الخارجية" : "تم إيقاف الحظر للسيرفر");
     }
 
     function switchEmbedServer(idx) {
