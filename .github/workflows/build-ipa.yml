@@ -2,6 +2,9 @@ name: Build Serv TV iOS IPA
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build-ios:
@@ -19,7 +22,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
-          cp admin.html www/admin.html
+          [ -f admin.html ] && cp admin.html www/admin.html || true
           [ -f movies.json ] && cp movies.json www/movies.json || true
 
       - name: Install Capacitor & iOS Platform
