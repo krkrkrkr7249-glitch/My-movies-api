@@ -2,349 +2,612 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>لوحة تحكم الأدمن - Serv TV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>لوحة تحكم ServTV Pro</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090b10;
-      --card: #131722;
-      --input: #0d1018;
+      --bg: #07090e;
+      --surface: #111622;
+      --surface-2: #192032;
       --accent: #10b981;
-      --border: rgba(255, 255, 255, 0.12);
+      --accent-2: #06b6d4;
+      --violet: #8b5cf6;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --danger: #ef4444;
-      --success: #10b981;
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       background: var(--bg);
       color: var(--text);
-      padding: 16px 14px 104px;
+      padding-top: calc(var(--safe-top) + 64px);
+      padding-bottom: calc(var(--safe-bottom) + 90px);
+      overflow-x: hidden;
     }
 
-    .header {
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(var(--safe-top) + 10px) 16px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .header h1 { font-size: 20px; font-weight: 900; }
+    .topbar h1 {
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     .badge {
-      background: var(--accent);
-      color: #061018;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #051014;
+      font-size: 11px;
       font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-      margin-top: 10px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    textarea { min-height: 70px; resize: vertical; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-    .btn {
+    .btn-save-top {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041014;
       border: none;
       border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 800;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 900;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-primary { background: var(--accent); color: #061018; width: 100%; margin-top: 14px; font-weight: 900; }
-    .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
-    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-
-    .upload-box {
-      background: var(--input);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 6px;
-    }
-
-    .preview-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .thumb-preview {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: #1a2030;
     }
 
     .tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding: 10px 14px;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: calc(var(--safe-top) + 56px);
+      z-index: 40;
     }
 
+    .tabs::-webkit-scrollbar { display: none; }
+
     .tab-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 8px 14px;
-      border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      color: #061018;
-      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041014;
+      border-color: transparent;
+    }
+
+    .container {
+      padding: 16px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .stat-box span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
       font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041014;
+    }
+
+    .btn-violet {
+      background: linear-gradient(135deg, var(--violet), #6366f1);
+      color: #fff;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
     }
 
     .item-row {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
     }
 
-    .item-info { flex: 1; min-width: 0; }
-    .item-info h4 { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .item-info p { font-size: 12px; color: var(--muted); }
-    .item-actions { display: flex; gap: 6px; }
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
 
-    .floating-save {
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      z-index: 60;
-      background: var(--success);
-      color: #061018;
+    .item-thumb {
+      width: 42px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #090c14;
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
       border: none;
-      border-radius: 18px;
-      padding: 14px;
-      font-size: 15px;
-      font-weight: 900;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .status-bar { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .switch-row:last-child { border-bottom: none; }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--safe-bottom) + 20px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .preview-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      margin-top: 8px;
+    }
+
+    .log-box {
+      background: #05070b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      color: #34d399;
+      margin-top: 10px;
+      max-height: 140px;
+      overflow-y: auto;
+      line-height: 1.7;
+    }
   </style>
 </head>
 <body>
 
-  <div class="header">
-    <h1>لوحة تحكم الأدمن</h1>
-    <span class="badge">Serv TV</span>
-  </div>
+  <div class="toast" id="toast"></div>
 
-  <div class="card">
-    <div class="card-title">
-      <span>1. الربط المباشر بقاعدة البيانات (GitHub API)</span>
-      <button class="btn btn-secondary btn-sm" onclick="loadFromGitHub()">جلب البيانات</button>
-    </div>
-    <div class="row-2">
-      <div>
-        <label>اسم المستخدم</label>
-        <input id="ghOwner" value="krkrkrkr7249-glitch" />
-      </div>
-      <div>
-        <label>اسم المستودع</label>
-        <input id="ghRepo" value="My-movies-api" />
-      </div>
-    </div>
-    <label>GitHub Token (يُحفظ في متصفحك فقط)</label>
-    <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" onchange="saveTokenLocal()" />
-    <div class="status-bar" id="syncStatus">جاهز للتحميل والتعديل</div>
+  <div class="topbar">
+    <h1>⚙️ إدارة <span id="topAppName">ServTV</span> <span class="badge">PRO</span></h1>
+    <button class="btn-save-top" onclick="pushToGitHub()">☁️ حفظ ونشر</button>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="openSection('settings', this)">⚙️ إعدادات التطبيق والشعارات</button>
-    <button class="tab-btn" onclick="openSection('featured', this)">⭐ السلايدر الرئيسي</button>
-    <button class="tab-btn" onclick="openSection('top_10', this)">🔥 أفضل 10</button>
-    <button class="tab-btn" onclick="openSection('series', this)">📺 المسلسلات</button>
-    <button class="tab-btn" onclick="openSection('live', this)">📡 البث المباشر</button>
-    <button class="tab-btn" onclick="openSection('export', this)">📋 JSON</button>
+    <button class="tab-btn active" onclick="openTab('bulk', this)">🚀 استيراد جماعي</button>
+    <button class="tab-btn" onclick="openTab('brand', this)">🎨 الهوية والأيقونة</button>
+    <button class="tab-btn" onclick="openTab('content', this)">🎬 إدارة المحتوى</button>
+    <button class="tab-btn" onclick="openTab('pro', this)">💎 إضافات احترافية</button>
+    <button class="tab-btn" onclick="openTab('github', this)">🔑 ربط GitHub</button>
   </div>
 
-  <!-- قسم إعدادات التطبيق والشعارات -->
-  <div id="sec-settings" class="card">
-    <div class="card-title">هوية التطبيق، الشعارات، وبيانات التواصل</div>
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-box"><strong id="stMovies">0</strong><span>الأفلام</span></div>
+      <div class="stat-box"><strong id="stSeries">0</strong><span>المسلسلات</span></div>
+      <div class="stat-box"><strong id="stLive">0</strong><span>البث المباشر</span></div>
+      <div class="stat-box"><strong id="stCats">0</strong><span>التصنيفات</span></div>
+    </div>
 
-    <div class="row-2">
-      <div>
-        <label>اسم التطبيق</label>
-        <input id="cfgAppName" value="Serv TV" oninput="syncConfigFields()" />
+    <!-- 1. الاستيراد الجماعي -->
+    <div id="tab-bulk" class="panel active">
+      <div class="card">
+        <div class="card-title">⚡ 1. سحب تلقائي من سيرفر Xtream Codes</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">أدخل بيانات أي سيرفر Xtream لسحب الأفلام والمسلسلات والقنوات مع بوستراتها وتصنيفاتها دفعة واحدة.</p>
+        <label>رابط السيرفر (Host URL)</label>
+        <input id="xtHost" type="url" placeholder="http://example.com:8080" dir="ltr" />
+        <div class="row-2">
+          <div>
+            <label>اسم المستخدم (Username)</label>
+            <input id="xtUser" type="text" placeholder="username" dir="ltr" />
+          </div>
+          <div>
+            <label>كلمة المرور (Password)</label>
+            <input id="xtPass" type="password" placeholder="password" dir="ltr" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>نوع المحتوى المسحوب</label>
+            <select id="xtType">
+              <option value="all">الكل (أفلام + مسلسلات + مباشر)</option>
+              <option value="vod">الأفلام فقط (VOD)</option>
+              <option value="series">المسلسلات فقط (Series)</option>
+              <option value="live">القنوات المباشرة فقط (Live)</option>
+            </select>
+          </div>
+          <div>
+            <label>الحد الأقصى لكل قسم</label>
+            <select id="xtLimit">
+              <option value="300">300 عنصر (سريع وخفيف)</option>
+              <option value="1000" selected>1000 عنصر (موصى به)</option>
+              <option value="3000">3000 عنصر</option>
+              <option value="99999">الكل بدون حد</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="importFromXtream()">🚀 سحب وإضافة المحتوى الآن</button>
+        <div class="log-box" id="xtLog" style="display:none;"></div>
       </div>
-      <div>
-        <label>شارة الشعار</label>
-        <input id="cfgBadge" value="SERV TV" oninput="syncConfigFields()" />
+
+      <div class="card">
+        <div class="card-title">📂 2. استيراد ملف أو رابط M3U / M3U8</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">ارفع ملف <code dir="ltr">.m3u</code> أو الصق رابط القائمة ليتم توزيعها تلقائياً على الأفلام والمسلسلات والمباشر.</p>
+        <label>اختر ملف M3U من جهازك</label>
+        <input type="file" accept=".m3u,.m3u8,.txt" onchange="handleM3UFile(event)" />
+        <label>أو الصق رابط M3U مباشر</label>
+        <input id="m3uUrl" type="url" placeholder="https://example.com/playlist.m3u" dir="ltr" />
+        <button class="btn btn-violet" onclick="importFromM3UUrl()">📥 استيراد من الرابط</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📝 3. لصق جماعي سريع (سطر لكل فيلم)</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">الصق عشرات الأفلام دفعة واحدة بالصيغة: <br><code dir="ltr">اسم الفيلم | رابط التشغيل | رابط البوستر | السنة | التصنيف</code></p>
+        <label>القسم المستهدف</label>
+        <select id="bulkTarget">
+          <option value="movies">الأفلام + التصنيفات</option>
+          <option value="top_10">أفضل 10 أفلام</option>
+          <option value="featured">الواجهة الرئيسية (Hero)</option>
+          <option value="series">المسلسلات</option>
+          <option value="live">البث المباشر</option>
+        </select>
+        <label>قائمة الروابط</label>
+        <textarea id="bulkLines" placeholder="Interstellar | https://.../movie.mp4 | https://.../poster.jpg | 2014 | خيال علمي"></textarea>
+        <button class="btn btn-dark" onclick="importBulkLines()">➕ إضافة القائمة دفعة واحدة</button>
       </div>
     </div>
 
-    <div class="upload-box">
-      <label style="margin-top:0;">🖼️ شعار التطبيق (اختر صورة من ملفات جهازك)</label>
-      <input type="file" accept="image/*" onchange="handleImageUpload(event, 'logo_url', 'logoPreview')" />
-      <div class="preview-row">
-        <img id="logoPreview" class="thumb-preview" alt="شعار التطبيق" />
-        <button class="btn btn-danger btn-sm" onclick="clearBrandingImage('logo_url', 'logoPreview')">إزالة شعار التطبيق</button>
+    <!-- 2. الهوية والأيقونة -->
+    <div id="tab-brand" class="panel">
+      <div class="card">
+        <div class="card-title">🎨 اسم التطبيق وأيقونة الآيفون</div>
+        <div class="row-2">
+          <div>
+            <label>اسم التطبيق</label>
+            <input id="inAppName" type="text" placeholder="ServTV" />
+          </div>
+          <div>
+            <label>الشارة (Badge)</label>
+            <input id="inAppBadge" type="text" placeholder="SERV TV" />
+          </div>
+        </div>
+
+        <label>أيقونة التطبيق الخارجية (تُسحب تلقائياً عند بناء IPA)</label>
+        <input type="file" accept="image/png,image/jpeg" onchange="uploadIconImage(event)" />
+        <input id="inSiteIcon" type="text" placeholder="أو ضع رابط مباشر لصورة PNG مربعة 1024x1024" dir="ltr" style="margin-top:8px;" />
+        <img id="iconPreview" class="preview-icon" alt="Icon Preview" />
+
+        <label>رابط الشعار الداخلي (Header Logo)</label>
+        <input id="inLogoUrl" type="text" placeholder="https://..." dir="ltr" />
+      </div>
+
+      <div class="card">
+        <div class="card-title">💬 روابط الدعم الفني والاشتراكات</div>
+        <label>رقم الواتساب</label>
+        <input id="inWhatsapp" type="text" placeholder="9665XXXXXXXX" dir="ltr" />
+        <div class="row-2">
+          <div>
+            <label>يوزر تليجرام الدعم</label>
+            <input id="inTgUser" type="text" placeholder="username" dir="ltr" />
+          </div>
+          <div>
+            <label>يوزر قناة التليجرام</label>
+            <input id="inTgChan" type="text" placeholder="channel_name" dir="ltr" />
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="upload-box">
-      <label style="margin-top:0;">🌐 شعار الموقع / أيقونة التطبيق (اختر صورة من ملفات جهازك)</label>
-      <input type="file" accept="image/*" onchange="handleImageUpload(event, 'site_icon_url', 'siteIconPreview')" />
-      <div class="preview-row">
-        <img id="siteIconPreview" class="thumb-preview" alt="شعار الموقع" />
-        <button class="btn btn-danger btn-sm" onclick="clearBrandingImage('site_icon_url', 'siteIconPreview')">إزالة شعار الموقع</button>
+    <!-- 3. إدارة المحتوى -->
+    <div id="tab-content" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>🗂️ تصفح وحذف العناصر المضافة</span>
+          <button class="del-btn" onclick="clearAllContent()">🗑️ تصفير كل المحتوى</button>
+        </div>
+        <label>اختر القسم لعرض عناصره</label>
+        <select id="manageSection" onchange="renderContentManager()">
+          <option value="featured">الواجهة الرئيسية (Featured Hero)</option>
+          <option value="top_10">أفضل 10 أفلام (Top 10)</option>
+          <option value="series">المسلسلات (Series)</option>
+          <option value="live_channels">البث المباشر (Live Channels)</option>
+          <option value="movie_categories">تصنيفات الأفلام</option>
+          <option value="series_categories">تصنيفات المسلسلات</option>
+          <option value="live_categories">تصنيفات المباشر</option>
+        </select>
+        <input id="manageSearch" type="text" placeholder="ابحث بالاسم داخل القسم..." oninput="renderContentManager()" style="margin-top:10px;margin-bottom:12px;" />
+        <div id="manageList"></div>
       </div>
     </div>
 
-    <label>رقم واتساب الدعم</label>
-    <input id="cfgWhatsapp" value="0533715797" oninput="syncConfigFields()" />
-
-    <div class="row-2">
-      <div>
-        <label>يوزر تليجرام الدعم</label>
-        <input id="cfgTgUser" value="serv_store" oninput="syncConfigFields()" />
+    <!-- 4. إضافات احترافية -->
+    <div id="tab-pro" class="panel">
+      <div class="card">
+        <div class="card-title">▶️ إعدادات المشغلات (AVPlayer & VLC)</div>
+        <label>المشغل الافتراضي عند فتح أي فيلم أو قناة</label>
+        <select id="inDefaultPlayer">
+          <option value="ask">اسأل المستخدم (AVPlayer أو VLC)</option>
+          <option value="avplayer">AVPlayer المدمج (تلقائي)</option>
+          <option value="vlc">تطبيق VLC الخارجي (تلقائي)</option>
+        </select>
+        <div class="switch-row" style="margin-top:10px;">
+          <div>
+            <strong style="font-size:13px;">تفعيل زر التحويل السريع لـ VLC</strong>
+            <div style="font-size:11px;color:var(--muted);">يظهر زر فتح في VLC داخل صفحة المشاهدة</div>
+          </div>
+          <input id="inEnableVlc" type="checkbox" style="width:20px;height:20px;" checked />
+        </div>
       </div>
-      <div>
-        <label>قناة تليجرام</label>
-        <input id="cfgTgChan" value="serv_plus1" oninput="syncConfigFields()" />
+
+      <div class="card">
+        <div class="card-title">🔐 نظام أكواد التفعيل والاشتراكات</div>
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:13px;">قفل التطبيق بكود اشتراك</strong>
+            <div style="font-size:11px;color:var(--muted);">لن يفتح المحتوى إلا بعد إدخال كود فعال</div>
+          </div>
+          <input id="inLockEnabled" type="checkbox" style="width:20px;height:20px;" />
+        </div>
+        <div class="row-2">
+          <div>
+            <label>مدة الكود الجديد (بالأيام)</label>
+            <input id="inCodeDays" type="number" value="30" />
+          </div>
+          <div>
+            <label>عدد الأكواد المولدة</label>
+            <input id="inCodeCount" type="number" value="5" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="generateCodes()">🎟️ توليد أكواد تفعيل جديدة</button>
+        <div id="codesList" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📢 الإعلانات والتنبيهات والتحديثات</div>
+        <label>شريط تنبيه علوي متحرك داخل التطبيق (اتركه فارغاً للإخفاء)</label>
+        <input id="inTopNotice" type="text" placeholder="مثال: تمت إضافة أحدث أفلام 2026 بجودة 4K 🔥" />
+
+        <label>إعلان منبثق عند فتح التطبيق (نص الإعلان)</label>
+        <input id="inPopupText" type="text" placeholder="اشترك الآن واحصل على جميع القنوات الرياضية" />
+        <label>رابط زر الإعلان المنبثق</label>
+        <input id="inPopupLink" type="url" placeholder="https://t.me/..." dir="ltr" />
+
+        <label>الرمز السري للرقابة الأبوية (4 أرقام - اختياري)</label>
+        <input id="inPinCode" type="text" maxlength="4" placeholder="0000" dir="ltr" />
+      </div>
+    </div>
+
+    <!-- 5. ربط GitHub والحفظ -->
+    <div id="tab-github" class="panel">
+      <div class="card">
+        <div class="card-title">🔑 إعدادات النشر المباشر إلى GitHub</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">أدخل رمز GitHub Personal Access Token مرة واحدة ليتم حفظ جميع التعديلات مباشرة في <code dir="ltr">movies.json</code> وتحديث تطبيق المشتركين فوراً.</p>
+        <label>GitHub Token (صلاحية repo)</label>
+        <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" dir="ltr" />
+        <div class="row-2">
+          <div>
+            <label>اسم الحساب (Owner)</label>
+            <input id="ghOwner" type="text" value="krkrkrkr7249-glitch" dir="ltr" />
+          </div>
+          <div>
+            <label>اسم المستودع (Repo)</label>
+            <input id="ghRepo" type="text" value="My-movies-api" dir="ltr" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="pushToGitHub()">☁️ حفظ ونشر التعديلات على GitHub</button>
+        <button class="btn btn-dark" onclick="loadFromGitHub()">🔄 جلب أحدث نسخة من GitHub</button>
+        <div class="row-2">
+          <button class="btn btn-dark" onclick="downloadJSON()">⬇️ تحميل ملف movies.json</button>
+          <button class="btn btn-dark" onclick="copyJSON()">📋 نسخ كود JSON</button>
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- قسم إدارة المحتوى -->
-  <div id="sec-content" class="card" style="display:none;">
-    <div class="card-title">
-      <span id="sectionHeading">إدارة السلايدر الرئيسي</span>
-      <span id="itemsCount" style="font-size:12px;color:var(--muted);">0 عناصر</span>
-    </div>
-
-    <input type="hidden" id="editIndex" value="-1" />
-
-    <div class="row-2">
-      <div>
-        <label>اسم الفيلم / المسلسل / القناة</label>
-        <input id="fTitle" placeholder="مثال: اسم العمل" />
-      </div>
-      <div>
-        <label>السنة أو الجودة</label>
-        <input id="fYear" placeholder="2026 أو HD" />
-      </div>
-    </div>
-
-    <div class="row-2">
-      <div>
-        <label>النوع</label>
-        <input id="fType" placeholder="فيلم / مسلسل / مباشر" />
-      </div>
-      <div>
-        <label>اللغة أو الترتيب (1-10)</label>
-        <input id="fLangOrRank" placeholder="عربي أو 1" />
-      </div>
-    </div>
-
-    <label>رابط البوستر أو الخلفية (صورة)</label>
-    <input id="fPoster" placeholder="https://..." />
-
-    <label>رابط الفيديو أو البث المباشر (.m3u8 / .mp4)</label>
-    <input id="fStream" placeholder="https://.../video.m3u8" />
-
-    <label>الوصف المختصر</label>
-    <textarea id="fDesc" placeholder="تفاصيل العمل..."></textarea>
-
-    <button class="btn btn-primary" onclick="saveItemForm()">+ إضافة / تحديث في القائمة</button>
-
-    <div id="itemsList" style="margin-top:16px;"></div>
-  </div>
-
-  <!-- قسم JSON -->
-  <div id="sec-export" class="card" style="display:none;">
-    <div class="card-title">
-      <span>كود JSON النهائي</span>
-      <button class="btn btn-secondary btn-sm" onclick="copyJSON()">نسخ الكود</button>
-    </div>
-    <textarea id="rawJsonOutput" style="min-height:240px;direction:ltr;font-family:monospace;font-size:12px;"></textarea>
-  </div>
-
-  <button class="floating-save" onclick="pushToGitHub()">💾 حفظ ونشر التعديلات لجميع المستخدمين</button>
 
   <script>
-    const DEFAULT_TOKEN = "";
-    let currentSection = "settings";
-    let fileSha = null;
+    const RAW_URL = "https://raw.githubusercontent.com/krkrkrkr7249-glitch/My-movies-api/main/movies.json";
 
     let db = {
-      app_name: "Serv TV",
+      app_name: "ServTV",
       app_badge: "SERV TV",
       logo_url: "",
       site_icon_url: "",
-      whatsapp_number: "0533715797",
-      telegram_user: "serv_store",
-      telegram_channel: "serv_plus1",
+      whatsapp_number: "",
+      telegram_user: "",
+      telegram_channel: "",
+      default_player: "ask",
+      enable_vlc: true,
+      activation_enabled: false,
+      activation_codes: [],
+      top_notice: "",
+      popup_text: "",
+      popup_link: "",
+      parental_pin: "",
       featured: [],
       top_10: [],
       series: [],
@@ -354,286 +617,465 @@
       series_categories: []
     };
 
-    const savedToken = localStorage.getItem("servtv_gh_token") || DEFAULT_TOKEN;
-    if (savedToken) document.getElementById("ghToken").value = savedToken;
+    let currentFileSha = null;
 
-    function saveTokenLocal() {
-      localStorage.setItem("servtv_gh_token", document.getElementById("ghToken").value.trim());
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function compressImageFile(file, maxSize, quality, callback) {
+    function openTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (id === "content") renderContentManager();
+      if (id === "pro") renderCodes();
+    }
+
+    function updateStats() {
+      const totalMovies = (db.featured?.length || 0) + (db.top_10?.length || 0) +
+        (db.movie_categories || []).reduce((a, c) => a + (c.items?.length || 0), 0);
+      const totalCats = (db.movie_categories?.length || 0) + (db.series_categories?.length || 0) + (db.live_categories?.length || 0);
+      document.getElementById("stMovies").textContent = totalMovies;
+      document.getElementById("stSeries").textContent = db.series?.length || 0;
+      document.getElementById("stLive").textContent = db.live_channels?.length || 0;
+      document.getElementById("stCats").textContent = totalCats;
+      document.getElementById("topAppName").textContent = db.app_name || "ServTV";
+    }
+
+    function syncFormFromDB() {
+      document.getElementById("inAppName").value = db.app_name || "ServTV";
+      document.getElementById("inAppBadge").value = db.app_badge || "SERV TV";
+      document.getElementById("inSiteIcon").value = db.site_icon_url || "";
+      document.getElementById("inLogoUrl").value = db.logo_url || "";
+      document.getElementById("inWhatsapp").value = db.whatsapp_number || "";
+      document.getElementById("inTgUser").value = db.telegram_user || "";
+      document.getElementById("inTgChan").value = db.telegram_channel || "";
+      document.getElementById("inDefaultPlayer").value = db.default_player || "ask";
+      document.getElementById("inEnableVlc").checked = db.enable_vlc !== false;
+      document.getElementById("inLockEnabled").checked = !!db.activation_enabled;
+      document.getElementById("inTopNotice").value = db.top_notice || "";
+      document.getElementById("inPopupText").value = db.popup_text || "";
+      document.getElementById("inPopupLink").value = db.popup_link || "";
+      document.getElementById("inPinCode").value = db.parental_pin || "";
+      if (db.site_icon_url) document.getElementById("iconPreview").src = db.site_icon_url;
+      updateStats();
+      renderCodes();
+    }
+
+    function syncDBFromForm() {
+      db.app_name = document.getElementById("inAppName").value.trim() || "ServTV";
+      db.app_badge = document.getElementById("inAppBadge").value.trim() || "SERV TV";
+      db.site_icon_url = document.getElementById("inSiteIcon").value.trim();
+      db.logo_url = document.getElementById("inLogoUrl").value.trim();
+      db.whatsapp_number = document.getElementById("inWhatsapp").value.trim();
+      db.telegram_user = document.getElementById("inTgUser").value.trim();
+      db.telegram_channel = document.getElementById("inTgChan").value.trim();
+      db.default_player = document.getElementById("inDefaultPlayer").value;
+      db.enable_vlc = document.getElementById("inEnableVlc").checked;
+      db.activation_enabled = document.getElementById("inLockEnabled").checked;
+      db.top_notice = document.getElementById("inTopNotice").value.trim();
+      db.popup_text = document.getElementById("inPopupText").value.trim();
+      db.popup_link = document.getElementById("inPopupLink").value.trim();
+      db.parental_pin = document.getElementById("inPinCode").value.trim();
+    }
+
+    function uploadIconImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
       const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
+      reader.onload = ev => {
+        img.onload = () => {
           const canvas = document.createElement("canvas");
-          let w = img.width;
-          let h = img.height;
-          if (w > h && w > maxSize) {
-            h = Math.round((h * maxSize) / w);
-            w = maxSize;
-          } else if (h >= w && h > maxSize) {
-            w = Math.round((w * maxSize) / h);
-            h = maxSize;
-          }
-          canvas.width = w;
-          canvas.height = h;
+          canvas.width = 512;
+          canvas.height = 512;
           const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", quality));
+          ctx.drawImage(img, 0, 0, 512, 512);
+          const dataUrl = canvas.toDataURL("image/png", 0.92);
+          document.getElementById("inSiteIcon").value = dataUrl;
+          document.getElementById("iconPreview").src = dataUrl;
+          db.site_icon_url = dataUrl;
+          showToast("تم تجهيز الأيقونة بنجاح");
         };
-        img.src = e.target.result;
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function handleImageUpload(event, fieldKey, previewId) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      compressImageFile(file, 320, 0.82, function(dataUrl) {
-        db[fieldKey] = dataUrl;
-        document.getElementById(previewId).src = dataUrl;
+    function logXt(msg) {
+      const box = document.getElementById("xtLog");
+      box.style.display = "block";
+      box.innerHTML += `<div>• ${msg}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function importFromXtream() {
+      const host = document.getElementById("xtHost").value.trim().replace(/\/$/, "");
+      const user = document.getElementById("xtUser").value.trim();
+      const pass = document.getElementById("xtPass").value.trim();
+      const type = document.getElementById("xtType").value;
+      const limit = parseInt(document.getElementById("xtLimit").value, 10);
+
+      if (!host || !user || !pass) {
+        showToast("أدخل رابط السيرفر واسم المستخدم وكلمة المرور");
+        return;
+      }
+
+      document.getElementById("xtLog").innerHTML = "";
+      logXt("جاري الاتصال بالسيرفر...");
+      const base = `${host}/player_api.php?username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`;
+
+      try {
+        if (type === "all" || type === "vod") {
+          logXt("جاري سحب تصنيفات والأفلام (VOD)...");
+          const [catsRes, vodRes] = await Promise.all([
+            fetch(`${base}&action=get_vod_categories`).then(r => r.json()),
+            fetch(`${base}&action=get_vod_streams`).then(r => r.json())
+          ]);
+          const catMap = {};
+          (catsRes || []).forEach(c => { catMap[c.category_id] = { name: c.category_name, items: [] }; });
+
+          const sliceVod = (vodRes || []).slice(0, limit);
+          sliceVod.forEach((m, idx) => {
+            const ext = m.container_extension || "mp4";
+            const item = {
+              title: m.name || "فيلم",
+              year: (m.releasedate || "").slice(0, 4) || "2026",
+              language: "مترجم",
+              type: "فيلم",
+              rating: m.rating || "",
+              poster_url: m.stream_icon || "",
+              backdrop_url: m.stream_icon || "",
+              stream_url: `${host}/movie/${user}/${pass}/${m.stream_id}.${ext}`
+            };
+            if (catMap[m.category_id]) catMap[m.category_id].items.push(item);
+            if (idx < 10 && db.top_10.length < 10) db.top_10.push({ ...item, rank: db.top_10.length + 1 });
+            if (idx < 5 && db.featured.length < 5) db.featured.push(item);
+          });
+          db.movie_categories = Object.values(catMap).filter(c => c.items.length > 0);
+          logXt(`تم استيراد ${sliceVod.length} فيلم في ${db.movie_categories.length} تصنيف.`);
+        }
+
+        if (type === "all" || type === "series") {
+          logXt("جاري سحب المسلسلات...");
+          const [sCatsRes, serRes] = await Promise.all([
+            fetch(`${base}&action=get_series_categories`).then(r => r.json()),
+            fetch(`${base}&action=get_series`).then(r => r.json())
+          ]);
+          const sMap = {};
+          (sCatsRes || []).forEach(c => { sMap[c.category_id] = { name: c.category_name, items: [] }; });
+          const sliceSer = (serRes || []).slice(0, limit);
+          db.series = sliceSer.map(s => {
+            const it = {
+              title: s.name || "مسلسل",
+              year: (s.releaseDate || "").slice(0, 4) || "2026",
+              poster_url: s.cover || "",
+              backdrop_url: (s.backdrop_path && s.backdrop_path[0]) || s.cover || "",
+              description: s.plot || "",
+              series_id: s.series_id,
+              stream_url: ""
+            };
+            if (sMap[s.category_id]) sMap[s.category_id].items.push(it);
+            return it;
+          });
+          db.series_categories = Object.values(sMap).filter(c => c.items.length > 0);
+          logXt(`تم استيراد ${db.series.length} مسلسل.`);
+        }
+
+        if (type === "all" || type === "live") {
+          logXt("جاري سحب القنوات المباشرة...");
+          const [lCatsRes, liveRes] = await Promise.all([
+            fetch(`${base}&action=get_live_categories`).then(r => r.json()),
+            fetch(`${base}&action=get_live_streams`).then(r => r.json())
+          ]);
+          const lMap = {};
+          (lCatsRes || []).forEach(c => { lMap[c.category_id] = { name: c.category_name, items: [] }; });
+          const sliceLive = (liveRes || []).slice(0, limit);
+          db.live_channels = sliceLive.map(ch => {
+            const it = {
+              title: ch.name || "قناة",
+              code: (ch.name || "TV").slice(0, 4).toUpperCase(),
+              poster_url: ch.stream_icon || "",
+              stream_url: `${host}/live/${user}/${pass}/${ch.stream_id}.m3u8`
+            };
+            if (lMap[ch.category_id]) lMap[ch.category_id].items.push(it);
+            return it;
+          });
+          db.live_categories = Object.values(lMap).filter(c => c.items.length > 0);
+          logXt(`تم استيراد ${db.live_channels.length} قناة مباشرة.`);
+        }
+
+        updateStats();
+        logXt("✅ اكتمل السحب! اضغط (حفظ ونشر) في الأعلى لاعتماد التغييرات.");
+        showToast("اكتمل الاستيراد الجماعي بنجاح");
+      } catch (err) {
+        logXt("❌ تعذر الاتصال بالسيرفر (قد يمنع المتصفح روابط HTTP غير المشفرة أو CORS).");
+      }
+    }
+
+    function parseM3UText(text) {
+      const lines = text.split(/\r?\n/);
+      let currentMeta = null;
+      let added = 0;
+      const catGroups = {};
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (line.startsWith("#EXTINF")) {
+          const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+          const groupMatch = line.match(/group-title="([^"]*)"/i);
+          const commaIdx = line.lastIndexOf(",");
+          const title = commaIdx > -1 ? line.slice(commaIdx + 1).trim() : "بدون عنوان";
+          currentMeta = {
+            title,
+            poster_url: logoMatch ? logoMatch[1] : "",
+            group: groupMatch ? groupMatch[1] : "عام"
+          };
+        } else if (line && !line.startsWith("#") && currentMeta) {
+          const url = line;
+          const isMovie = /\.(mp4|mkv|avi)$/i.test(url) || /movie|vod|افلام|أفلام/i.test(currentMeta.group);
+          const item = {
+            title: currentMeta.title,
+            poster_url: currentMeta.poster_url,
+            backdrop_url: currentMeta.poster_url,
+            stream_url: url,
+            year: "2026"
+          };
+          if (isMovie) {
+            if (!catGroups[currentMeta.group]) catGroups[currentMeta.group] = [];
+            catGroups[currentMeta.group].push(item);
+            if (db.top_10.length < 10) db.top_10.push({ ...item, rank: db.top_10.length + 1 });
+          } else {
+            db.live_channels.push({ ...item, code: item.title.slice(0, 4).toUpperCase() });
+          }
+          added++;
+          currentMeta = null;
+        }
+      }
+
+      Object.entries(catGroups).forEach(([name, items]) => {
+        db.movie_categories.push({ name, items });
       });
+
+      updateStats();
+      showToast(`تم استيراد ${added} عنصر من M3U`);
     }
 
-    function clearBrandingImage(fieldKey, previewId) {
-      db[fieldKey] = "";
-      document.getElementById(previewId).removeAttribute("src");
+    function handleM3UFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => parseM3UText(ev.target.result);
+      reader.readAsText(file);
     }
 
-    function openSection(sec, btn) {
-      currentSection = sec;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+    async function importFromM3UUrl() {
+      const url = document.getElementById("m3uUrl").value.trim();
+      if (!url) return showToast("أدخل رابط M3U أولاً");
+      try {
+        const txt = await fetch(url).then(r => r.text());
+        parseM3UText(txt);
+      } catch {
+        showToast("تعذر جلب الرابط، جرّب تحميل الملف ورفعه يدوياً");
+      }
+    }
 
-      document.getElementById("sec-settings").style.display = sec === "settings" ? "block" : "none";
-      document.getElementById("sec-export").style.display = sec === "export" ? "block" : "none";
-      document.getElementById("sec-content").style.display = ["featured", "top_10", "series", "live"].includes(sec) ? "block" : "none";
+    function importBulkLines() {
+      const target = document.getElementById("bulkTarget").value;
+      const raw = document.getElementById("bulkLines").value.trim();
+      if (!raw) return showToast("الصق القائمة أولاً");
 
-      if (sec === "export") {
-        document.getElementById("rawJsonOutput").value = JSON.stringify(db, null, 2);
-      } else if (["featured", "top_10", "series", "live"].includes(sec)) {
-        const titles = {
-          featured: "إدارة السلايدر الرئيسي",
-          top_10: "إدارة قائمة أفضل 10",
-          series: "إدارة المسلسلات",
-          live: "إدارة البث المباشر"
+      const lines = raw.split(/\r?\n/).filter(Boolean);
+      lines.forEach(line => {
+        const [title, stream_url, poster_url, year, catName] = line.split("|").map(s => (s || "").trim());
+        if (!title) return;
+        const item = {
+          title,
+          stream_url: stream_url || "",
+          poster_url: poster_url || "",
+          backdrop_url: poster_url || "",
+          year: year || "2026",
+          type: target === "series" ? "مسلسل" : "فيلم",
+          language: "عربي"
         };
-        document.getElementById("sectionHeading").textContent = titles[sec];
-        resetForm();
-        renderItemsList();
+        if (target === "featured") db.featured.push(item);
+        else if (target === "top_10") db.top_10.push({ ...item, rank: db.top_10.length + 1 });
+        else if (target === "series") db.series.push(item);
+        else if (target === "live") db.live_channels.push({ ...item, code: title.slice(0, 4).toUpperCase() });
+        else {
+          const cName = catName || "أفلام متنوعة";
+          let cat = db.movie_categories.find(c => c.name === cName);
+          if (!cat) {
+            cat = { name: cName, items: [] };
+            db.movie_categories.push(cat);
+          }
+          cat.items.push(item);
+        }
+      });
+
+      document.getElementById("bulkLines").value = "";
+      updateStats();
+      showToast(`تمت إضافة ${lines.length} عنصر بنجاح`);
+    }
+
+    function renderContentManager() {
+      const sec = document.getElementById("manageSection").value;
+      const q = document.getElementById("manageSearch").value.trim().toLowerCase();
+      const list = (db[sec] || []).filter(it => ((it.title || it.name || "").toLowerCase().includes(q))).slice(0, 60);
+
+      document.getElementById("manageList").innerHTML = list.length ? list.map((it, idx) => {
+        const label = it.title || it.name || "عنصر";
+        const sub = it.items ? `${it.items.length} عنصر` : (it.year || it.stream_url || "");
+        return `
+          <div class="item-row">
+            <div class="item-info">
+              ${it.poster_url ? `<img class="item-thumb" src="${it.poster_url}" onerror="this.style.display='none'">` : ""}
+              <div style="overflow:hidden;">
+                <div class="item-title">${label}</div>
+                <div class="item-sub">${sub}</div>
+              </div>
+            </div>
+            <button class="del-btn" onclick="deleteItem('${sec}', ${idx})">حذف</button>
+          </div>
+        `;
+      }).join("") : `<p style="color:var(--muted);font-size:13px;text-align:center;">لا توجد عناصر في هذا القسم.</p>`;
+    }
+
+    function deleteItem(sec, idx) {
+      db[sec].splice(idx, 1);
+      updateStats();
+      renderContentManager();
+      showToast("تم الحذف");
+    }
+
+    function clearAllContent() {
+      if (!confirm("هل تريد مسح جميع الأفلام والمسلسلات والقنوات؟")) return;
+      db.featured = [];
+      db.top_10 = [];
+      db.series = [];
+      db.live_channels = [];
+      db.live_categories = [];
+      db.movie_categories = [];
+      db.series_categories = [];
+      updateStats();
+      renderContentManager();
+      showToast("تم تصفير المحتوى");
+    }
+
+    function generateCodes() {
+      const days = parseInt(document.getElementById("inCodeDays").value, 10) || 30;
+      const count = parseInt(document.getElementById("inCodeCount").value, 10) || 5;
+      const exp = new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+
+      for (let i = 0; i < count; i++) {
+        const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+        db.activation_codes.push({ code: `SERV-${rand}`, expires: exp, days });
       }
+      renderCodes();
+      showToast(`تم توليد ${count} أكواد تفعيل`);
     }
 
-    function syncConfigFields() {
-      db.app_name = document.getElementById("cfgAppName").value.trim();
-      db.app_badge = document.getElementById("cfgBadge").value.trim();
-      db.whatsapp_number = document.getElementById("cfgWhatsapp").value.trim();
-      db.telegram_user = document.getElementById("cfgTgUser").value.trim();
-      db.telegram_channel = document.getElementById("cfgTgChan").value.trim();
-    }
-
-    function fillConfigFields() {
-      document.getElementById("cfgAppName").value = db.app_name || "Serv TV";
-      document.getElementById("cfgBadge").value = db.app_badge || "SERV TV";
-      document.getElementById("cfgWhatsapp").value = db.whatsapp_number || "";
-      document.getElementById("cfgTgUser").value = db.telegram_user || "";
-      document.getElementById("cfgTgChan").value = db.telegram_channel || "";
-
-      const logoEl = document.getElementById("logoPreview");
-      const siteEl = document.getElementById("siteIconPreview");
-      if (db.logo_url) logoEl.src = db.logo_url; else logoEl.removeAttribute("src");
-      if (db.site_icon_url) siteEl.src = db.site_icon_url; else siteEl.removeAttribute("src");
-    }
-
-    function getListKey() {
-      return currentSection === "live" ? "live_channels" : currentSection;
-    }
-
-    function resetForm() {
-      document.getElementById("editIndex").value = "-1";
-      document.getElementById("fTitle").value = "";
-      document.getElementById("fYear").value = "";
-      document.getElementById("fType").value = "";
-      document.getElementById("fLangOrRank").value = "";
-      document.getElementById("fPoster").value = "";
-      document.getElementById("fStream").value = "";
-      document.getElementById("fDesc").value = "";
-    }
-
-    function saveItemForm() {
-      const title = document.getElementById("fTitle").value.trim();
-      if (!title) return alert("اكتب اسم العمل أولاً");
-
-      const key = getListKey();
-      const list = db[key] || [];
-      const editIdx = parseInt(document.getElementById("editIndex").value, 10);
-      const langOrRank = document.getElementById("fLangOrRank").value.trim();
-
-      const itemObj = {
-        id: editIdx > -1 && list[editIdx]?.id ? list[editIdx].id : Date.now(),
-        title,
-        year: document.getElementById("fYear").value.trim() || "2026",
-        type: document.getElementById("fType").value.trim() || "فيلم",
-        language: langOrRank || "عربي",
-        rank: currentSection === "top_10" ? (parseInt(langOrRank, 10) || list.length + 1) : undefined,
-        code: currentSection === "live" ? (langOrRank || "LIVE") : undefined,
-        poster_url: document.getElementById("fPoster").value.trim(),
-        backdrop_url: document.getElementById("fPoster").value.trim(),
-        stream_url: document.getElementById("fStream").value.trim(),
-        description: document.getElementById("fDesc").value.trim()
-      };
-
-      if (editIdx > -1) list[editIdx] = itemObj;
-      else list.push(itemObj);
-
-      if (currentSection === "top_10") {
-        list.sort((a, b) => (a.rank || 99) - (b.rank || 99));
-      }
-
-      db[key] = list;
-      resetForm();
-      renderItemsList();
-    }
-
-    function editItem(idx) {
-      const key = getListKey();
-      const item = (db[key] || [])[idx];
-      if (!item) return;
-      document.getElementById("editIndex").value = idx;
-      document.getElementById("fTitle").value = item.title || "";
-      document.getElementById("fYear").value = item.year || "";
-      document.getElementById("fType").value = item.type || "";
-      document.getElementById("fLangOrRank").value =
-        currentSection === "top_10" ? (item.rank || "") :
-        currentSection === "live" ? (item.code || "") : (item.language || "");
-      document.getElementById("fPoster").value = item.poster_url || item.backdrop_url || "";
-      document.getElementById("fStream").value = item.stream_url || "";
-      document.getElementById("fDesc").value = item.description || "";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function moveItem(idx, dir) {
-      const key = getListKey();
-      const list = db[key] || [];
-      const target = idx + dir;
-      if (target < 0 || target >= list.length) return;
-      [list[idx], list[target]] = [list[target], list[idx]];
-      if (currentSection === "top_10") list.forEach((it, i) => it.rank = i + 1);
-      renderItemsList();
-    }
-
-    function deleteItem(idx) {
-      if (!confirm("هل تريد حذف هذا العنصر؟")) return;
-      const key = getListKey();
-      db[key].splice(idx, 1);
-      renderItemsList();
-    }
-
-    function renderItemsList() {
-      const key = getListKey();
-      const list = db[key] || [];
-      document.getElementById("itemsCount").textContent = `${list.length} عناصر`;
-      document.getElementById("itemsList").innerHTML = list.map((item, idx) => `
+    function renderCodes() {
+      const box = document.getElementById("codesList");
+      if (!box) return;
+      box.innerHTML = (db.activation_codes || []).map((c, i) => `
         <div class="item-row">
-          <div class="item-info">
-            <h4>${currentSection === "top_10" ? `#${item.rank || idx + 1} - ` : ""}${item.title}</h4>
-            <p>${item.year || ""} • ${item.stream_url ? "رابط بث جاهز ✓" : "بدون رابط بث"}</p>
+          <div>
+            <div class="item-title" dir="ltr">${c.code}</div>
+            <div class="item-sub">ينتهي في: ${c.expires} (${c.days} يوم)</div>
           </div>
-          <div class="item-actions">
-            <button class="btn btn-secondary btn-sm" onclick="moveItem(${idx}, -1)">↑</button>
-            <button class="btn btn-secondary btn-sm" onclick="moveItem(${idx}, 1)">↓</button>
-            <button class="btn btn-secondary btn-sm" onclick="editItem(${idx})">تعديل</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteItem(${idx})">حذف</button>
-          </div>
+          <button class="del-btn" onclick="db.activation_codes.splice(${i},1);renderCodes();">حذف</button>
         </div>
       `).join("");
     }
 
     async function loadFromGitHub() {
-      const owner = document.getElementById("ghOwner").value.trim();
-      const repo = document.getElementById("ghRepo").value.trim();
-      const token = document.getElementById("ghToken").value.trim();
-      const status = document.getElementById("syncStatus");
-
-      status.textContent = "جاري جلب البيانات من GitHub...";
       try {
-        const headers = token ? { Authorization: `token ${token}` } : {};
-        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/movies.json`, { headers });
-        if (!res.ok) throw new Error("تعذر قراءة الملف");
-        const data = await res.json();
-        fileSha = data.sha;
-        const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
-        db = { ...db, ...JSON.parse(decoded) };
-        fillConfigFields();
-        if (["featured", "top_10", "series", "live"].includes(currentSection)) renderItemsList();
-        status.textContent = "تم جلب أحدث بيانات Serv TV بنجاح ✓";
-      } catch (e) {
-        fillConfigFields();
-        status.textContent = "تعذر الجلب التلقائي — تأكد من اسم المستودع أو التوكن";
+        const res = await fetch(`${RAW_URL}?t=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          db = { ...db, ...data };
+          syncFormFromDB();
+          showToast("تم تحميل أحدث بيانات من المستودع");
+        }
+      } catch {
+        syncFormFromDB();
       }
     }
 
     async function pushToGitHub() {
-      const owner = document.getElementById("ghOwner").value.trim();
-      const repo = document.getElementById("ghRepo").value.trim();
-      const token = document.getElementById("ghToken").value.trim();
-      const status = document.getElementById("syncStatus");
+      syncDBFromForm();
+      updateStats();
+
+      const token = document.getElementById("ghToken").value.trim() || localStorage.getItem("servtv_gh_token");
+      const owner = document.getElementById("ghOwner").value.trim() || "krkrkrkr7249-glitch";
+      const repo = document.getElementById("ghRepo").value.trim() || "My-movies-api";
 
       if (!token) {
-        alert("ضع GitHub Token أولاً في الخانة بالأعلى.");
+        showToast("أدخل GitHub Token في تبويب (ربط GitHub) أولاً");
         return;
       }
 
-      syncConfigFields();
-      status.textContent = "جاري حفظ ونشر التعديلات...";
+      localStorage.setItem("servtv_gh_token", token);
+      showToast("جاري النشر إلى GitHub...");
 
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/movies.json`;
       try {
-        if (!fileSha) {
-          const check = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/movies.json`, {
-            headers: { Authorization: `token ${token}` }
-          });
-          if (check.ok) {
-            const info = await check.json();
-            fileSha = info.sha;
-          }
+        const getRes = await fetch(apiUrl, {
+          headers: { Authorization: `token ${token}`, Accept: "application/vnd.github.v3+json" }
+        });
+        if (getRes.ok) {
+          const meta = await getRes.json();
+          currentFileSha = meta.sha;
         }
 
         const jsonStr = JSON.stringify(db, null, 2);
-        const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+        const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
 
-        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/movies.json`, {
+        const putRes = await fetch(apiUrl, {
           method: "PUT",
           headers: {
             Authorization: `token ${token}`,
+            Accept: "application/vnd.github.v3+json",
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            message: "Update Serv TV branding and content",
-            content: encoded,
-            sha: fileSha || undefined
+            message: "Update ServTV content via Admin Panel",
+            content: contentB64,
+            ...(currentFileSha ? { sha: currentFileSha } : {})
           })
         });
 
-        if (!res.ok) throw new Error("فشل الحفظ");
-        const result = await res.json();
-        fileSha = result.content.sha;
-        status.textContent = "تم الحفظ والنشر لجميع المستخدمين بنجاح ✓";
-        alert("تم حفظ ونشر التعديلات بنجاح! ستظهر الصورة والتحديثات لكل المستخدمين.");
-      } catch (err) {
-        status.textContent = "حدث خطأ أثناء الحفظ — تأكد أن التوكن يملك صلاحية repo";
-        alert("فشل الحفظ التلقائي، تأكد من صلاحية التوكن.");
+        if (!putRes.ok) throw new Error("GitHub API Error");
+        const out = await putRes.json();
+        currentFileSha = out.content.sha;
+        showToast("✅ تم الحفظ والنشر! سيظهر التحديث في التطبيق فوراً");
+      } catch (e) {
+        showToast("❌ فشل النشر، تأكد من صلاحية التوكن (repo)");
       }
     }
 
-    function copyJSON() {
-      const box = document.getElementById("rawJsonOutput");
-      box.select();
-      document.execCommand("copy");
-      alert("تم نسخ كود JSON بنجاح!");
+    function downloadJSON() {
+      syncDBFromForm();
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "movies.json";
+      a.click();
     }
 
-    fillConfigFields();
+    function copyJSON() {
+      syncDBFromForm();
+      navigator.clipboard.writeText(JSON.stringify(db, null, 2));
+      showToast("تم نسخ كود movies.json");
+    }
+
+    const savedToken = localStorage.getItem("servtv_gh_token");
+    if (savedToken) document.getElementById("ghToken").value = savedToken;
     loadFromGitHub();
   </script>
 </body>
