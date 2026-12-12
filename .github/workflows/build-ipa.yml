@@ -1,0 +1,51 @@
+name: Build Serv TV iOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Prepare Web Assets for Capacitor
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          cp admin.html www/admin.html
+          [ -f movies.json ] && cp movies.json www/movies.json || true
+
+      - name: Install Capacitor & iOS Platform
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/ios
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Build iOS Archive (Unsigned IPA)
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/ServTV.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            archive
+          mkdir -p build/ipa/Payload
+          cp -R build/ServTV.xcarchive/Products/Applications/App.app build/ipa/Payload/
+          cd build/ipa && zip -r ../../ServTV-unsigned.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ServTV-iOS-IPA
+          path: ios/App/build/ServTV-unsigned.ipa
