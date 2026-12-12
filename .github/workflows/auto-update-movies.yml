@@ -2,7 +2,7 @@ name: Auto Fetch TMDB Movies & Series
 
 on:
   schedule:
-    - cron: '0 3 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
   push:
     paths:
@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Fetch Latest Movies & Series
+      - name: Fetch 10,000+ Movies, Series & Live TV
         run: python auto_fetch.py
 
       - name: Commit and Push movies.json
@@ -32,4 +32,4 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add movies.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update movies and series catalog" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update 10k+ catalog and live channels" && git push)
