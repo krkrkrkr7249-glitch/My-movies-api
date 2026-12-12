@@ -1,5 +1,8 @@
 {
-  "app_name": "KD TV",
+  "app_name": "Serv TV",
+  "app_badge": "SERV APP",
+  "primary_color": "#ff6b2b",
+  "support_url": "",
   "featured": [
     {
       "id": 1,
@@ -38,5 +41,6 @@
       "year": "2025",
       "poster_url": "https://via.placeholder.com/300x450?text=Series+2025"
     }
-  ]
+  ],
+  "live": []
 }
