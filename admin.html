@@ -202,7 +202,7 @@
       width: 100%;
       border: none;
       border-radius: 13px;
-      padding: 11px 14px;
+      padding: 12px 14px;
       font-size: 13px;
       font-weight: 900;
       cursor: pointer;
@@ -361,12 +361,13 @@
   <div class="toast" id="toast"></div>
 
   <div class="topbar">
-    <h1>⚙️ إدارة <span id="topAppName">ServTV</span> <span class="badge">TMDB PRO</span></h1>
+    <h1>⚙️ إدارة <span id="topAppName">ServTV</span> <span class="badge">PRO</span></h1>
     <button class="btn-save-top" onclick="pushToGitHub()">☁️ حفظ ونشر</button>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="openTab('tmdb', this)">🎬 استيراد TMDB</button>
+    <button class="tab-btn active" onclick="openTab('instant', this)">⚡ تعبئة فورية مجانية</button>
+    <button class="tab-btn" onclick="openTab('tmdb', this)">🎬 استيراد TMDB</button>
     <button class="tab-btn" onclick="openTab('bulk', this)">📡 M3U و Xtream</button>
     <button class="tab-btn" onclick="openTab('brand', this)">🎨 الهوية والأيقونة</button>
     <button class="tab-btn" onclick="openTab('content', this)">🗂️ إدارة المحتوى</button>
@@ -382,11 +383,45 @@
       <div class="stat-box"><strong id="stCats">0</strong><span>التصنيفات</span></div>
     </div>
 
-    <!-- 1. الاستيراد التلقائي من TMDB -->
-    <div id="tab-tmdb" class="panel active">
+    <!-- 0. تعبئة فورية مجانية 1000 فيلم شغال -->
+    <div id="tab-instant" class="panel active">
       <div class="card">
-        <div class="card-title">🔥 1. سحب تلقائي دفعة واحدة من TMDB</div>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">يسحب أحدث وأشهر الأفلام والمسلسلات باللغة العربية مع البوسترات عالية الدقة والخلفيات والقصص والتصنيفات بضغطة زر.</p>
+        <div class="card-title">🚀 تعبئة فورية لـ 1000 فيلم + قنوات مجانية شغّالة</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px;">
+          يسحب هذا الزر تلقائياً <strong>1000 فيلم مجاني</strong> من مكتبة الأفلام المفتوحة في <code dir="ltr">Archive.org</code> مع صور البوسترات وروابط التشغيل المباشرة <code dir="ltr">.mp4</code> الشغّالة 100% على AVPlayer و VLC، دون أي اشتراك أو تعديل يدوي.
+        </p>
+
+        <div class="row-2">
+          <div>
+            <label>المجموعة المختارة</label>
+            <select id="arcCollection">
+              <option value="feature_films">🎬 أفلام روائية كاملة (1000 فيلم)</option>
+              <option value="sci-fi_horror">👽 خيال علمي ورعب (1000 فيلم)</option>
+              <option value="classic_cartoons">🧸 أفلام كرتون وأنيميشن (1000 عمل)</option>
+              <option value="moviesandfilms">🍿 سينما وأفلام متنوعة (1000 فيلم)</option>
+            </select>
+          </div>
+          <div>
+            <label>العدد المطلوب</label>
+            <select id="arcCount">
+              <option value="500">500 فيلم</option>
+              <option value="1000" selected>1000 فيلم دفعة واحدة</option>
+              <option value="2000">2000 فيلم دفعة واحدة</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="import1000FreeMovies()">⚡ سحب 1000 فيلم مجاني شغّال الآن</button>
+        <button class="btn btn-violet" onclick="importFreeArabicChannels()">🇸🇦 + سحب القنوات العربية المباشرة مجاناً</button>
+        <div class="log-box" id="arcLog" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- 1. الاستيراد التلقائي من TMDB -->
+    <div id="tab-tmdb" class="panel">
+      <div class="card">
+        <div class="card-title">🔥 سحب أحدث الأفلام والمسلسلات من TMDB</div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">يجلب أحدث وأشهر الأعمال باللغة العربية مع البوسترات والخلفيات والقصص والتصنيفات.</p>
 
         <label>مفتاح TMDB API Key</label>
         <input id="tmdbKey" type="text" value="169ec5f5f94d37df29bb3803bcad89b2" dir="ltr" />
@@ -395,59 +430,46 @@
           <div>
             <label>القسم المراد سحبه</label>
             <select id="tmdbCategory">
-              <option value="trending_all">🔥 الرائج عالمياً اليوم (أفلام + مسلسلات)</option>
-              <option value="movie_popular">🎬 أشهر الأفلام (Popular Movies)</option>
-              <option value="movie_top">⭐ أعلى الأفلام تقييماً (Top Rated)</option>
-              <option value="movie_now">🆕 أفلام تعرض حالياً (Now Playing)</option>
-              <option value="tv_popular">📺 أشهر المسلسلات (Popular Series)</option>
-              <option value="tv_top">🏆 أعلى المسلسلات تقييماً (Top Series)</option>
-              <option value="arabic_movies">🇸🇦 أفلام عربية (Arabic Movies)</option>
-              <option value="arabic_tv">🌙 مسلسلات عربية (Arabic Series)</option>
+              <option value="trending_all">🔥 الرائج عالمياً اليوم</option>
+              <option value="movie_popular">🎬 أشهر الأفلام</option>
+              <option value="movie_top">⭐ أعلى الأفلام تقييماً</option>
+              <option value="tv_popular">📺 أشهر المسلسلات</option>
+              <option value="arabic_movies">🇸🇦 أفلام عربية</option>
+              <option value="arabic_tv">🌙 مسلسلات عربية</option>
             </select>
           </div>
           <div>
-            <label>الكمية (كل صفحة = 20 عمل)</label>
+            <label>الكمية</label>
             <select id="tmdbPages">
-              <option value="1">20 عمل (صفحة 1)</option>
-              <option value="3" selected>60 عمل (3 صفحات)</option>
-              <option value="5">100 عمل (5 صفحات)</option>
-              <option value="10">200 عمل (10 صفحات)</option>
-              <option value="20">400 عمل (20 صفحة)</option>
+              <option value="3" selected>60 عمل</option>
+              <option value="5">100 عمل</option>
+              <option value="10">200 عمل</option>
+              <option value="25">500 عمل</option>
             </select>
           </div>
         </div>
 
-        <label>قالب رابط البث التلقائي (اختياري — يُربط برقم الفيلم في TMDB)</label>
-        <input id="tmdbStreamTemplate" type="text" placeholder="مثال: https://your-server.com/vod/{id}.mp4 (أو اتركه فارغاً)" dir="ltr" />
+        <label>قالب رابط البث التلقائي (اختياري)</label>
+        <input id="tmdbStreamTemplate" type="text" placeholder="https://your-server.com/vod/{id}.mp4" dir="ltr" />
 
         <button class="btn btn-primary" onclick="importFromTMDB()">🚀 سحب وإضافة الأعمال الآن</button>
         <div class="log-box" id="tmdbLog" style="display:none;"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">🔍 2. سحب قائمة أسماء محددة من TMDB</div>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">اكتب أسماء الأفلام أو المسلسلات (كل اسم في سطر، ويمكنك إضافة <code dir="ltr">| رابط التشغيل</code> بجانب الاسم) وسيجلب النظام بوستراتها وقصصها تلقائياً.</p>
-        <textarea id="tmdbNamesList" placeholder="Interstellar | https://.../interstellar.mp4&#10;Oppenheimer&#10;Breaking Bad&#10;الهيبة"></textarea>
-        <button class="btn btn-violet" onclick="importTMDBByNames()">✨ جلب البيانات وإضافتها</button>
       </div>
     </div>
 
     <!-- 2. M3U و Xtream -->
     <div id="tab-bulk" class="panel">
       <div class="card">
-        <div class="card-title">📡 1. استيراد قنوات وأفلام من رابط أو ملف M3U</div>
+        <div class="card-title">📡 استيراد من رابط أو ملف M3U</div>
         <label>اختر ملف M3U من جهازك</label>
         <input type="file" accept=".m3u,.m3u8,.txt" onchange="handleM3UFile(event)" />
-        <label>أو الصق رابط M3U مباشر (مثل قوائم iptv-org)</label>
+        <label>أو الصق رابط M3U مباشر</label>
         <input id="m3uUrl" type="url" placeholder="https://iptv-org.github.io/iptv/languages/ara.m3u" dir="ltr" />
-        <div class="row-2">
-          <button class="btn btn-primary" onclick="importFromM3UUrl()">📥 استيراد من الرابط</button>
-          <button class="btn btn-violet" onclick="importFreeArabicChannels()">🇸🇦 سحب القنوات العربية المفتوحة</button>
-        </div>
+        <button class="btn btn-primary" onclick="importFromM3UUrl()">📥 استيراد من الرابط</button>
       </div>
 
       <div class="card">
-        <div class="card-title">⚡ 2. سحب من سيرفر Xtream Codes</div>
+        <div class="card-title">⚡ سحب من سيرفر Xtream Codes</div>
         <label>رابط السيرفر (Host URL)</label>
         <input id="xtHost" type="url" placeholder="http://example.com:8080" dir="ltr" />
         <div class="row-2">
@@ -571,7 +593,7 @@
       <div class="card">
         <div class="card-title">📢 الإعلانات والتنبيهات</div>
         <label>شريط تنبيه علوي متحرك داخل التطبيق</label>
-        <input id="inTopNotice" type="text" placeholder="مثال: تمت إضافة أحدث أفلام 2026 بجودة 4K 🔥" />
+        <input id="inTopNotice" type="text" placeholder="مثال: تمت إضافة +1000 فيلم مجاني 🔥" />
         <label>إعلان منبثق عند فتح التطبيق</label>
         <input id="inPopupText" type="text" placeholder="اشترك الآن واحصل على جميع القنوات الرياضية" />
         <label>رابط زر الإعلان المنبثق</label>
@@ -705,13 +727,6 @@
       db.popup_link = document.getElementById("inPopupLink").value.trim();
     }
 
-    function logTmdb(msg) {
-      const box = document.getElementById("tmdbLog");
-      box.style.display = "block";
-      box.innerHTML += `<div>• ${msg}</div>`;
-      box.scrollTop = box.scrollHeight;
-    }
-
     function addToCategory(catArray, catName, item) {
       let cat = catArray.find(c => c.name === catName);
       if (!cat) {
@@ -723,6 +738,78 @@
       }
     }
 
+    function logArc(msg) {
+      const box = document.getElementById("arcLog");
+      box.style.display = "block";
+      box.innerHTML += `<div>• ${msg}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function import1000FreeMovies() {
+      const col = document.getElementById("arcCollection").value;
+      const count = parseInt(document.getElementById("arcCount").value, 10) || 1000;
+      const catNames = {
+        feature_films: "أفلام سينمائية مجانية",
+        "sci-fi_horror": "خيال علمي ورعب",
+        classic_cartoons: "أنيميشن وكرتون",
+        moviesandfilms: "أفلام عالمية متنوعة"
+      };
+
+      document.getElementById("arcLog").innerHTML = "";
+      logArc(`جاري سحب ${count} فيلم مجاني من Archive.org...`);
+
+      try {
+        const apiUrl = `https://archive.org/advancedsearch.php?q=collection:(${col})+AND+mediatype:(movies)+AND+format:(MPEG4)&fl[]=identifier,title,year,description&sort[]=downloads+desc&rows=${count}&page=1&output=json`;
+        const data = await fetch(apiUrl).then(r => r.json());
+        const docs = (data.response && data.response.docs) || [];
+
+        if (!docs.length) throw new Error("لم يتم العثور على نتائج");
+
+        const targetCat = catNames[col] || "أفلام مجانية";
+        let added = 0;
+
+        docs.forEach((d, idx) => {
+          const id = d.identifier;
+          const title = Array.isArray(d.title) ? d.title[0] : (d.title || id);
+          if (!id || !title) return;
+
+          const item = {
+            title: String(title).slice(0, 70),
+            year: String(d.year || "Classic").slice(0, 4),
+            language: "أصلي",
+            type: col === "classic_cartoons" ? "أنيميشن" : "فيلم",
+            description: Array.isArray(d.description) ? d.description[0] : (d.description || "فيلم مجاني متاح للمشاهدة المباشرة."),
+            poster_url: `https://archive.org/services/img/${id}`,
+            backdrop_url: `https://archive.org/services/img/${id}`,
+            stream_url: `https://archive.org/download/${id}/${id}.mp4`
+          };
+
+          addToCategory(db.movie_categories, targetCat, item);
+          if (db.top_10.length < 10 && !db.top_10.some(t => t.title === item.title)) {
+            db.top_10.push({ ...item, rank: db.top_10.length + 1 });
+          }
+          if (db.featured.length < 6 && !db.featured.some(f => f.title === item.title)) {
+            db.featured.push(item);
+          }
+          added++;
+        });
+
+        updateStats();
+        logArc(`✅ تم سحب ${added} فيلم مجاني بروابط تشغيل مباشرة وبوسترات!`);
+        logArc(`⚠️ اضغط الآن على زر (☁️ حفظ ونشر) في الأعلى لإرسالها للتطبيق فوراً.`);
+        showToast(`تم سحب ${added} فيلم مجاني بنجاح`);
+      } catch (e) {
+        logArc(`❌ تعذر الاتصال: ${e.message}`);
+      }
+    }
+
+    function logTmdb(msg) {
+      const box = document.getElementById("tmdbLog");
+      box.style.display = "block";
+      box.innerHTML += `<div>• ${msg}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
     async function importFromTMDB() {
       const key = document.getElementById("tmdbKey").value.trim();
       const catType = document.getElementById("tmdbCategory").value;
@@ -732,19 +819,15 @@
       if (!key) return showToast("أدخل مفتاح TMDB API Key");
 
       document.getElementById("tmdbLog").innerHTML = "";
-      logTmdb("جاري الاتصال بقاعدة بيانات TMDB...");
-
+      logTmdb("جاري السحب من TMDB...");
       let addedCount = 0;
 
       try {
         for (let page = 1; page <= pages; page++) {
-          let endpoint = "";
-          if (catType === "trending_all") endpoint = `https://api.themoviedb.org/3/trending/all/day?api_key=${key}&language=ar&page=${page}`;
-          else if (catType === "movie_popular") endpoint = `https://api.themoviedb.org/3/movie/popular?api_key=${key}&language=ar&page=${page}`;
+          let endpoint = `https://api.themoviedb.org/3/trending/all/day?api_key=${key}&language=ar&page=${page}`;
+          if (catType === "movie_popular") endpoint = `https://api.themoviedb.org/3/movie/popular?api_key=${key}&language=ar&page=${page}`;
           else if (catType === "movie_top") endpoint = `https://api.themoviedb.org/3/movie/top_rated?api_key=${key}&language=ar&page=${page}`;
-          else if (catType === "movie_now") endpoint = `https://api.themoviedb.org/3/movie/now_playing?api_key=${key}&language=ar&page=${page}`;
           else if (catType === "tv_popular") endpoint = `https://api.themoviedb.org/3/tv/popular?api_key=${key}&language=ar&page=${page}`;
-          else if (catType === "tv_top") endpoint = `https://api.themoviedb.org/3/tv/top_rated?api_key=${key}&language=ar&page=${page}`;
           else if (catType === "arabic_movies") endpoint = `https://api.themoviedb.org/3/discover/movie?api_key=${key}&language=ar&with_original_language=ar&sort_by=popularity.desc&page=${page}`;
           else if (catType === "arabic_tv") endpoint = `https://api.themoviedb.org/3/discover/tv?api_key=${key}&language=ar&with_original_language=ar&sort_by=popularity.desc&page=${page}`;
 
@@ -766,10 +849,9 @@
               year,
               language: r.original_language === "ar" ? "عربي" : "مترجم",
               type: isTv ? "مسلسل" : "فيلم",
-              rating: r.vote_average ? r.vote_average.toFixed(1) : "8.5",
-              description: r.overview || "مشاهدة ممتعة بأعلى جودة على ServTV.",
+              description: r.overview || "",
               poster_url: r.poster_path ? `${TMDB_IMG}${r.poster_path}` : "",
-              backdrop_url: r.backdrop_path ? `${TMDB_BACK}${r.backdrop_path}` : (r.poster_path ? `${TMDB_BACK}${r.poster_path}` : ""),
+              backdrop_url: r.backdrop_path ? `${TMDB_BACK}${r.backdrop_path}` : "",
               stream_url: tpl ? tpl.replace("{id}", r.id) : ""
             };
 
@@ -778,70 +860,15 @@
               addToCategory(db.series_categories, genreName, item);
             } else {
               addToCategory(db.movie_categories, genreName, item);
-              if (db.top_10.length < 10 && !db.top_10.some(t => t.title === item.title)) {
-                db.top_10.push({ ...item, rank: db.top_10.length + 1 });
-              }
-              if (db.featured.length < 6 && item.backdrop_url && !db.featured.some(f => f.title === item.title)) {
-                db.featured.push(item);
-              }
             }
             addedCount++;
           });
-
-          logTmdb(`تم سحب الصفحة ${page} من ${pages}...`);
         }
-
         updateStats();
-        logTmdb(`✅ اكتمل السحب بنجاح! تمت إضافة ${addedCount} عمل.`);
-        logTmdb(`⚠️ اضغط الآن على زر (☁️ حفظ ونشر) في الأعلى لاعتمادها في التطبيق.`);
-        showToast(`تم سحب ${addedCount} عمل بنجاح`);
+        logTmdb(`✅ تم سحب ${addedCount} عمل. اضغط (حفظ ونشر) في الأعلى.`);
       } catch (err) {
         logTmdb(`❌ خطأ: ${err.message}`);
       }
-    }
-
-    async function importTMDBByNames() {
-      const key = document.getElementById("tmdbKey").value.trim();
-      const raw = document.getElementById("tmdbNamesList").value.trim();
-      if (!key || !raw) return showToast("أدخل مفتاح TMDB وقائمة الأسماء");
-
-      const lines = raw.split(/\r?\n/).filter(Boolean);
-      let ok = 0;
-      showToast("جاري البحث وجلب البوسترات...");
-
-      for (const line of lines) {
-        const [namePart, customUrl] = line.split("|").map(s => (s || "").trim());
-        if (!namePart) continue;
-        try {
-          const url = `https://api.themoviedb.org/3/search/multi?api_key=${key}&language=ar&query=${encodeURIComponent(namePart)}`;
-          const data = await fetch(url).then(r => r.json());
-          const r = (data.results || [])[0];
-          if (r) {
-            const isTv = r.media_type === "tv";
-            const item = {
-              tmdb_id: r.id,
-              title: r.title || r.name || namePart,
-              year: (r.release_date || r.first_air_date || "2026").slice(0, 4),
-              language: r.original_language === "ar" ? "عربي" : "مترجم",
-              type: isTv ? "مسلسل" : "فيلم",
-              description: r.overview || "",
-              poster_url: r.poster_path ? `${TMDB_IMG}${r.poster_path}` : "",
-              backdrop_url: r.backdrop_path ? `${TMDB_BACK}${r.backdrop_path}` : "",
-              stream_url: customUrl || ""
-            };
-            if (isTv) db.series.unshift(item);
-            else {
-              addToCategory(db.movie_categories, "مختارات مميزة", item);
-              if (db.featured.length < 6) db.featured.unshift(item);
-            }
-            ok++;
-          }
-        } catch {}
-      }
-
-      document.getElementById("tmdbNamesList").value = "";
-      updateStats();
-      showToast(`تمت إضافة ${ok} من أصل ${lines.length} عمل`);
     }
 
     async function importFreeArabicChannels() {
@@ -1065,7 +1092,7 @@
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            message: "Update ServTV catalog via TMDB Admin",
+            message: "Update ServTV catalog with 1000 free movies",
             content: contentB64,
             ...(currentFileSha ? { sha: currentFileSha } : {})
           })
@@ -1074,7 +1101,7 @@
         if (!putRes.ok) throw new Error("GitHub API Error");
         const out = await putRes.json();
         currentFileSha = out.content.sha;
-        showToast("✅ تم الحفظ والنشر! سيظهر التحديث في التطبيق فوراً");
+        showToast("✅ تم الحفظ والنشر! افتح التطبيق واضغط تحديث");
       } catch (e) {
         showToast("❌ فشل النشر، تأكد من صلاحية التوكن (repo)");
       }
