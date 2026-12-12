@@ -39,7 +39,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ServTV" ios/App/App/Info.plist || true
           /usr/libexec/PlistBuddy -c "Set :CFBundleName ServTV" ios/App/App/Info.plist || true
           python3 -c '
-          import json, os, urllib.request, subprocess
+          import base64, json, os, subprocess, urllib.request
 
           icon_src = None
           if os.path.exists("icon.png"):
@@ -47,23 +47,13 @@ jobs:
           elif os.path.exists("movies.json"):
               try:
                   data = json.load(open("movies.json", encoding="utf-8"))
-                  def find_logo(obj):
-                      if isinstance(obj, dict):
-                          for k in ["appIcon", "icon", "logo", "appLogo", "brandLogo", "image"]:
-                              v = obj.get(k)
-                              if isinstance(v, str) and (v.startswith("http") or v.startswith("data:image")):
-                                  return v
-                          for v in obj.values():
-                              res = find_logo(v)
-                              if res: return res
-                      elif isinstance(obj, list):
-                          for item in obj:
-                              res = find_logo(item)
-                              if res: return res
-                      return None
-                  url = find_logo(data)
-                  if url:
-                      urllib.request.urlretrieve(url, "downloaded_icon.png")
+                  val = data.get("site_icon_url") or data.get("logo_url") or data.get("appIcon") or data.get("icon") or data.get("logo")
+                  if isinstance(val, str) and val.startswith("data:image") and "," in val:
+                      b64 = val.split(",", 1)[1]
+                      open("downloaded_icon.png", "wb").write(base64.b64decode(b64))
+                      icon_src = "downloaded_icon.png"
+                  elif isinstance(val, str) and val.startswith("http"):
+                      urllib.request.urlretrieve(val, "downloaded_icon.png")
                       icon_src = "downloaded_icon.png"
               except Exception as e:
                   print("Logo fetch skipped:", e)
