@@ -34,10 +34,14 @@ jobs:
           cd ios/App && pod install --repo-update
           cd ../.. && npx cap sync ios
 
-      - name: Apply App Name & Admin Logo Icon
+      - name: Configure App Name, VLC Scheme & Admin Icon
         run: |
-          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ServTV" ios/App/App/Info.plist || true
-          /usr/libexec/PlistBuddy -c "Set :CFBundleName ServTV" ios/App/App/Info.plist || true
+          PLIST="ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ServTV" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleName ServTV" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :LSApplicationQueriesSchemes array" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :LSApplicationQueriesSchemes:0 string vlc" "$PLIST" || true
+          /usr/libexec/PlistBuddy -c "Add :LSApplicationQueriesSchemes:1 string vlc-x-callback" "$PLIST" || true
           python3 -c '
           import base64, json, os, subprocess, urllib.request
 
