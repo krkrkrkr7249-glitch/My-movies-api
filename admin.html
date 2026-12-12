@@ -7,28 +7,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d11;
-      --card: #151821;
-      --input: #0e1016;
-      --accent: #ff6b2b;
+      --bg: #090b10;
+      --card: #131722;
+      --input: #0d1018;
+      --accent: #10b981;
       --border: rgba(255, 255, 255, 0.12);
-      --text: #ffffff;
-      --muted: #9ca3af;
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --danger: #ef4444;
       --success: #10b981;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
 
     body {
       background: var(--bg);
       color: var(--text);
-      padding: 16px 14px 100px;
+      padding: 16px 14px 104px;
     }
 
     .header {
@@ -40,17 +35,15 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .header h1 {
-      font-size: 20px;
-      font-weight: 900;
-    }
+    .header h1 { font-size: 20px; font-weight: 900; }
 
     .badge {
       background: var(--accent);
+      color: #061018;
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
     }
 
     .card {
@@ -89,16 +82,8 @@
       outline: none;
     }
 
-    textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    textarea { min-height: 70px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .btn {
       border: none;
@@ -113,27 +98,34 @@
       gap: 6px;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      width: 100%;
-      margin-top: 14px;
+    .btn-primary { background: var(--accent); color: #061018; width: 100%; margin-top: 14px; font-weight: 900; }
+    .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .upload-box {
+      background: var(--input);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 6px;
     }
 
-    .btn-secondary {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
     }
 
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
+    .thumb-preview {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #1a2030;
     }
 
     .tabs {
@@ -158,8 +150,9 @@
 
     .tab-btn.active {
       background: var(--accent);
-      color: #fff;
+      color: #061018;
       border-color: var(--accent);
+      font-weight: 800;
     }
 
     .item-row {
@@ -174,28 +167,10 @@
       gap: 10px;
     }
 
-    .item-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-info h4 {
-      font-size: 14px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .item-info p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .item-actions {
-      display: flex;
-      gap: 6px;
-    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-info h4 { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-info p { font-size: 12px; color: var(--muted); }
+    .item-actions { display: flex; gap: 6px; }
 
     .floating-save {
       position: fixed;
@@ -204,7 +179,7 @@
       right: 14px;
       z-index: 60;
       background: var(--success);
-      color: #fff;
+      color: #061018;
       border: none;
       border-radius: 18px;
       padding: 14px;
@@ -214,12 +189,7 @@
       cursor: pointer;
     }
 
-    .status-bar {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-      text-align: center;
-    }
+    .status-bar { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
   </style>
 </head>
 <body>
@@ -229,7 +199,6 @@
     <span class="badge">Serv TV</span>
   </div>
 
-  <!-- إعدادات الربط بـ GitHub -->
   <div class="card">
     <div class="card-title">
       <span>1. الربط المباشر بقاعدة البيانات (GitHub API)</span>
@@ -245,24 +214,24 @@
         <input id="ghRepo" value="My-movies-api" />
       </div>
     </div>
-    <label>GitHub Token (للحفظ المباشر من الآيفون)</label>
+    <label>GitHub Token (يُحفظ في متصفحك فقط)</label>
     <input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" onchange="saveTokenLocal()" />
     <div class="status-bar" id="syncStatus">جاهز للتحميل والتعديل</div>
   </div>
 
-  <!-- تبويبات التحكم -->
   <div class="tabs">
-    <button class="tab-btn active" onclick="openSection('settings', this)">⚙️ إعدادات التطبيق</button>
+    <button class="tab-btn active" onclick="openSection('settings', this)">⚙️ إعدادات التطبيق والشعارات</button>
     <button class="tab-btn" onclick="openSection('featured', this)">⭐ السلايدر الرئيسي</button>
     <button class="tab-btn" onclick="openSection('top_10', this)">🔥 أفضل 10</button>
     <button class="tab-btn" onclick="openSection('series', this)">📺 المسلسلات</button>
     <button class="tab-btn" onclick="openSection('live', this)">📡 البث المباشر</button>
-    <button class="tab-btn" onclick="openSection('export', this)">📋 نسخ JSON</button>
+    <button class="tab-btn" onclick="openSection('export', this)">📋 JSON</button>
   </div>
 
-  <!-- قسم إعدادات التطبيق -->
+  <!-- قسم إعدادات التطبيق والشعارات -->
   <div id="sec-settings" class="card">
-    <div class="card-title">إعدادات وهوية التطبيق (White-Label)</div>
+    <div class="card-title">هوية التطبيق، الشعارات، وبيانات التواصل</div>
+
     <div class="row-2">
       <div>
         <label>اسم التطبيق</label>
@@ -270,22 +239,44 @@
       </div>
       <div>
         <label>شارة الشعار</label>
-        <input id="cfgBadge" value="SERV APP" oninput="syncConfigFields()" />
+        <input id="cfgBadge" value="SERV TV" oninput="syncConfigFields()" />
       </div>
     </div>
+
+    <div class="upload-box">
+      <label style="margin-top:0;">🖼️ شعار التطبيق (اختر صورة من ملفات جهازك)</label>
+      <input type="file" accept="image/*" onchange="handleImageUpload(event, 'logo_url', 'logoPreview')" />
+      <div class="preview-row">
+        <img id="logoPreview" class="thumb-preview" alt="شعار التطبيق" />
+        <button class="btn btn-danger btn-sm" onclick="clearBrandingImage('logo_url', 'logoPreview')">إزالة شعار التطبيق</button>
+      </div>
+    </div>
+
+    <div class="upload-box">
+      <label style="margin-top:0;">🌐 شعار الموقع / أيقونة التطبيق (اختر صورة من ملفات جهازك)</label>
+      <input type="file" accept="image/*" onchange="handleImageUpload(event, 'site_icon_url', 'siteIconPreview')" />
+      <div class="preview-row">
+        <img id="siteIconPreview" class="thumb-preview" alt="شعار الموقع" />
+        <button class="btn btn-danger btn-sm" onclick="clearBrandingImage('site_icon_url', 'siteIconPreview')">إزالة شعار الموقع</button>
+      </div>
+    </div>
+
+    <label>رقم واتساب الدعم</label>
+    <input id="cfgWhatsapp" value="0533715797" oninput="syncConfigFields()" />
+
     <div class="row-2">
       <div>
-        <label>اللون الرئيسي (Hex)</label>
-        <input id="cfgColor" value="#ff6b2b" oninput="syncConfigFields()" />
+        <label>يوزر تليجرام الدعم</label>
+        <input id="cfgTgUser" value="serv_store" oninput="syncConfigFields()" />
       </div>
       <div>
-        <label>رابط الدعم / تليجرام</label>
-        <input id="cfgSupport" placeholder="https://t.me/..." oninput="syncConfigFields()" />
+        <label>قناة تليجرام</label>
+        <input id="cfgTgChan" value="serv_plus1" oninput="syncConfigFields()" />
       </div>
     </div>
   </div>
 
-  <!-- قسم إدارة المحتوى (نموذج موحد للأقسام) -->
+  <!-- قسم إدارة المحتوى -->
   <div id="sec-content" class="card" style="display:none;">
     <div class="card-title">
       <span id="sectionHeading">إدارة السلايدر الرئيسي</span>
@@ -297,7 +288,7 @@
     <div class="row-2">
       <div>
         <label>اسم الفيلم / المسلسل / القناة</label>
-        <input id="fTitle" placeholder="مثال: Ajmer 92" />
+        <input id="fTitle" placeholder="مثال: اسم العمل" />
       </div>
       <div>
         <label>السنة أو الجودة</label>
@@ -312,7 +303,7 @@
       </div>
       <div>
         <label>اللغة أو الترتيب (1-10)</label>
-        <input id="fLangOrRank" placeholder="عربي / هندي أو 1" />
+        <input id="fLangOrRank" placeholder="عربي أو 1" />
       </div>
     </div>
 
@@ -323,14 +314,14 @@
     <input id="fStream" placeholder="https://.../video.m3u8" />
 
     <label>الوصف المختصر</label>
-    <textarea id="fDesc" placeholder="قصة الفيلم أو تفاصيل العرض..."></textarea>
+    <textarea id="fDesc" placeholder="تفاصيل العمل..."></textarea>
 
     <button class="btn btn-primary" onclick="saveItemForm()">+ إضافة / تحديث في القائمة</button>
 
     <div id="itemsList" style="margin-top:16px;"></div>
   </div>
 
-  <!-- قسم نسخ JSON يدوياً -->
+  <!-- قسم JSON -->
   <div id="sec-export" class="card" style="display:none;">
     <div class="card-title">
       <span>كود JSON النهائي</span>
@@ -339,7 +330,7 @@
     <textarea id="rawJsonOutput" style="min-height:240px;direction:ltr;font-family:monospace;font-size:12px;"></textarea>
   </div>
 
-  <button class="floating-save" onclick="pushToGitHub()">💾 حفظ ونشر التعديلات مباشرة للتطبيق</button>
+  <button class="floating-save" onclick="pushToGitHub()">💾 حفظ ونشر التعديلات لجميع المستخدمين</button>
 
   <script>
     const DEFAULT_TOKEN = "";
@@ -348,20 +339,66 @@
 
     let db = {
       app_name: "Serv TV",
-      app_badge: "SERV APP",
-      primary_color: "#ff6b2b",
-      support_url: "",
+      app_badge: "SERV TV",
+      logo_url: "",
+      site_icon_url: "",
+      whatsapp_number: "0533715797",
+      telegram_user: "serv_store",
+      telegram_channel: "serv_plus1",
       featured: [],
       top_10: [],
       series: [],
-      live: []
+      live_channels: [],
+      live_categories: [],
+      movie_categories: [],
+      series_categories: []
     };
 
     const savedToken = localStorage.getItem("servtv_gh_token") || DEFAULT_TOKEN;
-    document.getElementById("ghToken").value = savedToken;
+    if (savedToken) document.getElementById("ghToken").value = savedToken;
 
     function saveTokenLocal() {
       localStorage.setItem("servtv_gh_token", document.getElementById("ghToken").value.trim());
+    }
+
+    function compressImageFile(file, maxSize, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else if (h >= w && h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImageUpload(event, fieldKey, previewId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 320, 0.82, function(dataUrl) {
+        db[fieldKey] = dataUrl;
+        document.getElementById(previewId).src = dataUrl;
+      });
+    }
+
+    function clearBrandingImage(fieldKey, previewId) {
+      db[fieldKey] = "";
+      document.getElementById(previewId).removeAttribute("src");
     }
 
     function openSection(sec, btn) {
@@ -389,17 +426,28 @@
     }
 
     function syncConfigFields() {
-      db.app_name = document.getElementById("cfgAppName").value;
-      db.app_badge = document.getElementById("cfgBadge").value;
-      db.primary_color = document.getElementById("cfgColor").value;
-      db.support_url = document.getElementById("cfgSupport").value;
+      db.app_name = document.getElementById("cfgAppName").value.trim();
+      db.app_badge = document.getElementById("cfgBadge").value.trim();
+      db.whatsapp_number = document.getElementById("cfgWhatsapp").value.trim();
+      db.telegram_user = document.getElementById("cfgTgUser").value.trim();
+      db.telegram_channel = document.getElementById("cfgTgChan").value.trim();
     }
 
     function fillConfigFields() {
       document.getElementById("cfgAppName").value = db.app_name || "Serv TV";
-      document.getElementById("cfgBadge").value = db.app_badge || "SERV APP";
-      document.getElementById("cfgColor").value = db.primary_color || "#ff6b2b";
-      document.getElementById("cfgSupport").value = db.support_url || "";
+      document.getElementById("cfgBadge").value = db.app_badge || "SERV TV";
+      document.getElementById("cfgWhatsapp").value = db.whatsapp_number || "";
+      document.getElementById("cfgTgUser").value = db.telegram_user || "";
+      document.getElementById("cfgTgChan").value = db.telegram_channel || "";
+
+      const logoEl = document.getElementById("logoPreview");
+      const siteEl = document.getElementById("siteIconPreview");
+      if (db.logo_url) logoEl.src = db.logo_url; else logoEl.removeAttribute("src");
+      if (db.site_icon_url) siteEl.src = db.site_icon_url; else siteEl.removeAttribute("src");
+    }
+
+    function getListKey() {
+      return currentSection === "live" ? "live_channels" : currentSection;
     }
 
     function resetForm() {
@@ -417,7 +465,8 @@
       const title = document.getElementById("fTitle").value.trim();
       if (!title) return alert("اكتب اسم العمل أولاً");
 
-      const list = db[currentSection] || [];
+      const key = getListKey();
+      const list = db[key] || [];
       const editIdx = parseInt(document.getElementById("editIndex").value, 10);
       const langOrRank = document.getElementById("fLangOrRank").value.trim();
 
@@ -428,35 +477,36 @@
         type: document.getElementById("fType").value.trim() || "فيلم",
         language: langOrRank || "عربي",
         rank: currentSection === "top_10" ? (parseInt(langOrRank, 10) || list.length + 1) : undefined,
+        code: currentSection === "live" ? (langOrRank || "LIVE") : undefined,
         poster_url: document.getElementById("fPoster").value.trim(),
         backdrop_url: document.getElementById("fPoster").value.trim(),
         stream_url: document.getElementById("fStream").value.trim(),
         description: document.getElementById("fDesc").value.trim()
       };
 
-      if (editIdx > -1) {
-        list[editIdx] = itemObj;
-      } else {
-        list.push(itemObj);
-      }
+      if (editIdx > -1) list[editIdx] = itemObj;
+      else list.push(itemObj);
 
       if (currentSection === "top_10") {
         list.sort((a, b) => (a.rank || 99) - (b.rank || 99));
       }
 
-      db[currentSection] = list;
+      db[key] = list;
       resetForm();
       renderItemsList();
     }
 
     function editItem(idx) {
-      const item = (db[currentSection] || [])[idx];
+      const key = getListKey();
+      const item = (db[key] || [])[idx];
       if (!item) return;
       document.getElementById("editIndex").value = idx;
       document.getElementById("fTitle").value = item.title || "";
       document.getElementById("fYear").value = item.year || "";
       document.getElementById("fType").value = item.type || "";
-      document.getElementById("fLangOrRank").value = currentSection === "top_10" ? (item.rank || "") : (item.language || "");
+      document.getElementById("fLangOrRank").value =
+        currentSection === "top_10" ? (item.rank || "") :
+        currentSection === "live" ? (item.code || "") : (item.language || "");
       document.getElementById("fPoster").value = item.poster_url || item.backdrop_url || "";
       document.getElementById("fStream").value = item.stream_url || "";
       document.getElementById("fDesc").value = item.description || "";
@@ -464,24 +514,25 @@
     }
 
     function moveItem(idx, dir) {
-      const list = db[currentSection] || [];
+      const key = getListKey();
+      const list = db[key] || [];
       const target = idx + dir;
       if (target < 0 || target >= list.length) return;
       [list[idx], list[target]] = [list[target], list[idx]];
-      if (currentSection === "top_10") {
-        list.forEach((it, i) => it.rank = i + 1);
-      }
+      if (currentSection === "top_10") list.forEach((it, i) => it.rank = i + 1);
       renderItemsList();
     }
 
     function deleteItem(idx) {
       if (!confirm("هل تريد حذف هذا العنصر؟")) return;
-      db[currentSection].splice(idx, 1);
+      const key = getListKey();
+      db[key].splice(idx, 1);
       renderItemsList();
     }
 
     function renderItemsList() {
-      const list = db[currentSection] || [];
+      const key = getListKey();
+      const list = db[key] || [];
       document.getElementById("itemsCount").textContent = `${list.length} عناصر`;
       document.getElementById("itemsList").innerHTML = list.map((item, idx) => `
         <div class="item-row">
@@ -502,7 +553,7 @@
     async function loadFromGitHub() {
       const owner = document.getElementById("ghOwner").value.trim();
       const repo = document.getElementById("ghRepo").value.trim();
-      const token = document.getElementById("ghToken").value.trim() || DEFAULT_TOKEN;
+      const token = document.getElementById("ghToken").value.trim();
       const status = document.getElementById("syncStatus");
 
       status.textContent = "جاري جلب البيانات من GitHub...";
@@ -518,6 +569,7 @@
         if (["featured", "top_10", "series", "live"].includes(currentSection)) renderItemsList();
         status.textContent = "تم جلب أحدث بيانات Serv TV بنجاح ✓";
       } catch (e) {
+        fillConfigFields();
         status.textContent = "تعذر الجلب التلقائي — تأكد من اسم المستودع أو التوكن";
       }
     }
@@ -525,11 +577,11 @@
     async function pushToGitHub() {
       const owner = document.getElementById("ghOwner").value.trim();
       const repo = document.getElementById("ghRepo").value.trim();
-      const token = document.getElementById("ghToken").value.trim() || DEFAULT_TOKEN;
+      const token = document.getElementById("ghToken").value.trim();
       const status = document.getElementById("syncStatus");
 
       if (!token) {
-        alert("ضع GitHub Token أولاً في الخانة بالأعلى، أو انسخ الكود من تبويب (نسخ JSON).");
+        alert("ضع GitHub Token أولاً في الخانة بالأعلى.");
         return;
       }
 
@@ -557,7 +609,7 @@
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            message: "Update Serv TV data from Admin Panel",
+            message: "Update Serv TV branding and content",
             content: encoded,
             sha: fileSha || undefined
           })
@@ -566,8 +618,8 @@
         if (!res.ok) throw new Error("فشل الحفظ");
         const result = await res.json();
         fileSha = result.content.sha;
-        status.textContent = "تم الحفظ والنشر بنجاح! التعديلات ظاهرة الآن في التطبيق ✓";
-        alert("تم حفظ ونشر التعديلات بنجاح!");
+        status.textContent = "تم الحفظ والنشر لجميع المستخدمين بنجاح ✓";
+        alert("تم حفظ ونشر التعديلات بنجاح! ستظهر الصورة والتحديثات لكل المستخدمين.");
       } catch (err) {
         status.textContent = "حدث خطأ أثناء الحفظ — تأكد أن التوكن يملك صلاحية repo";
         alert("فشل الحفظ التلقائي، تأكد من صلاحية التوكن.");
@@ -581,6 +633,7 @@
       alert("تم نسخ كود JSON بنجاح!");
     }
 
+    fillConfigFields();
     loadFromGitHub();
   </script>
 </body>
