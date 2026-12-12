@@ -34,7 +34,47 @@ jobs:
           cd ios/App && pod install --repo-update
           cd ../.. && npx cap sync ios
 
-      - name: Build iOS Archive (Unsigned IPA)
+      - name: Apply App Name & Admin Logo Icon
+        run: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ServTV" ios/App/App/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleName ServTV" ios/App/App/Info.plist || true
+          python3 -c '
+          import json, os, urllib.request, subprocess
+
+          icon_src = None
+          if os.path.exists("icon.png"):
+              icon_src = "icon.png"
+          elif os.path.exists("movies.json"):
+              try:
+                  data = json.load(open("movies.json", encoding="utf-8"))
+                  def find_logo(obj):
+                      if isinstance(obj, dict):
+                          for k in ["appIcon", "icon", "logo", "appLogo", "brandLogo", "image"]:
+                              v = obj.get(k)
+                              if isinstance(v, str) and (v.startswith("http") or v.startswith("data:image")):
+                                  return v
+                          for v in obj.values():
+                              res = find_logo(v)
+                              if res: return res
+                      elif isinstance(obj, list):
+                          for item in obj:
+                              res = find_logo(item)
+                              if res: return res
+                      return None
+                  url = find_logo(data)
+                  if url:
+                      urllib.request.urlretrieve(url, "downloaded_icon.png")
+                      icon_src = "downloaded_icon.png"
+              except Exception as e:
+                  print("Logo fetch skipped:", e)
+
+          if icon_src and os.path.exists(icon_src):
+              target = "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+              subprocess.run(["sips", "-s", "format", "png", "-z", "1024", "1024", icon_src, "--out", target], check=True)
+              print("AppIcon updated successfully!")
+          '
+
+      - name: Build iOS Archive (IPA)
         run: |
           cd ios/App
           xcodebuild -workspace App.xcworkspace \
@@ -47,11 +87,11 @@ jobs:
             archive
           mkdir -p build/ipa/Payload
           cp -R build/ServTV.xcarchive/Products/Applications/App.app build/ipa/Payload/
-          cd build/ipa && zip -r ../ServTV-unsigned.ipa Payload
+          cd build/ipa && zip -r ../ServTV.ipa Payload
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ServTV-iOS-IPA
-          path: ios/App/build/ServTV-unsigned.ipa
+          path: ios/App/build/ServTV.ipa
           if-no-files-found: error
