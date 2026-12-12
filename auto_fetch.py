@@ -17,12 +17,22 @@ GENRE_MAP = {
 
 M3U_SOURCES = [
     ("قنوات عربية", "https://iptv-org.github.io/iptv/languages/ara.m3u"),
+    ("قنوات السعودية", "https://iptv-org.github.io/iptv/countries/sa.m3u"),
+    ("قنوات الخليج", "https://iptv-org.github.io/iptv/countries/ae.m3u"),
+    ("قنوات مصر", "https://iptv-org.github.io/iptv/countries/eg.m3u"),
     ("قنوات رياضية", "https://iptv-org.github.io/iptv/categories/sports.m3u"),
     ("قنوات أفلام 24/7", "https://iptv-org.github.io/iptv/categories/movies.m3u"),
+    ("Pluto TV أفلام وترفيه", "https://i.mjh.nz/PlutoTV/us.m3u8"),
+    ("Samsung TV Plus", "https://i.mjh.nz/SamsungTVPlus/us.m3u8"),
+    ("قنوات عالمية مختارة", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
 ]
 
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15"
+}
+
 def fetch_text(url, timeout=20):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
@@ -34,9 +44,26 @@ def fetch_tmdb_page(task):
     except Exception:
         return kind, page, []
 
-def fetch_live_channels():
-    live_channels = []
-    live_categories = []
+def is_stream_alive(item):
+    url = item.get("stream_url", "")
+    if not url or not url.startswith("http"):
+        return None
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={**HEADERS, "Range": "bytes=0-1024"}
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            code = resp.getcode()
+            chunk = resp.read(256)
+            if code in (200, 206, 301, 302) and len(chunk) > 0:
+                return item
+    except Exception:
+        return None
+    return None
+
+def fetch_and_verify_live_channels():
+    raw_candidates = []
     seen_urls = set()
 
     for default_group, m3u_url in M3U_SOURCES:
@@ -48,7 +75,6 @@ def fetch_live_channels():
 
         lines = text.splitlines()
         meta = None
-        groups = {}
 
         for line in lines:
             line = line.strip()
@@ -57,7 +83,16 @@ def fetch_live_channels():
                 group_m = re.search(r'group-title="([^"]*)"', line, re.I)
                 comma_idx = line.rfind(",")
                 title = line[comma_idx + 1:].strip() if comma_idx > -1 else "قناة مباشرة"
-                grp = group_m.group(1).strip() if (group_m and group_m.group(1).strip()) else default_group
+                raw_grp = group_m.group(1).strip() if (group_m and group_m.group(1).strip()) else ""
+
+                # تمييز قنوات Pluto TV و Samsung TV Plus بوضوح
+                if "Pluto TV" in default_group:
+                    grp = f"Pluto TV • {raw_grp}" if raw_grp else default_group
+                elif "Samsung TV" in default_group:
+                    grp = f"Samsung TV • {raw_grp}" if raw_grp else default_group
+                else:
+                    grp = raw_grp or default_group
+
                 meta = {
                     "title": title[:60],
                     "poster_url": logo_m.group(1).strip() if logo_m else "",
@@ -66,20 +101,32 @@ def fetch_live_channels():
             elif line and not line.startswith("#") and meta:
                 if line not in seen_urls and line.startswith("http"):
                     seen_urls.add(line)
-                    ch = {
+                    raw_candidates.append({
                         "title": meta["title"],
                         "code": re.sub(r"[^A-Za-z0-9\u0600-\u06FF]", "", meta["title"])[:4].upper() or "LIVE",
                         "poster_url": meta["poster_url"],
-                        "stream_url": line
-                    }
-                    live_channels.append(ch)
-                    groups.setdefault(meta["group"], []).append(ch)
+                        "stream_url": line,
+                        "_group": meta["group"]
+                    })
                 meta = None
 
-        for g_name, items in groups.items():
-            live_categories.append({"name": g_name, "items": items})
+    print(f"Checking {len(raw_candidates)} streams for availability...")
+    verified_channels = []
+    groups = {}
 
-    return live_channels, live_categories
+    # فحص متوازي سريع (30 اتصالاً) لحذف الروابط المعطلة تلقائياً
+    with ThreadPoolExecutor(max_workers=30) as executor:
+        futures = [executor.submit(is_stream_alive, ch) for ch in raw_candidates]
+        for fut in as_completed(futures):
+            res = fut.result()
+            if res:
+                grp_name = res.pop("_group", "قنوات متنوعة")
+                verified_channels.append(res)
+                groups.setdefault(grp_name, []).append(res)
+
+    live_categories = [{"name": g_name, "items": items} for g_name, items in groups.items()]
+    print(f"Verified working streams: {len(verified_channels)} / {len(raw_candidates)}")
+    return verified_channels, live_categories
 
 def main():
     db = {
@@ -90,7 +137,7 @@ def main():
         "whatsapp_number": "",
         "telegram_user": "",
         "telegram_channel": "",
-        "default_player": "ask",
+        "default_player": "avplayer",
         "enable_vlc": True,
         "activation_enabled": False,
         "activation_codes": [],
@@ -106,7 +153,6 @@ def main():
         "series_categories": []
     }
 
-    # الحفاظ على إعدادات الهوية والأكواد الموجودة مسبقاً
     if os.path.exists("movies.json"):
         try:
             with open("movies.json", "r", encoding="utf-8") as f:
@@ -122,7 +168,6 @@ def main():
         except Exception as e:
             print("Config load note:", e)
 
-    # 560 صفحة × 20 عنصر = ~11,200 عنصر قبل إزالة التكرار
     sources = [
         ("trending", f"https://api.themoviedb.org/3/trending/all/day?api_key={TMDB_KEY}&language=ar&page=", 5),
         ("movie", f"https://api.themoviedb.org/3/movie/popular?api_key={TMDB_KEY}&language=ar&page=", 160),
@@ -212,15 +257,15 @@ def main():
     db["movie_categories"] = [{"name": k, "items": v} for k, v in movie_cats_map.items()]
     db["series_categories"] = [{"name": k, "items": v} for k, v in series_cats_map.items()]
 
-    # سحب القنوات المباشرة تلقائياً
-    live_ch, live_cats = fetch_live_channels()
+    # سحب القنوات المباشرة + Pluto TV + Samsung TV Plus مع فحص صلاحية كل رابط
+    live_ch, live_cats = fetch_and_verify_live_channels()
     db["live_channels"] = live_ch
     db["live_categories"] = live_cats
 
     with open("movies.json", "w", encoding="utf-8") as f:
         json.dump(db, f, ensure_ascii=False, separators=(",", ":"))
 
-    print(f"Completed! Movies: {len(seen_movies)}, Series: {len(seen_series)}, Live: {len(live_ch)}")
+    print(f"Completed! Movies: {len(seen_movies)}, Series: {len(seen_series)}, Working Live: {len(live_ch)}")
 
 if __name__ == "__main__":
     main()
