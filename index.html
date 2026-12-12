@@ -100,12 +100,8 @@
       white-space: nowrap;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* الشريط العلوي */
     .top-bar {
       position: fixed;
       top: 0;
@@ -162,13 +158,7 @@
       box-shadow: 0 0 8px var(--accent);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      font-size: 19px;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 19px; }
 
     .brand-logo-wrap {
       width: 34px;
@@ -215,7 +205,6 @@
 
     .notice-bar span { display: inline-block; animation: marquee 16s linear infinite; }
 
-    /* الواجهة الرئيسية */
     .hero {
       position: relative;
       height: calc(520px + var(--safe-top));
@@ -550,7 +539,6 @@
       outline: none;
     }
 
-    /* صفحة تفاصيل الفيلم/المسلسل (مطابقة لتصميم الصور) */
     .details-screen {
       position: fixed;
       inset: 0;
@@ -592,11 +580,7 @@
       padding: calc(var(--safe-top) + 12px) 18px 20px;
     }
 
-    .details-top-nav {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 24px;
-    }
+    .details-top-nav { display: flex; justify-content: flex-end; margin-bottom: 24px; }
 
     .details-back-btn {
       width: 42px;
@@ -634,10 +618,7 @@
       flex-shrink: 0;
     }
 
-    .details-info-col {
-      flex: 1;
-      text-align: right;
-    }
+    .details-info-col { flex: 1; text-align: right; }
 
     .details-title {
       font-size: 25px;
@@ -647,13 +628,7 @@
       margin-bottom: 10px;
     }
 
-    .details-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
+    .details-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 
     .kd-chip {
       background: rgba(255, 255, 255, 0.12);
@@ -668,12 +643,7 @@
       gap: 5px;
     }
 
-    .details-cat-sub {
-      font-size: 12px;
-      color: #94a3b8;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
+    .details-cat-sub { font-size: 12px; color: #94a3b8; font-weight: 700; letter-spacing: 0.4px; }
 
     .kd-play-btn {
       width: 100%;
@@ -710,14 +680,8 @@
       margin-bottom: 18px;
     }
 
-    .details-desc {
-      font-size: 13px;
-      color: #cbd5e1;
-      line-height: 1.8;
-      margin-bottom: 22px;
-    }
+    .details-desc { font-size: 13px; color: #cbd5e1; line-height: 1.8; margin-bottom: 22px; }
 
-    /* مشغل ملء الشاشة الكامل (مطابق للصور 6 و 7 و 8) */
     .player-overlay {
       position: fixed;
       inset: 0;
@@ -740,22 +704,9 @@
       background: #000;
     }
 
-    .player-video-stage video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000;
-    }
-
-    .player-video-stage.fill-mode video {
-      object-fit: cover;
-    }
-
-    .player-video-stage iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
+    .player-video-stage video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .player-video-stage.fill-mode video { object-fit: cover; }
+    .player-video-stage iframe { width: 100%; height: 100%; border: none; }
 
     .player-hud {
       position: relative;
@@ -769,22 +720,9 @@
       transition: opacity 0.25s ease;
     }
 
-    .player-hud.hidden-hud {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .player-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
-    .player-left-tools {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
+    .player-hud.hidden-hud { opacity: 0; pointer-events: none; }
+    .player-top-bar { display: flex; justify-content: space-between; align-items: flex-start; }
+    .player-left-tools { display: flex; gap: 10px; align-items: center; }
 
     .p-circle-btn {
       width: 42px;
@@ -801,22 +739,11 @@
       cursor: pointer;
     }
 
-    .player-title-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: right;
-    }
-
+    .player-title-box { display: flex; align-items: center; gap: 12px; text-align: right; }
     .player-title-box h4 { font-size: 16px; font-weight: 900; color: #fff; }
     .player-title-box p { font-size: 11px; color: #94a3b8; font-weight: 700; }
 
-    .player-center-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 44px;
-    }
+    .player-center-controls { display: flex; align-items: center; justify-content: center; gap: 44px; }
 
     .p-center-btn {
       width: 50px;
@@ -841,37 +768,11 @@
       animation: spin 0.8s linear infinite;
     }
 
-    .player-bottom-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .p-seek-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      direction: ltr;
-    }
-
-    .p-seek-row input[type="range"] {
-      flex: 1;
-      accent-color: #ffffff;
-      height: 4px;
-    }
-
-    .p-time-txt {
-      font-size: 11px;
-      color: #cbd5e1;
-      font-weight: 700;
-      min-width: 42px;
-    }
-
-    .p-bottom-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .player-bottom-bar { display: flex; flex-direction: column; gap: 12px; }
+    .p-seek-row { display: flex; align-items: center; gap: 10px; direction: ltr; }
+    .p-seek-row input[type="range"] { flex: 1; accent-color: #ffffff; height: 4px; }
+    .p-time-txt { font-size: 11px; color: #cbd5e1; font-weight: 700; min-width: 42px; }
+    .p-bottom-actions { display: flex; justify-content: space-between; align-items: center; }
 
     .p-pill-btn {
       background: rgba(38, 38, 42, 0.82);
@@ -888,7 +789,6 @@
       cursor: pointer;
     }
 
-    /* قائمة إعدادات المشغل المنبثقة (صورة 7) */
     .p-settings-popover {
       position: absolute;
       top: calc(var(--safe-top) + 60px);
@@ -920,7 +820,6 @@
 
     .p-pop-item:active { background: rgba(255, 255, 255, 0.1); }
 
-    /* لوحة الصوت والترجمة والسرعة (صورة 8) */
     .p-audio-sheet {
       position: absolute;
       inset: 0;
@@ -975,7 +874,6 @@
       cursor: pointer;
     }
 
-    /* حسابي والشريط السفلي */
     .profile-hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1207,7 +1105,6 @@
       <div class="dots" id="heroDots"></div>
     </div>
 
-    <!-- صف أكمل المشاهدة -->
     <div class="section" id="continueSection" style="display:none;">
       <div class="section-header">
         <div class="section-title">أكمل المشاهدة</div>
@@ -1216,7 +1113,6 @@
       <div class="row-scroll" id="homeContinueRow"></div>
     </div>
 
-    <!-- بث مباشر الآن -->
     <div class="section">
       <div class="section-header">
         <div class="section-title">بث مباشر الآن</div>
@@ -1225,7 +1121,6 @@
       <div class="row-scroll" id="homeLiveStrip"></div>
     </div>
 
-    <!-- أفضل 10 أفلام -->
     <div class="section">
       <div class="section-header">
         <div class="section-title">أفضل 10 أفلام</div>
@@ -1234,7 +1129,6 @@
       <div class="row-scroll" id="homeTop10"></div>
     </div>
 
-    <!-- أُضيف حديثاً -->
     <div class="section" id="recentSection" style="display:none;">
       <div class="section-header">
         <div class="section-title">أُضيف حديثاً</div>
@@ -1243,7 +1137,6 @@
       <div class="row-scroll" id="homeRecent"></div>
     </div>
 
-    <!-- مسلسلات -->
     <div class="section">
       <div class="section-header">
         <div class="section-title">مسلسلات</div>
@@ -1332,6 +1225,14 @@
         <p id="lastSyncText" style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">آخر تحديث: غير محدث بعد</p>
       </div>
 
+      <!-- بطاقة إضافة رابط M3U خاص للمستخدم -->
+      <div class="list-group">
+        <div class="list-item" onclick="openCustomM3UModal()">
+          <span>📡 إضافة رابط M3U خاص</span>
+          <span id="customM3UBadge" style="color:var(--accent);font-size:12px;">غير مضاف ›</span>
+        </div>
+      </div>
+
       <div class="list-group">
         <div class="list-item" onclick="openListModal('قائمتي', prefs.favorites)">
           <span>🤍 قائمتي</span>
@@ -1389,7 +1290,7 @@
     </div>
   </div>
 
-  <!-- صفحة تفاصيل الفيلم / المسلسل (مطابقة لتصميم KD في الصور) -->
+  <!-- صفحة تفاصيل الفيلم / المسلسل -->
   <div class="details-screen" id="detailsView">
     <div class="details-backdrop" id="detBackdrop"></div>
     <div class="details-backdrop-fade"></div>
@@ -1423,13 +1324,12 @@
     </div>
   </div>
 
-  <!-- مشغل ملء الشاشة الكامل (مطابق للصور 6 و 7 و 8) -->
+  <!-- مشغل ملء الشاشة الكامل -->
   <div class="player-overlay" id="fullscreenPlayer">
     <button class="unlock-float-btn" id="unlockPlayerBtn" onclick="togglePlayerLock(false)">🔓</button>
 
     <div class="player-video-stage" id="playerStage" onclick="toggleHudVisibility()"></div>
 
-    <!-- قائمة الإعدادات المنبثقة (صورة 7) -->
     <div class="p-settings-popover" id="playerSettingsMenu">
       <div class="p-pop-item" onclick="openAudioSpeedSheet()">
         <span>سرعة التشغيل</span>
@@ -1453,7 +1353,6 @@
       </div>
     </div>
 
-    <!-- لوحة الصوت والترجمة والسرعة (صورة 8) -->
     <div class="p-audio-sheet" id="playerAudioSheet">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
         <span style="width:60px;"></span>
@@ -1478,7 +1377,6 @@
       </div>
     </div>
 
-    <!-- واجهة أزرار التحكم الشفافة (صورة 6) -->
     <div class="player-hud" id="playerHud">
       <div class="player-top-bar">
         <div class="player-left-tools">
@@ -1592,7 +1490,9 @@
       lastSync: null,
       theme: "dark",
       playerMode: "avplayer",
-      activatedCode: null
+      activatedCode: null,
+      customM3uUrl: "",
+      customM3uItems: []
     };
 
     let heroIdx = 0;
@@ -1615,6 +1515,121 @@
       el.textContent = msg;
       el.classList.add("show");
       setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    /* دمج قائمة M3U الخاصة بالمستخدم مع محتوى التطبيق */
+    function mergeCustomM3UIntoStore() {
+      const customItems = prefs.customM3uItems || [];
+      if (!customItems.length) return;
+
+      const vodItems = customItems.filter(i => /\.(mp4|mkv|avi|mov)(\?|$)/i.test(i.stream_url || ""));
+      const liveItems = customItems.filter(i => !/\.(mp4|mkv|avi|mov)(\?|$)/i.test(i.stream_url || ""));
+
+      if (liveItems.length) {
+        const existingUrls = new Set((store.live_channels || []).map(c => c.stream_url));
+        const uniqueLive = liveItems.filter(c => !existingUrls.has(c.stream_url));
+        store.live_channels = [...uniqueLive, ...(store.live_channels || [])];
+
+        const otherCats = (store.live_categories || []).filter(c => c.name !== "📡 قائمتي الخاصة (M3U)");
+        store.live_categories = [{ name: "📡 قائمتي الخاصة (M3U)", items: liveItems }, ...otherCats];
+      }
+
+      if (vodItems.length) {
+        const otherMovieCats = (store.movie_categories || []).filter(c => c.name !== "🎬 أفلامي الخاصة (M3U)");
+        store.movie_categories = [{ name: "🎬 أفلامي الخاصة (M3U)", items: vodItems }, ...otherMovieCats];
+      }
+    }
+
+    function parseM3UText(text) {
+      const lines = (text || "").split(/\r?\n/);
+      const items = [];
+      let meta = null;
+
+      for (let rawLine of lines) {
+        const line = rawLine.trim();
+        if (line.startsWith("#EXTINF")) {
+          const logoM = line.match(/tvg-logo="([^"]*)"/i);
+          const groupM = line.match(/group-title="([^"]*)"/i);
+          const commaIdx = line.lastIndexOf(",");
+          const title = commaIdx > -1 ? line.slice(commaIdx + 1).trim() : "قناة خاصة";
+          meta = {
+            title: title.slice(0, 65) || "قناة خاصة",
+            poster_url: logoM ? logoM[1].trim() : "",
+            group: (groupM && groupM[1].trim()) ? groupM[1].trim() : "قائمتي الخاصة"
+          };
+        } else if (line && !line.startsWith("#") && line.startsWith("http") && meta) {
+          const isVod = /\.(mp4|mkv|avi|mov)(\?|$)/i.test(line);
+          items.push({
+            title: meta.title,
+            code: meta.title.replace(/[^A-Za-z0-9\u0600-\u06FF]/g, "").slice(0, 4).toUpperCase() || "M3U",
+            type: isVod ? "فيلم" : "بث مباشر",
+            year: "2026",
+            poster_url: meta.poster_url,
+            stream_url: line
+          });
+          meta = null;
+        }
+      }
+      return items;
+    }
+
+    function openCustomM3UModal() {
+      const currentUrl = prefs.customM3uUrl || "";
+      const count = (prefs.customM3uItems || []).length;
+      document.getElementById("modalTitle").textContent = "📡 إضافة رابط M3U خاص";
+      document.getElementById("modalBody").innerHTML = `
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;">
+          أدخل رابط قائمة <strong>M3U / M3U8</strong> الخاصة بك وسيتم سحب القنوات والأفلام وتشغيلها مباشرة في مشغل <strong>AVPlayer</strong> و <strong>VLC</strong> على جهازك.
+        </p>
+        <input id="customM3uInput" class="search-box" dir="ltr" placeholder="https://example.com/playlist.m3u" value="${currentUrl}" />
+        <button class="kd-play-btn" onclick="saveAndFetchCustomM3U()">⚡ جلب وتشغيل القائمة</button>
+        ${count > 0 ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <span style="font-size:12px;color:var(--accent);font-weight:800;">✓ مفعّل حالياً: ${count.toLocaleString()} عنصر</span>
+            <button class="pill-btn" style="color:#f87171;" onclick="removeCustomM3U()">🗑️ حذف القائمة</button>
+          </div>
+        ` : ""}
+      `;
+      document.getElementById("modalBox").classList.add("open");
+    }
+
+    function saveAndFetchCustomM3U() {
+      const url = (document.getElementById("customM3uInput").value || "").trim();
+      if (!url || !url.startsWith("http")) {
+        showToast("أدخل رابط M3U صحيح يبدأ بـ http");
+        return;
+      }
+      showToast("جاري سحب القائمة...");
+      fetch(url)
+        .then(r => {
+          if (!r.ok) throw new Error("HTTP error");
+          return r.text();
+        })
+        .then(txt => {
+          const parsed = parseM3UText(txt);
+          if (!parsed.length) {
+            showToast("لم يتم العثور على قنوات صالحة في الرابط ❌");
+            return;
+          }
+          prefs.customM3uUrl = url;
+          prefs.customM3uItems = parsed;
+          savePrefs();
+          closeModal();
+          syncContent();
+          showToast(`تمت إضافة ${parsed.length} قناة/فيلم بنجاح ✅`);
+        })
+        .catch(() => {
+          showToast("تعذر تحميل الرابط، تأكد من صحته أو اتصالك ❌");
+        });
+    }
+
+    function removeCustomM3U() {
+      prefs.customM3uUrl = "";
+      prefs.customM3uItems = [];
+      savePrefs();
+      closeModal();
+      syncContent();
+      showToast("تم حذف القائمة الخاصة");
     }
 
     function checkActivation() {
@@ -1760,7 +1775,7 @@
           <div class="live-code">${ch.code || "LIVE"}</div>
           <div class="live-name">${ch.title}</div>
         </div>
-      `).join("") || `<p style="color:var(--muted);font-size:13px;">أضف قنوات مباشرة من لوحة الأدمن.</p>`;
+      `).join("") || `<p style="color:var(--muted);font-size:13px;">أضف قنوات مباشرة من لوحة الأدمن أو من حسابي.</p>`;
 
       document.getElementById("homeTop10").innerHTML = (store.top_10 || []).map((item, i) => `
         <div class="top10-item" onclick='openDetailsView(${JSON.stringify(item)}, "أفضل 10 أفلام")'>
@@ -1837,7 +1852,6 @@
       ).join("");
     }
 
-    /* صفحة تفاصيل العمل (مطابقة للصورة 5) */
     function openDetailsView(item, catName = "") {
       if (!item) return;
       activeDetailItem = item;
@@ -1848,14 +1862,13 @@
       document.getElementById("detPoster").src = item.poster_url || bg || "";
       document.getElementById("detPoster").style.visibility = (item.poster_url || bg) ? "visible" : "hidden";
       document.getElementById("detTitle").textContent = item.title || "بدون عنوان";
-      document.getElementById("detTypeBadge").textContent = item.type === "مسلسل" ? "📺 مسلسل" : (item.stream_url && !item.type ? "📡 بث مباشر" : `🎬 ${item.type || "فيلم"}`);
+      document.getElementById("detTypeBadge").textContent = item.type === "مسلسل" ? "📺 مسلسل" : (item.stream_url && item.type !== "فيلم" ? "📡 بث مباشر" : `🎬 ${item.type || "فيلم"}`);
       document.getElementById("detYearBadge").textContent = `📅 ${item.year || "2026"}`;
       document.getElementById("detCatSub").textContent = activeDetailCategory;
       document.getElementById("detDesc").textContent = item.description || "";
 
       updateDetailFavBtn();
 
-      // قسم قد يعجبك أيضاً
       const pool = item.type === "مسلسل" ? (store.series || []) : allMoviesList();
       const related = pool.filter(x => x.title !== item.title).slice(0, 12);
       document.getElementById("detRelatedRow").innerHTML = related.map(rel => `
@@ -1880,7 +1893,6 @@
       document.getElementById("detFavBtn").textContent = exists ? "✓ في قائمتي" : "+ أضف لقائمتي";
     }
 
-    /* مشغل ملء الشاشة الكامل (مطابق للصور 6 و 7 و 8) */
     function startFullscreenPlayer(item) {
       if (!item) return;
       activePlayerItem = item;
@@ -1889,7 +1901,6 @@
       const url = (item.stream_url || "").trim();
       const mode = prefs.playerMode || store.default_player || "avplayer";
 
-      // إذا اختار المستخدم VLC وكان هناك رابط مباشر
       if (mode === "vlc" && url && !url.includes("embed")) {
         openInVLC(url);
         return;
@@ -1906,7 +1917,6 @@
       const playWrap = document.getElementById("pPlayPauseWrap");
       const seekRow = document.getElementById("pSeekRow");
 
-      // 1. تشغيل الروابط المباشرة (.mp4 / .m3u8) عبر مشغل AVPlayer الأصلي
       if (url && !url.includes("embed")) {
         seekRow.style.display = "flex";
         playWrap.innerHTML = `<div class="p-spinner"></div>`;
@@ -1940,7 +1950,6 @@
         return;
       }
 
-      // 2. تشغيل تلقائي للأفلام والمسلسلات التي تملك tmdb_id فقط
       if (item.tmdb_id) {
         seekRow.style.display = "none";
         playWrap.innerHTML = "";
@@ -2189,6 +2198,12 @@
       document.getElementById("favCountLabel").textContent = `${prefs.favorites.length} ›`;
       document.getElementById("histCountBadge").textContent = prefs.history.length;
 
+      const cCount = (prefs.customM3uItems || []).length;
+      const badgeEl = document.getElementById("customM3UBadge");
+      if (badgeEl) {
+        badgeEl.textContent = cCount > 0 ? `${cCount} مفعّل ›` : "غير مضاف ›";
+      }
+
       const activePlr = prefs.playerMode || store.default_player || "avplayer";
       ["ask", "avplayer", "vlc"].forEach(p => {
         const b = document.getElementById("plr-" + p);
@@ -2346,6 +2361,7 @@
       if (cached) {
         try {
           store = { ...store, ...JSON.parse(cached) };
+          mergeCustomM3UIntoStore();
           renderHome();
         } catch {}
       }
@@ -2357,7 +2373,8 @@
         })
         .then(data => {
           store = { ...store, ...data };
-          localStorage.setItem("servtv_cache_store", JSON.stringify(store));
+          mergeCustomM3UIntoStore();
+          localStorage.setItem("servtv_cache_store", JSON.stringify(data));
           prefs.lastSync = new Date().toLocaleString("en-US");
           savePrefs();
           document.getElementById("serverStatusDot").style.background = "#10b981";
@@ -2368,6 +2385,7 @@
         })
         .catch(() => {
           document.getElementById("serverStatusDot").style.background = "#ef4444";
+          mergeCustomM3UIntoStore();
           checkActivation();
           renderHome();
           renderAccountInfo();
