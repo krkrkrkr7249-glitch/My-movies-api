@@ -14981,7 +14981,2186 @@
       "stream_url": ""
     }
   ],
-  "live_channels": [],
+  "live_channels": [
+    {
+      "title": "2M (576p)",
+      "code": "2M (",
+      "poster_url": "https://i.imgur.com/PJYTfHi.png",
+      "stream_url": "http://185.9.2.18/chid_218/index.m3u8"
+    },
+    {
+      "title": "2M Monde (360p)",
+      "code": "2M M",
+      "poster_url": "https://i.imgur.com/MvpntzA.png",
+      "stream_url": "https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8"
+    },
+    {
+      "title": "2M Monde +1 (1080p)",
+      "code": "2M M",
+      "poster_url": "https://i.imgur.com/MvpntzA.png",
+      "stream_url": "https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8"
+    },
+    {
+      "title": "2M Monde HD",
+      "code": "2M M",
+      "poster_url": "https://i.imgur.com/MvpntzA.png",
+      "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/2m_monde/live.livx/playlist.m3u8"
+    },
+    {
+      "title": "3.16 Channel (1080p)",
+      "code": "3.16",
+      "poster_url": "https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/3.16%20Channel.jpeg",
+      "stream_url": "https://316hls.wns.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Abdulmajeed Abdullah (1080p)",
+      "code": "ABDU",
+      "poster_url": "https://assets.mbcmood.com/channels/1720184087Abdullah%20Majeed%20Abdullah%20banner.png",
+      "stream_url": "https://d2hng5r56zpsbw.cloudfront.net/out/v1/9c4c990f44bb4767bb46271f326dd574/index.m3u8"
+    },
+    {
+      "title": "ABNsat (720p)",
+      "code": "ABNS",
+      "poster_url": "https://i.imgur.com/WhPlJzh.jpeg",
+      "stream_url": "https://mediaserver.abnvideos.com/streams/abnsat.m3u8"
+    },
+    {
+      "title": "Afaq TV",
+      "code": "AFAQ",
+      "poster_url": "https://i.imgur.com/t7CaTu3.png",
+      "stream_url": "https://stream.afaq.iq/live/channel/afaqtv/playlist.m3u8"
+    },
+    {
+      "title": "Afghanistan International (720p)",
+      "code": "AFGH",
+      "poster_url": "https://i.imgur.com/r8MmFRX.png",
+      "stream_url": "https://hls.afintl.com/hls/stream.m3u8"
+    },
+    {
+      "title": "Aflam (1080p)",
+      "code": "AFLA",
+      "poster_url": "https://i.imgur.com/cTLj7Yt.png",
+      "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8"
+    },
+    {
+      "title": "Aghani Aghani TV (1080p)",
+      "code": "AGHA",
+      "poster_url": "https://i.imgur.com/o6HSfNg.png",
+      "stream_url": "https://cdn.streamlane.tv/hls/aghanitv/index.m3u8"
+    },
+    {
+      "title": "Aghapy TV (1080p) [Not 24/7]",
+      "code": "AGHA",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/en/e/eb/AghapyTV.jpg",
+      "stream_url": "https://5b622f07944df.streamlock.net/aghapy.tv/aghapy.smil/playlist.m3u8"
+    },
+    {
+      "title": "Ajman TV (1080p)",
+      "code": "AJMA",
+      "poster_url": "https://i.imgur.com/hVNIwgE.png",
+      "stream_url": "https://cdn1.logichost.in/ajmantv/live/playlist.m3u8"
+    },
+    {
+      "title": "Ajyal TV (720p)",
+      "code": "AJYA",
+      "poster_url": "https://i.imgur.com/i6Y7beR.jpg",
+      "stream_url": "http://htvajyal.mada.ps:8888/ajyal/index.m3u8"
+    },
+    {
+      "title": "AL24 News",
+      "code": "AL24",
+      "poster_url": "https://i.imgur.com/vyVEXYL.png",
+      "stream_url": "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8"
+    },
+    {
+      "title": "Al Alam Al Yawm",
+      "code": "AL A",
+      "poster_url": "https://i.imgur.com/aAGjAoW.png",
+      "stream_url": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/chunklist_b928000.m3u8"
+    },
+    {
+      "title": "Al Alamiya 2",
+      "code": "AL A",
+      "poster_url": "https://i.imgur.com/5FrE3Nv.png",
+      "stream_url": "http://82.212.74.98:8000/live/7815.m3u8"
+    },
+    {
+      "title": "Al Arabiya Business (1080p)",
+      "code": "AL A",
+      "poster_url": "https://shahid.mbc.net/mediaObject/73142189-aeca-4f65-8977-d769c91e2573?height=auto&width=600&croppingPoint=&version=1&type=png",
+      "stream_url": "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al Arabiya Programs (1280p)",
+      "code": "AL A",
+      "poster_url": "https://i.imgur.com/Hoc3cfO.png",
+      "stream_url": "https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al Araby TV 2 (1080p)",
+      "code": "AL A",
+      "poster_url": "https://i.imgur.com/Gp5mNea.png",
+      "stream_url": "https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al Araby TV (1080p)",
+      "code": "AL A",
+      "poster_url": "https://i.imgur.com/YMqWEe4.png",
+      "stream_url": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8"
+    },
+    {
+      "title": "Al Ekhbariya (1080p)",
+      "code": "AL E",
+      "poster_url": "https://i.imgur.com/WcRlHQm.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8"
+    },
+    {
+      "title": "Al Ghad TV (1080p)",
+      "code": "AL G",
+      "poster_url": "https://i.imgur.com/ga6NXb9.png",
+      "stream_url": "https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8"
+    },
+    {
+      "title": "Al Hadath (1080p)",
+      "code": "AL H",
+      "poster_url": "https://i.imgur.com/De4SEWE.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8"
+    },
+    {
+      "title": "Al Hayat TV (720p)",
+      "code": "AL H",
+      "poster_url": "https://i.imgur.com/M8ZuzeB.png",
+      "stream_url": "https://cdn3.wowza.com/5/OE5HREpIcEkySlNT/alhayat-live/ngrp:livestream_all/playlist.m3u8"
+    },
+    {
+      "title": "Al Hiwar TV (1080p) [Not 24/7]",
+      "code": "AL H",
+      "poster_url": "https://i.imgur.com/UjOxwdd.png",
+      "stream_url": "https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al Horreya TV (1080p)",
+      "code": "AL H",
+      "poster_url": "https://i.imgur.com/EK75DMJ.png",
+      "stream_url": "http://media.smc-host.com:1935/alhorreya.tv/mp4:alhorreya3/playlist.m3u8"
+    },
+    {
+      "title": "Al Iraqia (1080p)",
+      "code": "AL I",
+      "poster_url": "https://i.imgur.com/8qQouTW.jpg",
+      "stream_url": "https://imn-live.esite-lab.com/hls/iraqia-general.m3u8"
+    },
+    {
+      "title": "Al Iraqia News (720p)",
+      "code": "AL I",
+      "poster_url": "https://i.imgur.com/feQTXeZ.jpg",
+      "stream_url": "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8"
+    },
+    {
+      "title": "Al Iraqia Sport (720p)",
+      "code": "AL I",
+      "poster_url": "https://i.imgur.com/DrrlxTO.png",
+      "stream_url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8"
+    },
+    {
+      "title": "Al Ittihad TV (552p) [Not 24/7]",
+      "code": "AL I",
+      "poster_url": "https://i.imgur.com/QMUjPXx.png",
+      "stream_url": "http://185.105.4.151:8080/_defapp_/ittihad/index.m3u8"
+    },
+    {
+      "title": "Al Jadeed (1080p)",
+      "code": "AL J",
+      "poster_url": "https://i.imgur.com/CfxR8o3.png",
+      "stream_url": "http://185.9.2.18/chid_391/mono.m3u8"
+    },
+    {
+      "title": "Al Janoub TV",
+      "code": "AL J",
+      "poster_url": "https://i.imgur.com/rxDh6W1.png",
+      "stream_url": "https://live.alissahost.net/hls/test.m3u8"
+    },
+    {
+      "title": "Al Jazeera 2 (1080p)",
+      "code": "AL J",
+      "poster_url": "https://i.imgur.com/miq8O1Q.png",
+      "stream_url": "https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8"
+    },
+    {
+      "title": "Al Jazeera (1080p)",
+      "code": "AL J",
+      "poster_url": "https://i.imgur.com/7bRVpnu.png",
+      "stream_url": "https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8"
+    },
+    {
+      "title": "Al Jazeera Documentary (1080p) [Geo-blocked]",
+      "code": "AL J",
+      "poster_url": "https://i.imgur.com/5dNJlLo.png",
+      "stream_url": "https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8"
+    },
+    {
+      "title": "Al Jazeera Mubasher 24 (1080p)",
+      "code": "AL J",
+      "poster_url": "https://i.imgur.com/LMCcIZ2.png",
+      "stream_url": "https://live-hls-apps-ajm24-fa.getaj.net/AJM24/index.m3u8"
+    },
+    {
+      "title": "Al Jazeera Mubasher (1080p)",
+      "code": "AL J",
+      "poster_url": "https://i.imgur.com/X80DQvF.png",
+      "stream_url": "https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8"
+    },
+    {
+      "title": "Al Jazeera Mubasher Broadcast 2 (1080p)",
+      "code": "AL J",
+      "poster_url": "https://i.imgur.com/nJmi6G6.png",
+      "stream_url": "https://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8"
+    },
+    {
+      "title": "Al Maaref TV (1080p)",
+      "code": "AL M",
+      "poster_url": "https://i.imgur.com/QFnztgo.png",
+      "stream_url": "https://bucharest.zeuscdn724.com/lb0/CH-AL-MA/index.m3u8"
+    },
+    {
+      "title": "Al Madina (720p)",
+      "code": "AL M",
+      "poster_url": "https://i.imgur.com/NVOeM3P.png",
+      "stream_url": "https://streaming.zaytonatube.com:8081/AlMadinatv/almadina21/index.m3u8"
+    },
+    {
+      "title": "Al Maghribia (1080p)",
+      "code": "AL M",
+      "poster_url": "https://i.imgur.com/7GaahYh.png",
+      "stream_url": "http://185.9.2.18/chid_205/index.m3u8"
+    },
+    {
+      "title": "Al Masar TV (576p)",
+      "code": "AL M",
+      "poster_url": "https://play-lh.googleusercontent.com/FHPrsr391mPFqKfTq6ZdvWPZNVfsZeTAVQ8rjQF-NosnRdNipUy5xa43RWkiF4tGcQU",
+      "stream_url": "https://starmenajo.com/hls/almasar/index.m3u8"
+    },
+    {
+      "title": "Al Mashhad (1080p)",
+      "code": "AL M",
+      "poster_url": "https://i.imgur.com/6G6fxs5.png",
+      "stream_url": "https://amg30483-amg30483c23-amgplt0794.playout.now3.amagi.tv/ts-ap-s1-n1/playlist/amg30483-amg30483c23-amgplt0794/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.coppa=0&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.ic=[IC]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.network_name=[networkname]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]"
+    },
+    {
+      "title": "Al Masirah (720p) [Not 24/7]",
+      "code": "AL M",
+      "poster_url": "https://i.imgur.com/V055t5e.png",
+      "stream_url": "https://live.cdnbridge.tv/Almasirah/Almasirah_all/playlist.m3u8"
+    },
+    {
+      "title": "Al Masirah Mubacher (642p) [Not 24/7]",
+      "code": "AL M",
+      "poster_url": "https://i.imgur.com/0xHb3XM.jpg",
+      "stream_url": "https://live2.cdnbridge.tv/AlmasirahMubasher/Mubasher_All/playlist.m3u8"
+    },
+    {
+      "title": "Al Masriyah (1080p)",
+      "code": "AL M",
+      "poster_url": "https://i.ibb.co/Kx7wmXCQ/almasriya.png",
+      "stream_url": "http://185.9.2.18/chid_247/index.m3u8"
+    },
+    {
+      "title": "Al Mayadeen TV (576p)",
+      "code": "AL M",
+      "poster_url": "https://i.imgur.com/GtQOKeW.png",
+      "stream_url": "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al Najah News (720p)",
+      "code": "AL N",
+      "poster_url": "https://i.imgur.com/c2bwn4G.png",
+      "stream_url": "https://streaming.najah.edu:8443/hls/AlNajah.m3u8"
+    },
+    {
+      "title": "Al Qamar TV (1080p)",
+      "code": "AL Q",
+      "poster_url": "https://i.imgur.com/zkBT0C8.png",
+      "stream_url": "https://streamer3.premio.link/alqamar/playlist.m3u8"
+    },
+    {
+      "title": "Al Quran Al Kareem TV (720p)",
+      "code": "AL Q",
+      "poster_url": "https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png",
+      "stream_url": "http://m.live.net.sa:1935/live/quran/gmswf.m3u8"
+    },
+    {
+      "title": "Al Rasheed TV (1080p) [Not 24/7]",
+      "code": "AL R",
+      "poster_url": "https://i.imgur.com/ltyRjPK.png",
+      "stream_url": "https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8"
+    },
+    {
+      "title": "Al Rayyan Old TV (1080p)",
+      "code": "AL R",
+      "poster_url": "https://i.imgur.com/4qB5iN0.png",
+      "stream_url": "https://alrayyancdn.vidgyor.com/pub-nooldraybinbdh/liveabr/playlist_dvr.m3u8"
+    },
+    {
+      "title": "Al Rayyan TV (1080p)",
+      "code": "AL R",
+      "poster_url": "https://i.imgur.com/Ts3RjTV.png",
+      "stream_url": "https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8"
+    },
+    {
+      "title": "Al Resalah (1080p) [Geo-blocked]",
+      "code": "AL R",
+      "poster_url": "https://i.imgur.com/7o4HgrP.png",
+      "stream_url": "https://rotana.hibridcdn.net/rotananet/risala_net-7Y83PP5adWixDF93/playlist.m3u8"
+    },
+    {
+      "title": "Al Riyadh Radio (1080p)",
+      "code": "AL R",
+      "poster_url": "https://aloula.faulio.com/storage/mediagallery/37/1a/fullhd_399eddcc4305f34f41c7fab24c3518fab5d55d97.png",
+      "stream_url": "https://live.kwikmotion.com/sbrksariyadhradiolive/srpksariyadhradio/playlist.m3u8"
+    },
+    {
+      "title": "Al Saudiya (1080p)",
+      "code": "AL S",
+      "poster_url": "https://i.imgur.com/GRQTndk.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8"
+    },
+    {
+      "title": "Al Saudiya Alaan (1080p)",
+      "code": "AL S",
+      "poster_url": "https://i.imgur.com/sEOjApe.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-ksa-now/71ed3aa814c643306c0a8bc4fcc7d17f/index.m3u8"
+    },
+    {
+      "title": "Al Shallal TV (1080p)",
+      "code": "AL S",
+      "poster_url": "https://i.imgur.com/otAHLRo.png",
+      "stream_url": "https://amg01480-alshallalfze-alshallal-ono-q0hfg.amagi.tv/playlist.m3u8"
+    },
+    {
+      "title": "Al Sharqiya (1080p)",
+      "code": "AL S",
+      "poster_url": "https://i.imgur.com/mJIG5IV.png",
+      "stream_url": "http://185.9.2.18/chid_144/index.m3u8"
+    },
+    {
+      "title": "Al Sharqiya Min Kabla (1080p)",
+      "code": "AL S",
+      "poster_url": "https://i.imgur.com/m4qheI4.png",
+      "stream_url": "https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al Sharqiya News (1080p)",
+      "code": "AL S",
+      "poster_url": "https://i.imgur.com/PeAcXB9.png",
+      "stream_url": "https://indexforce.com/newshighres/mystream/playlist.m3u8"
+    },
+    {
+      "title": "Al Sunnah Al Nabawiyah TV (720p)",
+      "code": "AL S",
+      "poster_url": "https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png",
+      "stream_url": "http://m.live.net.sa:1935/live/sunnah/gmswf.m3u8"
+    },
+    {
+      "title": "Al Wilayah (720p)",
+      "code": "AL W",
+      "poster_url": "https://i.imgur.com/OI1HQv5.png",
+      "stream_url": "https://nl.livekadeh.com/hls2/alwilayah_tv.m3u8"
+    },
+    {
+      "title": "Al Wousta TV (1080p)",
+      "code": "AL W",
+      "poster_url": "https://i.imgur.com/zgMqQPQ.png",
+      "stream_url": "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al Yaum TV (1080p)",
+      "code": "AL Y",
+      "poster_url": "https://i.imgur.com/rBixF3P.png",
+      "stream_url": "https://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8"
+    },
+    {
+      "title": "Al-Aimma TV (1080p)",
+      "code": "AL-A",
+      "poster_url": "https://alaimma.tv/alaimma-logo.png",
+      "stream_url": "https://alaimma.tv/live/index.m3u8"
+    },
+    {
+      "title": "Al-Fady TV (1080p) [Not 24/7]",
+      "code": "AL-F",
+      "poster_url": "https://i.imgur.com/7L0l0iY.png",
+      "stream_url": "https://5d658d7e9f562.streamlock.net/alfadytv.tv/alfadytv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al-Iman TV (Lebanon) (240p) [Not 24/7]",
+      "code": "AL-I",
+      "poster_url": "https://i.imgur.com/4WKQppG.png",
+      "stream_url": "https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Al-Jawadain TV (1080p) [Not 24/7]",
+      "code": "AL-J",
+      "poster_url": "https://i.imgur.com/Eo3UYCK.png",
+      "stream_url": "https://live.aljawadain.org/live/aljawadaintv/playlist.m3u8"
+    },
+    {
+      "title": "Al-Manar (576p) [Not 24/7]",
+      "code": "AL-M",
+      "poster_url": "https://i.imgur.com/sOQLV7L.png",
+      "stream_url": "https://edge.fastpublish.me/live/index.m3u8"
+    },
+    {
+      "title": "Al-Naeem TV",
+      "code": "AL-N",
+      "poster_url": "https://i.imgur.com/JyWjfIB.png",
+      "stream_url": "http://37.238.136.61/hls/stream.m3u8"
+    },
+    {
+      "title": "Al-Rafidain TV (720p) [Not 24/7]",
+      "code": "AL-R",
+      "poster_url": "https://i.imgur.com/rjXDCN5.png",
+      "stream_url": "https://arrafidain.tvplayer.online/arrafidaintv/source/playlist.m3u8"
+    },
+    {
+      "title": "Al-Sahat TV (720p)",
+      "code": "AL-S",
+      "poster_url": "https://i.imgur.com/UVndAta.png",
+      "stream_url": "https://assahat.b-cdn.net/Assahat/assahatobs/index.m3u8"
+    },
+    {
+      "title": "Al-Souriya TV (1080p)",
+      "code": "AL-S",
+      "poster_url": "https://i.imgur.com/8FILgXT.jpeg",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8"
+    },
+    {
+      "title": "Alabbassia TV (1080p)",
+      "code": "ALAB",
+      "poster_url": "https://raw.githubusercontent.com/Alabbassia2026/Alabbassia-TV-Official/main/Logo%20PNG.png",
+      "stream_url": "https://stream.alabbassia.com/live/alabbassia/index.m3u8"
+    },
+    {
+      "title": "Alalam News Channel Syria (1080p)",
+      "code": "ALAL",
+      "poster_url": "https://i.imgur.com/WQKYPKD.png",
+      "stream_url": "http://live2.alalam.ir/alalam.m3u8"
+    },
+    {
+      "title": "Alarabiya (1080p)",
+      "code": "ALAR",
+      "poster_url": "https://shahid.mbc.net/mediaObject/a4c125db-ede8-4970-9eed-963948c78651?height=auto&width=512&croppingPoint=&version=1&type=png",
+      "stream_url": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
+    },
+    {
+      "title": "Alawla TV (1080p)",
+      "code": "ALAW",
+      "poster_url": "https://i.imgur.com/3Kv0t3X.png",
+      "stream_url": "https://live.alawla.tv/hls/stream.m3u8"
+    },
+    {
+      "title": "Alerth Alnabawi Channel (576p)",
+      "code": "ALER",
+      "poster_url": "https://i.imgur.com/iYibJxK.png",
+      "stream_url": "http://82.212.74.2:8000/live/7307.m3u8"
+    },
+    {
+      "title": "Alfath Sonnah TV (1080p)",
+      "code": "ALFA",
+      "poster_url": "https://i.imgur.com/7VYJStp.png",
+      "stream_url": "https://alfat7-q.com:5443/alsona/streams/096709129419176949609301.m3u8"
+    },
+    {
+      "title": "Alghadeer TV (1080p)",
+      "code": "ALGH",
+      "poster_url": "https://i.imgur.com/YPj6kXq.png",
+      "stream_url": "https://sd343444.vodu.store:3356/live/Alghadeer/index.m3u8"
+    },
+    {
+      "title": "Alhaqeqa Aldawlia (1080p) [Not 24/7]",
+      "code": "ALHA",
+      "poster_url": "",
+      "stream_url": "https://ghaasiflu.online/alhqeqa/index.m3u8"
+    },
+    {
+      "title": "Alikhbaria Syria (1080p)",
+      "code": "ALIK",
+      "poster_url": "https://alikhbariah.com/wp-content/themes/alekhbariah-custom-theme/img/logo.webp",
+      "stream_url": "http://185.9.2.18/chid_423/index.m3u8"
+    },
+    {
+      "title": "Alistiqama TV (576p)",
+      "code": "ALIS",
+      "poster_url": "https://i.imgur.com/2FPtYZr.png",
+      "stream_url": "https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8"
+    },
+    {
+      "title": "Alkarma TV Australia (1080p)",
+      "code": "ALKA",
+      "poster_url": "https://i.imgur.com/90ykspa.png",
+      "stream_url": "https://5a8308add0b31.streamlock.net/alkarmatv.com/alkarmaau.smil/playlist.m3u8"
+    },
+    {
+      "title": "Alkarma TV Family (1080p) [Not 24/7]",
+      "code": "ALKA",
+      "poster_url": "https://i.imgur.com/yUEuQA2.png",
+      "stream_url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmaNA2.smil/playlist.m3u8"
+    },
+    {
+      "title": "Alkarma TV Middle East (1080p) [Not 24/7]",
+      "code": "ALKA",
+      "poster_url": "https://i.imgur.com/6OmNw5A.png",
+      "stream_url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame1.smil/playlist.m3u8"
+    },
+    {
+      "title": "Alkarma TV North America & Canada (1080p) [Not 24/7]",
+      "code": "ALKA",
+      "poster_url": "https://i.imgur.com/pnm60bq.png",
+      "stream_url": "https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmana1.smil/playlist.m3u8"
+    },
+    {
+      "title": "Alkarma TV Praise (720p) [Not 24/7]",
+      "code": "ALKA",
+      "poster_url": "https://i.imgur.com/bJLKkou.png",
+      "stream_url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmapa.smil/playlist.m3u8"
+    },
+    {
+      "title": "Alkarma TV Talmaza Discipleship (1080p) [Not 24/7]",
+      "code": "ALKA",
+      "poster_url": "https://i.imgur.com/t2ZkRbr.png",
+      "stream_url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame2.smil/playlist.m3u8"
+    },
+    {
+      "title": "Alkarma TV Youth & English (1080p) [Not 24/7]",
+      "code": "ALKA",
+      "poster_url": "https://i.imgur.com/kpuO8m7.png",
+      "stream_url": "https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmaus.smil/playlist.m3u8"
+    },
+    {
+      "title": "Alkhuzama Radio (1080p)",
+      "code": "ALKH",
+      "poster_url": "https://shahid.mbc.net/mediaObject/61010cbc-91c5-4ce1-94a4-ed40adadb97b",
+      "stream_url": "https://live.kwikmotion.com/sbrksakhuzamaradiolive/srpkhuzama/playlist.m3u8"
+    },
+    {
+      "title": "Almagd TV Middle East (1080p) [Not 24/7]",
+      "code": "ALMA",
+      "poster_url": "https://i.imgur.com/3pUik3b.png",
+      "stream_url": "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8"
+    },
+    {
+      "title": "Almagd TV North America (1080p)",
+      "code": "ALMA",
+      "poster_url": "https://i.imgur.com/3pUik3b.png",
+      "stream_url": "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8"
+    },
+    {
+      "title": "Almahriah TV (576p)",
+      "code": "ALMA",
+      "poster_url": "https://i.imgur.com/GgEeTNr.png",
+      "stream_url": "https://starmenajo.com/hls/almahriah/index.m3u8"
+    },
+    {
+      "title": "Alquran (1080p)",
+      "code": "ALQU",
+      "poster_url": "https://i.imgur.com/lqVwrAF.png",
+      "stream_url": "https://ktvlive.online/stream/hls/ch1.m3u8"
+    },
+    {
+      "title": "Altaghier TV (1080p)",
+      "code": "ALTA",
+      "poster_url": "https://i.imgur.com/YTyCBvB.png",
+      "stream_url": "https://jmc-live.ercdn.net/altaghier/altaghier.m3u8"
+    },
+    {
+      "title": "Althania (1080p)",
+      "code": "ALTH",
+      "poster_url": "https://www.althania.tv/themes/custom/althania/assets/images/stv-logo.svg",
+      "stream_url": "https://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8"
+    },
+    {
+      "title": "Alwesam TV (1080p)",
+      "code": "ALWE",
+      "poster_url": "https://i.imgur.com/rtqVAxf.png",
+      "stream_url": "https://stream.addresses-sat.com/Alwesam/index.m3u8"
+    },
+    {
+      "title": "ALWifak News TV (720p)",
+      "code": "ALWI",
+      "poster_url": "https://i.imgur.com/1vqhmNz.png",
+      "stream_url": "http://alwifaklive.info:1935/live/myStream/playlist.m3u8"
+    },
+    {
+      "title": "Alzarga TV (1080p)",
+      "code": "ALZA",
+      "poster_url": "https://i.imgur.com/aMxID9Q.png",
+      "stream_url": "https://dark-shape-0af9.maburahma21.workers.dev/live/8181.m3u8"
+    },
+    {
+      "title": "Amman TV (720p)",
+      "code": "AMMA",
+      "poster_url": "https://i.imgur.com/5l7kw0b.png",
+      "stream_url": "https://ammantv-live.ercdn.net/ammantvhd/ammantvhd.m3u8"
+    },
+    {
+      "title": "Amou Yazid TV (576p)",
+      "code": "AMOU",
+      "poster_url": "https://i.imgur.com/L8UPGPC.png",
+      "stream_url": "http://mkstream.servehttp.com:1940/AmouYazid/ay1/playlist.m3u8"
+    },
+    {
+      "title": "Anwar TV2 (720p)",
+      "code": "ANWA",
+      "poster_url": "https://i.imgur.com/yHZXPcn.png",
+      "stream_url": "https://cloud.odysee.live/content/f92670235a1ce2bce4cf77671cc4dcc2188baa1d/master.m3u8"
+    },
+    {
+      "title": "Arabica TV (720p)",
+      "code": "ARAB",
+      "poster_url": "https://i.imgur.com/sTOoDy1.png",
+      "stream_url": "http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8"
+    },
+    {
+      "title": "Arryadia (720p)",
+      "code": "ARRY",
+      "poster_url": "https://i.imgur.com/XjzK3gZ.png",
+      "stream_url": "http://149.100.11.252:8000/play/a065/index.m3u8"
+    },
+    {
+      "title": "Asharq Discovery (1080p)",
+      "code": "ASHA",
+      "poster_url": "https://i.imgur.com/Czxi7yk.png",
+      "stream_url": "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8"
+    },
+    {
+      "title": "Asharq Documentary (1080p)",
+      "code": "ASHA",
+      "poster_url": "https://i.imgur.com/v6VsFEt.png",
+      "stream_url": "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8"
+    },
+    {
+      "title": "Asharq News (1080p)",
+      "code": "ASHA",
+      "poster_url": "https://i.imgur.com/bqRC3sl.png",
+      "stream_url": "https://live-news.asharq.com/asharq.m3u8"
+    },
+    {
+      "title": "Asharq Radio (1080p)",
+      "code": "ASHA",
+      "poster_url": "https://i.imgur.com/M6K8cD3.jpeg",
+      "stream_url": "https://svs.itworkscdn.net/asharqradiovlive/asharqradiov/playlist.m3u8"
+    },
+    {
+      "title": "Asil TV (576p)",
+      "code": "ASIL",
+      "poster_url": "https://i.imgur.com/gROQqFD.png",
+      "stream_url": "https://live.asil.tv/asiltv/index.m3u8"
+    },
+    {
+      "title": "Assirat TV (576p)",
+      "code": "ASSI",
+      "poster_url": "https://i.imgur.com/ps4Gtj0.png",
+      "stream_url": "https://softverse.b-cdn.net/Assirat/assiratobs/playlist.m3u8"
+    },
+    {
+      "title": "Atfal & Mawaheb TV (1080p)",
+      "code": "ATFA",
+      "poster_url": "https://i.imgur.com/Y2BqP9m.png",
+      "stream_url": "https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8"
+    },
+    {
+      "title": "ATVSat (1080p) [Not 24/7]",
+      "code": "ATVS",
+      "poster_url": "https://i.imgur.com/pwM5txv.png",
+      "stream_url": "https://stream.atvsat.com/atvsatlive/smil:atvsatlive.smil/playlist.m3u8"
+    },
+    {
+      "title": "Bab Al Hara (1080p)",
+      "code": "BAB ",
+      "poster_url": "https://i.imgur.com/QtlnZbq.png",
+      "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8"
+    },
+    {
+      "title": "BabyFirst (720p)",
+      "code": "BABY",
+      "poster_url": "https://i.imgur.com/WxLHBwu.png",
+      "stream_url": "https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8"
+    },
+    {
+      "title": "Bahrain International (720p) [Not 24/7]",
+      "code": "BAHR",
+      "poster_url": "https://i.imgur.com/t6Lmntr.png",
+      "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:bahraininternational_all/playlist.m3u8"
+    },
+    {
+      "title": "Bahrain Quran (720p) [Not 24/7]",
+      "code": "BAHR",
+      "poster_url": "https://i.imgur.com/er5hOK4.png",
+      "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8"
+    },
+    {
+      "title": "Bahrain Sports 1 (720p) [Not 24/7]",
+      "code": "BAHR",
+      "poster_url": "https://i.imgur.com/fBpLsbC.png",
+      "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"
+    },
+    {
+      "title": "Bahrain Sports 2 (720p) [Not 24/7]",
+      "code": "BAHR",
+      "poster_url": "https://i.imgur.com/ZkuZmIo.png",
+      "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8"
+    },
+    {
+      "title": "Bahrain TV (720p) [Not 24/7]",
+      "code": "BAHR",
+      "poster_url": "https://i.imgur.com/LTD0jIm.png",
+      "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:bahraintvmain_all/playlist.m3u8"
+    },
+    {
+      "title": "BBC Arabic (720p)",
+      "code": "BBC ",
+      "poster_url": "https://i.imgur.com/ScyTG6P.png",
+      "stream_url": "https://vs-cmaf-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.mpd"
+    },
+    {
+      "title": "BeitolAbbas TV Channel (720p)",
+      "code": "BEIT",
+      "poster_url": "https://i.imgur.com/s8PfUQy.png",
+      "stream_url": "https://live.beitolabbas.tv/live/beitolabbastv.m3u8"
+    },
+    {
+      "title": "Big Time Plus (1080p)",
+      "code": "BIG ",
+      "poster_url": "https://shahid.mbc.net/mediaObject/4e042cb6-500b-4e4c-a8ca-21a5a7a7a71b",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-big-time-plus/924283f994779a311c1389698ff7e736/index.m3u8"
+    },
+    {
+      "title": "Cartoon Network Arabic",
+      "code": "CART",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Cartoon_Network_Arabic_logo.png/960px-Cartoon_Network_Arabic_logo.png",
+      "stream_url": "http://149.100.11.252:8000/play/a056/index.m3u8"
+    },
+    {
+      "title": "CGTN Arabic (1080p)",
+      "code": "CGTN",
+      "poster_url": "https://i.imgur.com/AkFFrS7.png",
+      "stream_url": "https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8"
+    },
+    {
+      "title": "Ch4Teen Documentary (1080p)",
+      "code": "CH4T",
+      "poster_url": "https://i.imgur.com/pHpFGeg.png",
+      "stream_url": "https://ch14.tv/live/ch4teendoc/playlist.m3u8"
+    },
+    {
+      "title": "Chada TV (720p)",
+      "code": "CHAD",
+      "poster_url": "https://freebox.cdn.scw.iliad.fr/medium_Logo_chada_tv_2ee1412d38.png",
+      "stream_url": "https://edge13.vedge.infomaniak.com/livecast/ik:chadatv/manifest.m3u8"
+    },
+    {
+      "title": "Channel8 (720p)",
+      "code": "CHAN",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Channel8corp.png/960px-Channel8corp.png",
+      "stream_url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8"
+    },
+    {
+      "title": "Charity TV (1080p)",
+      "code": "CHAR",
+      "poster_url": "https://i.imgur.com/U9z8WBY.png",
+      "stream_url": "https://652930de05533.streamlock.net/live/ngrp:livestream_all/playlist.m3u8"
+    },
+    {
+      "title": "Close-Up China (1080p)",
+      "code": "CLOS",
+      "poster_url": "https://i.imgur.com/Erol9gj.png",
+      "stream_url": "https://fastlive.cctvplus.com/out/v1/8b4721e0e55f41c0b6dc1f62a79f4a2d/index.m3u8"
+    },
+    {
+      "title": "CNA (Algeria) (360p) [Not 24/7]",
+      "code": "CNA ",
+      "poster_url": "https://i.imgur.com/Ki3ySUE.png",
+      "stream_url": "https://live.creacast.com/cna/stream/playlist.m3u8"
+    },
+    {
+      "title": "CNBC Arabiya (1080p)",
+      "code": "CNBC",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/CNBC_Arabia_2025.svg/960px-CNBC_Arabia_2025.svg.png",
+      "stream_url": "https://cnbc-live.akamaized.net/cnbc/master.m3u8"
+    },
+    {
+      "title": "Coptic TV (720p) [Not 24/7]",
+      "code": "COPT",
+      "poster_url": "https://www.ctvchannel.tv/images/CTV-logo-white.png",
+      "stream_url": "https://ctv.icopts.app/CTV/index.fmp4.m3u8"
+    },
+    {
+      "title": "Dabanga TV (1080p)",
+      "code": "DABA",
+      "poster_url": "https://i.imgur.com/BH1N6TA.png",
+      "stream_url": "https://hls.dabangasudan.org/hls/stream.m3u8"
+    },
+    {
+      "title": "Dijlah TV (1080p)",
+      "code": "DIJL",
+      "poster_url": "https://i.imgur.com/kyzH3G5.png",
+      "stream_url": "https://ghaasiflu.online/Dijlah/index.m3u8"
+    },
+    {
+      "title": "Disney Channel EMEA (576p)",
+      "code": "DISN",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/2022_Disney_Channel_logo.svg",
+      "stream_url": "http://5.57.74.130/Disney/index.m3u8"
+    },
+    {
+      "title": "Dr Pal TV (720p)",
+      "code": "DR P",
+      "poster_url": "https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Dr%20Pal%20TV.jpeg",
+      "stream_url": "https://stream.cisk.tech/drpal/index.m3u8"
+    },
+    {
+      "title": "Dubai TV International (1080p)",
+      "code": "DUBA",
+      "poster_url": "https://i.imgur.com/UMmbyHv.png",
+      "stream_url": "http://185.9.2.18/chid_139/index.m3u8"
+    },
+    {
+      "title": "DW Arabic (1080p)",
+      "code": "DW A",
+      "poster_url": "https://i.imgur.com/8MRNFb9.png",
+      "stream_url": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"
+    },
+    {
+      "title": "Echorouk News (1080p)",
+      "code": "ECHO",
+      "poster_url": "https://i.imgur.com/TNtjYcw.png",
+      "stream_url": "http://edge01.cdn.omxx.net/live/ar/dz/xx/echoruk_news/index.m3u8"
+    },
+    {
+      "title": "Echorouk TV (1080p)",
+      "code": "ECHO",
+      "poster_url": "https://i.imgur.com/33rf7KV.png",
+      "stream_url": "http://edge01.cdn.omxx.net/live/ar/dz/xx/echoruk/index.m3u8"
+    },
+    {
+      "title": "El Bilad TV (1080p)",
+      "code": "EL B",
+      "poster_url": "https://i.imgur.com/7c1JjCd.png",
+      "stream_url": "http://edge01.cdn.omxx.net/live/ar/dz/xx/el_bilad/index.m3u8"
+    },
+    {
+      "title": "El Radio 9090 FM (480p)",
+      "code": "EL R",
+      "poster_url": "https://www.9090.fm/images/logo.png",
+      "stream_url": "https://9090video.mobtada.com/hls/stream.m3u8"
+    },
+    {
+      "title": "El Watania 1 (1080i)",
+      "code": "EL W",
+      "poster_url": "https://i.imgur.com/gNr2V14.png",
+      "stream_url": "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/chunklist.m3u8"
+    },
+    {
+      "title": "El Watania 2 (1080p)",
+      "code": "EL W",
+      "poster_url": "https://i.imgur.com/kgkrD3V.png",
+      "stream_url": "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/playlist.m3u8?DVR"
+    },
+    {
+      "title": "El-Heddaf TV (1080p)",
+      "code": "EL-H",
+      "poster_url": "https://i.imgur.com/cDkIDIA.png",
+      "stream_url": "https://live.elheddaftv.com:8081/elheddaftv/index.m3u8"
+    },
+    {
+      "title": "Elbeshara GTV (1080p) [Not 24/7]",
+      "code": "ELBE",
+      "poster_url": "https://i.imgur.com/b0Wx7pE.png",
+      "stream_url": "http://media3.smc-host.com:1935/elbesharagtv.com/gtv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Elsharq TV (1080p) [Not 24/7]",
+      "code": "ELSH",
+      "poster_url": "https://i.imgur.com/8vmfZb5.png",
+      "stream_url": "https://mn-nl.mncdn.com/elsharq_live/live/playlist.m3u8"
+    },
+    {
+      "title": "Elwatania TV (1080i)",
+      "code": "ELWA",
+      "poster_url": "https://i.imgur.com/NKR8WFq.png",
+      "stream_url": "https://livesstream.work.gd:5443/WebRTCApp/streams/stream.m3u8"
+    },
+    {
+      "title": "Elyssa TV (1080p)",
+      "code": "ELYS",
+      "poster_url": "https://tv.elyssatv.com/logo.png",
+      "stream_url": "https://tv.elyssatv.com/live/master.m3u8"
+    },
+    {
+      "title": "Ennahar TV (1080p)",
+      "code": "ENNA",
+      "poster_url": "https://i.imgur.com/C0TCA1s.png",
+      "stream_url": "http://edge01.cdn.omxx.net/live/ar/dz/xx/ennahar_tv_algerie/index.m3u8"
+    },
+    {
+      "title": "ERi-TV 1 (576p)",
+      "code": "ERI-",
+      "poster_url": "https://i.imgur.com/bTR0Huw.png",
+      "stream_url": "https://jmc-live.ercdn.net/eritreatv/eritreatv.m3u8"
+    },
+    {
+      "title": "Fairuz (1080p)",
+      "code": "FAIR",
+      "poster_url": "https://shahid.mbc.net/mediaObject/f809d51c-e83d-43c9-8236-78731c2216ad?type=png",
+      "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8"
+    },
+    {
+      "title": "Fajer TV 1 (1080p)",
+      "code": "FAJE",
+      "poster_url": "https://i.imgur.com/1xERxmB.png",
+      "stream_url": "https://e.siar.us/live/ozfest.m3u8"
+    },
+    {
+      "title": "Falastini TV (1080p)",
+      "code": "FALA",
+      "poster_url": "https://i.imgur.com/6B3Cims.png",
+      "stream_url": "https://rp.tactivemedia.com/palestiniantv_source/live/playlist.m3u8"
+    },
+    {
+      "title": "France 24 Arabic (1080p)",
+      "code": "FRAN",
+      "poster_url": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
+      "stream_url": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
+    },
+    {
+      "title": "Fujairah TV (720p)",
+      "code": "FUJA",
+      "poster_url": "https://i.imgur.com/D2tOhbE.png",
+      "stream_url": "https://live.kwikmotion.com/fujairahlive/fujairah.smil/playlist.m3u8"
+    },
+    {
+      "title": "Future TV (1080p)",
+      "code": "FUTU",
+      "poster_url": "https://i.imgur.com/OaqEpwe.png",
+      "stream_url": "https://live.kwikmotion.com/futurelive/ftv.smil/playlist.m3u8"
+    },
+    {
+      "title": "God Stands Kids Club TV Arabic",
+      "code": "GOD ",
+      "poster_url": "https://i.imgur.com/FxDBbpz.jpeg",
+      "stream_url": "https://online.godstands.tv:5443/WebRTCApp/streams/KidsArabic.m3u8"
+    },
+    {
+      "title": "God Stands TV Arabic",
+      "code": "GOD ",
+      "poster_url": "https://i.imgur.com/EO6cYUI.png",
+      "stream_url": "https://online.godstands.tv:5443/WebRTCApp/streams/Arabic.m3u8"
+    },
+    {
+      "title": "Habib TV (720p)",
+      "code": "HABI",
+      "poster_url": "https://i.ibb.co/spZRy7mg/habib.png",
+      "stream_url": "https://ncdn.telewebion.ir/habib/live/playlist.m3u8"
+    },
+    {
+      "title": "Hala London (1080p)",
+      "code": "HALA",
+      "poster_url": "https://i.imgur.com/bM4VZDH.png",
+      "stream_url": "https://halalondon-live.ercdn.net/halalondon/halalondon.m3u8"
+    },
+    {
+      "title": "Hala TV (1080p) [Not 24/7]",
+      "code": "HALA",
+      "poster_url": "https://i.imgur.com/028M4Ew.png",
+      "stream_url": "https://stream.panet.com/edge/halaTV/playlist.m3u8"
+    },
+    {
+      "title": "Halab Today TV (1080p)",
+      "code": "HALA",
+      "poster_url": "https://pbs.twimg.com/profile_images/1779495135841075200/aPINrLwe_400x400.png",
+      "stream_url": "https://halabtoday-live.lg.mncdn.com/halabtoday/livestream/playlist.m3u8"
+    },
+    {
+      "title": "Holy Quran Radio (1080p)",
+      "code": "HOLY",
+      "poster_url": "https://aloula.faulio.com/storage/mediagallery/14/da/fullhd_823bc2fe722ede75410492d57fd6c201208b4224.png",
+      "stream_url": "https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8"
+    },
+    {
+      "title": "Holy Quran Radio Nablus (720p)",
+      "code": "HOLY",
+      "poster_url": "https://quran-radio.com/assets/images/site/quran-radio-logo-h-rtl.png",
+      "stream_url": "http://streaming.zaytonatube.com:8080/holyquran/holyquran/video.m3u8"
+    },
+    {
+      "title": "Hya TV (1080p)",
+      "code": "HYA ",
+      "poster_url": "https://i.imgur.com/XjBIi0e.png",
+      "stream_url": "https://freem3u.xyz/api/live/play.m3u8?vid=187"
+    },
+    {
+      "title": "i24NEWS Arabic (1080p)",
+      "code": "I24N",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/LOGO_i24NEWS.png/960px-LOGO_i24NEWS.png",
+      "stream_url": "https://hlspackager.akamaized.net/live/DB/i24_ARABIC/HLS/i24_ARABIC.m3u8"
+    },
+    {
+      "title": "I News (1080p)",
+      "code": "I NE",
+      "poster_url": "https://i.imgur.com/9lOuzHQ.png",
+      "stream_url": "https://live.i-news.tv/hls/stream.m3u8"
+    },
+    {
+      "title": "iFilm Arabic",
+      "code": "IFIL",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/IFILM.png",
+      "stream_url": "https://live.presstv.co.uk/hls/ifilmar.m3u8"
+    },
+    {
+      "title": "Imam Hussein TV 2 (1080p)",
+      "code": "IMAM",
+      "poster_url": "https://i.imgur.com/IXVSPdJ.png",
+      "stream_url": "http://ar.imamhossaintv.com/live/ih2.m3u8"
+    },
+    {
+      "title": "Iqraa Africa & Europe (1080p)",
+      "code": "IQRA",
+      "poster_url": "https://i.imgur.com/nUlZvSe.png",
+      "stream_url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8"
+    },
+    {
+      "title": "Iqraa Arabic (1080p) [Not 24/7]",
+      "code": "IQRA",
+      "poster_url": "https://i.imgur.com/HPVsIa4.png",
+      "stream_url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8"
+    },
+    {
+      "title": "Iqraa Quran (1080p)",
+      "code": "IQRA",
+      "poster_url": "https://i.imgur.com/HPVsIa4.png",
+      "stream_url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8"
+    },
+    {
+      "title": "Iraq Future (480p)",
+      "code": "IRAQ",
+      "poster_url": "https://i.imgur.com/Z7woTe5.png",
+      "stream_url": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_040/Stream/playlist.m3u8"
+    },
+    {
+      "title": "Ishtar TV SD (1080p)",
+      "code": "ISHT",
+      "poster_url": "https://i.imgur.com/qzApokm.png",
+      "stream_url": "https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8"
+    },
+    {
+      "title": "Jeddah Radio (1080p)",
+      "code": "JEDD",
+      "poster_url": "https://aloula.faulio.com/storage/mediagallery/bd/f5/fullhd_527bf54a5adb56ac17f572ac2cd0801304db3baf.png",
+      "stream_url": "https://live.kwikmotion.com/sbrksajeddahradiolive/srpksajeddahradio/chunks.m3u8"
+    },
+    {
+      "title": "Jordan Archive (1080p)",
+      "code": "JORD",
+      "poster_url": "https://i.imgur.com/8UrCl4k.png",
+      "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Archive/playlist.m3u8"
+    },
+    {
+      "title": "Jordan Comedy (1080p)",
+      "code": "JORD",
+      "poster_url": "https://i.imgur.com/DuwwoO2.png",
+      "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Comedy/playlist.m3u8"
+    },
+    {
+      "title": "Jordan Drama (1080p)",
+      "code": "JORD",
+      "poster_url": "https://i.imgur.com/gvIAEsJ.png",
+      "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Drama/playlist.m3u8"
+    },
+    {
+      "title": "Jordan Kitchen (1080p)",
+      "code": "JORD",
+      "poster_url": "https://i.imgur.com/B45qcQX.png",
+      "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/cooking/playlist.m3u8"
+    },
+    {
+      "title": "Jordan Songs (1080p)",
+      "code": "JORD",
+      "poster_url": "https://i.imgur.com/1DE7Gmw.png",
+      "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8"
+    },
+    {
+      "title": "Jordan Sport (1080p) [Geo-blocked]",
+      "code": "JORD",
+      "poster_url": "https://i.imgur.com/2EmrZPQ.png",
+      "stream_url": "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8"
+    },
+    {
+      "title": "Jordan Tourism (1080p)",
+      "code": "JORD",
+      "poster_url": "https://i.imgur.com/gpeIoU9.png",
+      "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Tourism/playlist.m3u8"
+    },
+    {
+      "title": "Jordan TV (1080p)",
+      "code": "JORD",
+      "poster_url": "https://i.imgur.com/0XozB5N.png",
+      "stream_url": "https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8"
+    },
+    {
+      "title": "Kaifa TV (576p)",
+      "code": "KAIF",
+      "poster_url": "https://i.imgur.com/zGGeSQg.png",
+      "stream_url": "http://82.212.74.2:8000/live/7311.m3u8"
+    },
+    {
+      "title": "Karbala Documentary",
+      "code": "KARB",
+      "poster_url": "https://www.karbala-tv.iq/documentary/static/img/logo.png",
+      "stream_url": "https://ktvlive.online/stream/hls/ch3.m3u8"
+    },
+    {
+      "title": "Kolalnas TV",
+      "code": "KOLA",
+      "poster_url": "https://i.imgur.com/OyMxcRG.png",
+      "stream_url": "https://htvint.mada.ps/kolalnas/index.m3u8"
+    },
+    {
+      "title": "Koogi TV (1080p)",
+      "code": "KOOG",
+      "poster_url": "https://i.imgur.com/zojMTP9.png",
+      "stream_url": "https://5d658d7e9f562.streamlock.net/koogi.tv/koogi.smil/playlist.m3u8"
+    },
+    {
+      "title": "KTV 1 (1080p)",
+      "code": "KTV ",
+      "poster_url": "https://i.imgur.com/kG0d8Ay.png",
+      "stream_url": "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "KTV Al Qurain (1080p)",
+      "code": "KTV ",
+      "poster_url": "https://i.imgur.com/naVEZtj.png",
+      "stream_url": "https://kwtktvaqta.cdn.mangomolo.com/ktvaq/smil:tktvaq.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "KTV Arabe (1080p)",
+      "code": "KTV ",
+      "poster_url": "https://i.imgur.com/jg3VAxO.png",
+      "stream_url": "https://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "KTV Ethraa (1080p)",
+      "code": "KTV ",
+      "poster_url": "https://i.imgur.com/hqEbc49.png",
+      "stream_url": "https://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "KTV News (1080p)",
+      "code": "KTV ",
+      "poster_url": "https://i.imgur.com/erZ0Ol1.png",
+      "stream_url": "https://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "KTV Sport (1080p)",
+      "code": "KTV ",
+      "poster_url": "https://i.imgur.com/R1hGX1d.png",
+      "stream_url": "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "KTV Sport Plus (1080p)",
+      "code": "KTV ",
+      "poster_url": "https://i.imgur.com/l4oX0gf.png",
+      "stream_url": "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "Kurdistan TV (720p) [Not 24/7]",
+      "code": "KURD",
+      "poster_url": "https://i.imgur.com/mjQptpc.png",
+      "stream_url": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8"
+    },
+    {
+      "title": "Kurdsat (1080p)",
+      "code": "KURD",
+      "poster_url": "https://i.imgur.com/UAbSwYA.png",
+      "stream_url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8"
+    },
+    {
+      "title": "Kurdsat News (1080p)",
+      "code": "KURD",
+      "poster_url": "https://i.imgur.com/F3XRwkt.png",
+      "stream_url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8"
+    },
+    {
+      "title": "Lana TV (576p)",
+      "code": "LANA",
+      "poster_url": "https://i.imgur.com/xPoycVY.png",
+      "stream_url": "https://cdn.streamlane.tv/hls/ltv/master.m3u8"
+    },
+    {
+      "title": "LBC (576p)",
+      "code": "LBC ",
+      "poster_url": "https://s3.eu-central-1.amazonaws.com/rotana.website/channels/1688402500.webp",
+      "stream_url": "http://185.9.2.18/chid_327/index.m3u8"
+    },
+    {
+      "title": "LBC International (1080p)",
+      "code": "LBC ",
+      "poster_url": "https://i.imgur.com/h26xtUv.png",
+      "stream_url": "http://185.9.2.18/chid_521/index.m3u8"
+    },
+    {
+      "title": "Libya Al Ahrar TV (1080p)",
+      "code": "LIBY",
+      "poster_url": "https://i.imgur.com/xkQKVGi.png",
+      "stream_url": "https://stream-hls.castr.net/64490fcefe045f1b63012886/live_22d9a1f0c69c11ee9441219c2cc6d61f/index.fmp4.m3u8"
+    },
+    {
+      "title": "Libya Al Wataniya (360p)",
+      "code": "LIBY",
+      "poster_url": "https://i.imgur.com/KSUny9D.jpeg",
+      "stream_url": "https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8"
+    },
+    {
+      "title": "LLBN TV Arabic (480p)",
+      "code": "LLBN",
+      "poster_url": "https://i.imgur.com/fbrQpC4.png",
+      "stream_url": "https://brightstar-arabic-pull-secure.akamaized.net/brightstararabic/stream.m3u8"
+    },
+    {
+      "title": "Logos TV (United States) (1080p) [Not 24/7]",
+      "code": "LOGO",
+      "poster_url": "https://i.imgur.com/h8DioXU.png",
+      "stream_url": "https://5a8308add0b31.streamlock.net/logoschannel.com/logostv.smil/playlist.m3u8"
+    },
+    {
+      "title": "LoveWorld Arabic (360p)",
+      "code": "LOVE",
+      "poster_url": "https://i.imgur.com/KYMjRjK.png",
+      "stream_url": "https://go5lm6a6dawb-hls-live.5centscdn.com/lwarabic/53132d996b4263ec0d7b602292c46eaf.sdp/playlist.m3u8"
+    },
+    {
+      "title": "Ma'an TV (720p)",
+      "code": "MA'A",
+      "poster_url": "https://i.imgur.com/hRFa03k.png",
+      "stream_url": "https://htvmada.mada.ps:4443/maannews/index.m3u8"
+    },
+    {
+      "title": "MahdawiounTV (1080p) [Geo-blocked]",
+      "code": "MAHD",
+      "poster_url": "https://mahdawioun.tv/wp-content/uploads/2024/03/New-Logo-Color.png",
+      "stream_url": "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8"
+    },
+    {
+      "title": "Majid Al Mohandis (1080p)",
+      "code": "MAJI",
+      "poster_url": "https://i.discogs.com/Fk9Bm8gTYJYeVXIJKX-EOGmYQ90sVQPtkIW5ZK4fydo/rs:fit/g:sm/q:90/h:372/w:412/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE2OTY4/MzMtMTU2ODk0NjI5/MC01Njk2LmpwZWc.jpeg",
+      "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx019/playlist.m3u8"
+    },
+    {
+      "title": "Makan 33 (1080p)",
+      "code": "MAKA",
+      "poster_url": "https://i.imgur.com/RVtQTed.png",
+      "stream_url": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8"
+    },
+    {
+      "title": "Makkah TV (576p)",
+      "code": "MAKK",
+      "poster_url": "https://i.ibb.co/r2k71w5N/download.png",
+      "stream_url": "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8"
+    },
+    {
+      "title": "Manu Chat",
+      "code": "MANU",
+      "poster_url": "https://i.imgur.com/voyoljW.png",
+      "stream_url": "https://vmi747311.contaboserver.net/hls/livetv.m3u8"
+    },
+    {
+      "title": "Maraya (1080p)",
+      "code": "MARA",
+      "poster_url": "https://shahid.mbc.net/mediaObject/d089a559-4f41-4def-a786-f98fcfbf0464?height=auto&width=288&croppingPoint=&version=1&type=png",
+      "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx008/playlist.m3u8"
+    },
+    {
+      "title": "Marina TV (1080p)",
+      "code": "MARI",
+      "poster_url": "https://i.imgur.com/F2PzEaw.png",
+      "stream_url": "https://ffs.gulfsat.com/Marina-TV-HD/index.m3u8"
+    },
+    {
+      "title": "Marjaeyat TV Arabic (1080p)",
+      "code": "MARJ",
+      "poster_url": "https://i.imgur.com/LsYYkUI.png",
+      "stream_url": "https://livefa.marjaeyattv.com/mtv_ar/playlist.m3u8"
+    },
+    {
+      "title": "Master Chefs Academy TV (720p)",
+      "code": "MAST",
+      "poster_url": "https://platform-iuoamc.uk/storage/tv/branding/mca-tv-official-logo.png",
+      "stream_url": "https://platform-iuoamc.uk/iptv/mca-tv/index.m3u8"
+    },
+    {
+      "title": "Mazzika (576p)",
+      "code": "MAZZ",
+      "poster_url": "https://i.imgur.com/P7PUHIx.png",
+      "stream_url": "http://149.100.11.235:8080/Mazzika/index.m3u8"
+    },
+    {
+      "title": "MBC 1 (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/CiA3plN.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8"
+    },
+    {
+      "title": "MBC 1 Egypt (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/CiA3plN.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8"
+    },
+    {
+      "title": "MBC 1 USA (1080p) [Geo-blocked]",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/CiA3plN.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-usa/fdac3a4fc0473f1f56e07ec1d63a4b7b/index.m3u8"
+    },
+    {
+      "title": "MBC 3 USA (1080p) [Geo-blocked]",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/PVt8OPN.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8"
+    },
+    {
+      "title": "MBC 4 (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/BcXASJp.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8"
+    },
+    {
+      "title": "MBC 5 (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/fRWaDyF.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8"
+    },
+    {
+      "title": "MBC Bollywood (1080p) [Geo-blocked]",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/TTAGFHG.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8"
+    },
+    {
+      "title": "MBC Drama (United Arab Emirates) (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/g5PWnqp.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8"
+    },
+    {
+      "title": "MBC Drama USA (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/g5PWnqp.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8"
+    },
+    {
+      "title": "MBC Iraq (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/D0LxiPE.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8"
+    },
+    {
+      "title": "MBC Masr 2 (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/KHo7Gtn.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8"
+    },
+    {
+      "title": "MBC Masr (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/o2elx0u.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8"
+    },
+    {
+      "title": "MBC Masr Drama (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://media0070.elcinema.com/tvguide/1399_1.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8"
+    },
+    {
+      "title": "MBC Masr USA (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://i.imgur.com/o2elx0u.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-usa/cd8d40acdab28aac0582faa3bd3983f1/index.m3u8"
+    },
+    {
+      "title": "MBC Mood (1080p)",
+      "code": "MBC ",
+      "poster_url": "https://shahid.mbc.net/mediaObject/c2b6a882-458b-446e-b0fe-f97f7992149a?height=auto&width=144&croppingPoint=&version=1&type=png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-mood/78367bf48ccdba501d0d014a10c21031/index.m3u8"
+    },
+    {
+      "title": "MBC+ Drama (1080p)",
+      "code": "MBC+",
+      "poster_url": "https://i.imgur.com/lxWdjXG.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8"
+    },
+    {
+      "title": "Medi1TV Arabic (1080p)",
+      "code": "MEDI",
+      "poster_url": "https://i.imgur.com/3YsZPY6.jpeg",
+      "stream_url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8"
+    },
+    {
+      "title": "Medi1TV Maghreb (1080p)",
+      "code": "MEDI",
+      "poster_url": "https://i.imgur.com/F5OFQsp.jpeg",
+      "stream_url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8"
+    },
+    {
+      "title": "Mekameleen TV (1080p)",
+      "code": "MEKA",
+      "poster_url": "https://i.imgur.com/q7iVchl.png",
+      "stream_url": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Melody FM (720p) [Not 24/7]",
+      "code": "MELO",
+      "poster_url": "https://i.imgur.com/J8omcNz.png",
+      "stream_url": "https://cdn3.wowza.com/1/OVRrOWxXUEswS2Yv/eGVxSWZy/hls/live/playlist.m3u8"
+    },
+    {
+      "title": "mfm (1080p)",
+      "code": "MFM ",
+      "poster_url": "https://www.mtv.com.lb/images/header/mfm-logo.svg",
+      "stream_url": "https://hms.pfs.gdn/hms/v1/broadcast/hlmvmp2hfriode891/playlist.m3u8"
+    },
+    {
+      "title": "Miracle Channel (1080p)",
+      "code": "MIRA",
+      "poster_url": "https://i.imgur.com/yrt7Rw9.png",
+      "stream_url": "https://live.miracleonline.org/hls/miracle1.m3u8"
+    },
+    {
+      "title": "Mission Asia (1080p)",
+      "code": "MISS",
+      "poster_url": "https://i.imgur.com/B5mKwF6.png",
+      "stream_url": "https://livecdn.live247stream.com/missionasia/tv/playlist.m3u8"
+    },
+    {
+      "title": "Mix Hollywood (1080p)",
+      "code": "MIX ",
+      "poster_url": "https://i.imgur.com/1ENdbZn.png",
+      "stream_url": "https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8"
+    },
+    {
+      "title": "Mohammed Abdo (1080p)",
+      "code": "MOHA",
+      "poster_url": "https://assets.mbcmood.com/channels/1720184012Mohammed%20Abdo%20banner.png",
+      "stream_url": "https://d2ow8h651gs7dx.cloudfront.net/out/v1/371fb663da604e659a2fb99bf89d92d4/index.m3u8"
+    },
+    {
+      "title": "Moj TV (1080p)",
+      "code": "MOJ ",
+      "poster_url": "https://tvmoj.com/wp-content/uploads/2026/02/logojadidmoj-1-300x143.png",
+      "stream_url": "https://mojhls.wns.live/hls/stream.m3u8"
+    },
+    {
+      "title": "Mosaique FM (1080p)",
+      "code": "MOSA",
+      "poster_url": "https://i.imgur.com/GDUykah.png",
+      "stream_url": "https://webcam.mosaiquefm.net/mosatv/_definst_/studio/playlist.m3u8?DVR"
+    },
+    {
+      "title": "Movies Action (1080p)",
+      "code": "MOVI",
+      "poster_url": "https://i.imgur.com/NIVhISa.png",
+      "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8"
+    },
+    {
+      "title": "Movies Thriller (1080p)",
+      "code": "MOVI",
+      "poster_url": "https://i.imgur.com/JWihdcl.png",
+      "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8"
+    },
+    {
+      "title": "MTA1 World (720p)",
+      "code": "MTA1",
+      "poster_url": "https://i.imgur.com/bYiRfAg.png",
+      "stream_url": "https://chlivemta1.akamaized.net/hls/live/2008145/mta1/playlist.m3u8"
+    },
+    {
+      "title": "MTA2 Europe (720p)",
+      "code": "MTA2",
+      "poster_url": "https://i.imgur.com/aVts0sz.png",
+      "stream_url": "https://chlivemta1.akamaized.net/hls/live/2008145/mta2/playlist.m3u8"
+    },
+    {
+      "title": "MTA3 Al-Arabia (1080p)",
+      "code": "MTA3",
+      "poster_url": "https://i.imgur.com/m3PEldJ.png",
+      "stream_url": "https://chlivemta1.akamaized.net/hls/live/2010556/mta3alarabia/playlist.m3u8"
+    },
+    {
+      "title": "MTA6 Asia (1080p)",
+      "code": "MTA6",
+      "poster_url": "https://i.imgur.com/nhCNPJI.png",
+      "stream_url": "https://livemtaasia.akamaized.net/hls/live/2039224/mta6asia/playlist.m3u8"
+    },
+    {
+      "title": "MTA7 Asia (1080p)",
+      "code": "MTA7",
+      "poster_url": "https://i.imgur.com/3Nl8Tpu.png",
+      "stream_url": "https://livemtaasia.akamaized.net/hls/live/2039224/mtaasia2/playlist.m3u8"
+    },
+    {
+      "title": "MTV Lebanon (1080p)",
+      "code": "MTV ",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Murr_tv.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8"
+    },
+    {
+      "title": "Musawa Channel (1080p) [Not 24/7]",
+      "code": "MUSA",
+      "poster_url": "https://i.imgur.com/GB2Q9kl.png",
+      "stream_url": "https://pbc.furrera.ps/musawahd/index.m3u8"
+    },
+    {
+      "title": "Muslim Network TV",
+      "code": "MUSL",
+      "poster_url": "",
+      "stream_url": "https://afghantv.app/hls2/muslimnetwork/index.m3u8"
+    },
+    {
+      "title": "Nabaa TV (720p) [Not 24/7]",
+      "code": "NABA",
+      "poster_url": "https://i.imgur.com/p8eRgSs.png",
+      "stream_url": "http://31.14.40.237:1935/live/Nabaa/playlist.m3u8"
+    },
+    {
+      "title": "Nablus TV (720p) [Not 24/7]",
+      "code": "NABL",
+      "poster_url": "https://i.imgur.com/GoLhaDK.png",
+      "stream_url": "http://htvmada.mada.ps:8888/nabluslive/index.m3u8"
+    },
+    {
+      "title": "News of the World Arabic (720p)",
+      "code": "NEWS",
+      "poster_url": "https://i.imgur.com/MfyRQCs.png",
+      "stream_url": "https://live.nowtelly.com/now_arabic/live/playlist.m3u8"
+    },
+    {
+      "title": "Nickelodeon Arabia (1080i)",
+      "code": "NICK",
+      "poster_url": "https://i.imgur.com/E84jnP8.png",
+      "stream_url": "http://85.237.89.159:3342/ar-s/Nickelodeon/index.m3u8"
+    },
+    {
+      "title": "Nidae AlIslam Radio (1080p)",
+      "code": "NIDA",
+      "poster_url": "https://aloula.faulio.com/storage/mediagallery/0f/c5/fullhd_5da380cdfc304fd7d4672a83aeb6c62bc1d3d3e8.png",
+      "stream_url": "https://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/playlist.m3u8"
+    },
+    {
+      "title": "Nile Drama (576p)",
+      "code": "NILE",
+      "poster_url": "https://i.imgur.com/FasJFMM.png",
+      "stream_url": "http://185.9.2.18/chid_352/index.m3u8"
+    },
+    {
+      "title": "NogoumFMTV (672p) [Not 24/7]",
+      "code": "NOGO",
+      "poster_url": "https://i.imgur.com/krp3kgv.png",
+      "stream_url": "https://nogoumtv.nrpstream.com/hls/stream.m3u8"
+    },
+    {
+      "title": "Nour Al Koddass (406p) [Not 24/7]",
+      "code": "NOUR",
+      "poster_url": "https://i.imgur.com/dF4Mvts.png",
+      "stream_url": "https://svs.itworkscdn.net/nour1satlive/livestream/playlist.m3u8"
+    },
+    {
+      "title": "Nour Al Sharq (576p)",
+      "code": "NOUR",
+      "poster_url": "https://i.imgur.com/EEy2dUr.png",
+      "stream_url": "https://svs.itworkscdn.net/nour8satlive/livestream/playlist.m3u8"
+    },
+    {
+      "title": "Nour El Shabeb (720p)",
+      "code": "NOUR",
+      "poster_url": "https://i.imgur.com/cNr0vl1.png",
+      "stream_url": "https://svs.itworkscdn.net/nour3satlive/livestream/playlist.m3u8"
+    },
+    {
+      "title": "Nour Mariam (576p)",
+      "code": "NOUR",
+      "poster_url": "https://i.imgur.com/Ow5Lqh6.jpg",
+      "stream_url": "https://svs.itworkscdn.net/nour9satlive/livestream/playlist.m3u8"
+    },
+    {
+      "title": "Noursat (576p)",
+      "code": "NOUR",
+      "poster_url": "https://i.imgur.com/6Zs5rx4.png",
+      "stream_url": "https://svs.itworkscdn.net/nour4satlive/livestream/playlist.m3u8"
+    },
+    {
+      "title": "Oman Sports TV (1080p) [Not 24/7]",
+      "code": "OMAN",
+      "poster_url": "https://i.imgur.com/1omi7p8.png",
+      "stream_url": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "Oman TV (1080p)",
+      "code": "OMAN",
+      "poster_url": "https://i.imgur.com/rBftT9x.png",
+      "stream_url": "https://partneta.cdn.mgmlcdn.com/omantv/smil:omantv.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "Oman TV Cultural (1080p)",
+      "code": "OMAN",
+      "poster_url": "https://i.imgur.com/b38wNPK.png",
+      "stream_url": "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "Oman TV Mubashir (1080p)",
+      "code": "OMAN",
+      "poster_url": "https://i.imgur.com/UkQTR5b.png",
+      "stream_url": "https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8"
+    },
+    {
+      "title": "One TV (720p) [Not 24/7]",
+      "code": "ONE ",
+      "poster_url": "https://i.imgur.com/O4DuR9G.png",
+      "stream_url": "https://hms.pfs.gdn/v1/broadcast/one/playlist.m3u8"
+    },
+    {
+      "title": "OneFM (720p) [Not 24/7]",
+      "code": "ONEF",
+      "poster_url": "https://i.ibb.co/Vp2G9wTz/onefmlb.png",
+      "stream_url": "https://hms.pfs.gdn/v1/broadcast/onefm/playlist.m3u8"
+    },
+    {
+      "title": "OTV (Lebanon) (1080p)",
+      "code": "OTV ",
+      "poster_url": "https://i.imgur.com/toxFMeY.png",
+      "stream_url": "https://otv.hibridcdn.net/otv/tv_abr/playlist.m3u8"
+    },
+    {
+      "title": "Palestine Al Yawm (720p)",
+      "code": "PALE",
+      "poster_url": "https://i.imgur.com/n8dSgx4.png",
+      "stream_url": "https://live.paltodaytv.com/paltv/live/playlist_sfm4s.m3u8"
+    },
+    {
+      "title": "Palestine Edu (1080p)",
+      "code": "PALE",
+      "poster_url": "https://i.imgur.com/AwVHXyC.png",
+      "stream_url": "https://pbc.furrera.ps/PalestineEDU/index.m3u8"
+    },
+    {
+      "title": "Palestine Mubasher (1080p)",
+      "code": "PALE",
+      "poster_url": "https://i.imgur.com/68llVTZ.png",
+      "stream_url": "https://pbc.furrera.ps/palestinelivehd/index.m3u8"
+    },
+    {
+      "title": "Palestine Satellite Channel (1080p)",
+      "code": "PALE",
+      "poster_url": "https://i.imgur.com/4B5FvmX.png",
+      "stream_url": "https://pbc.furrera.ps/palestinehd/index.m3u8"
+    },
+    {
+      "title": "Palestine Today (480p) [Geo-blocked]",
+      "code": "PALE",
+      "poster_url": "https://i.imgur.com/BS8XXug.png",
+      "stream_url": "https://live.paltodaytv.com/paltv/live/playlist.m3u8"
+    },
+    {
+      "title": "Palestinetv (720p)",
+      "code": "PALE",
+      "poster_url": "https://i.ibb.co/svrZNZTX/Palestine.png",
+      "stream_url": "https://ncdn.telewebion.ir/palestine/live/playlist.m3u8"
+    },
+    {
+      "title": "Panorama FM (1080p)",
+      "code": "PANO",
+      "poster_url": "https://i.imgur.com/JkDD3bK.png",
+      "stream_url": "https://d6izdil55uftn.cloudfront.net/out/v1/0a06d1d6377c47edbd48721ed724bd08/index.m3u8"
+    },
+    {
+      "title": "Prime (Syria) (1080p)",
+      "code": "PRIM",
+      "poster_url": "https://prime1tv.com/wp-content/uploads/2025/12/7-1.png",
+      "stream_url": "https://cdn.bestream.io/prime/prime.m3u8"
+    },
+    {
+      "title": "Pulse95 Radio (1080p)",
+      "code": "PULS",
+      "poster_url": "https://maraya.faulio.com/storage/mediagallery/60/26/fullhd_d5c3c81b0562a76bc63f073a5e0947f309b0215b.png",
+      "stream_url": "https://svs.itworkscdn.net/pulse95live/pulse96/playlist.m3u8"
+    },
+    {
+      "title": "Qaf TV (1080p)",
+      "code": "QAF ",
+      "poster_url": "https://i.imgur.com/hrk7Uce.png",
+      "stream_url": "https://customer-9vqui33qma2rownb.cloudflarestream.com/7792e558fe54e23bdd4b462ec275cdba/manifest/video.m3u8"
+    },
+    {
+      "title": "Qatar Television 2 (1080p)",
+      "code": "QATA",
+      "poster_url": "https://i.imgur.com/iWJxDUm.png",
+      "stream_url": "https://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8"
+    },
+    {
+      "title": "Qatar Television (1080p)",
+      "code": "QATA",
+      "poster_url": "https://i.imgur.com/N5RB4sp.png",
+      "stream_url": "https://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8"
+    },
+    {
+      "title": "Qatar TV The Holy Quran (1080p)",
+      "code": "QATA",
+      "poster_url": "https://www.qmc.qa/img/LiveChannels/1ca67a44-9290-4b2a-8a16-d8c6e2260816.jpg",
+      "stream_url": "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8"
+    },
+    {
+      "title": "QBC (1080p)",
+      "code": "QBC ",
+      "poster_url": "https://www.qbc.news/_next/static/media/logo.0~2x9wpd284~a.svg",
+      "stream_url": "https://googlecdn1.alkassdigital.net/livestream/qbc4/main.m3u8"
+    },
+    {
+      "title": "Rabeh Saqer (1080p)",
+      "code": "RABE",
+      "poster_url": "https://shahid.mbc.net/mediaObject/b98b0635-c8ed-4a7c-9efa-5856e278f54b?type=png",
+      "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx004/playlist.m3u8"
+    },
+    {
+      "title": "Radio Albalad TV (720p)",
+      "code": "RADI",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Nothing_whitespace_blank.png",
+      "stream_url": "http://streaming.zaytonatube.com:8080/radioalbalad/radioalbalad/playlist.m3u8"
+    },
+    {
+      "title": "Radio Fann Jordan Studio (1080p) [Not 24/7]",
+      "code": "RADI",
+      "poster_url": "https://cdn-profiles.tunein.com/s142626/images/logod.jpg",
+      "stream_url": "http://45.63.116.205/hls2/stream1.m3u8"
+    },
+    {
+      "title": "Radio Yaqeen Jordan City View (1080p) [Not 24/7]",
+      "code": "RADI",
+      "poster_url": "https://i.imgur.com/wHOQU0R.png",
+      "stream_url": "http://45.63.116.205/hls4/stream1.m3u8"
+    },
+    {
+      "title": "Rajeen TV (1080p) [Not 24/7]",
+      "code": "RAJE",
+      "poster_url": "https://i.imgur.com/6Cx22ya.png",
+      "stream_url": "https://mn-nl.mncdn.com/palabroad/live/playlist.m3u8"
+    },
+    {
+      "title": "RASD TV (1080i)",
+      "code": "RASD",
+      "poster_url": "https://i.imgur.com/9Pb8806.png",
+      "stream_url": "https://cloud.streamingconnect.tv/hls/rasdtv2/rasdtv.m3u8"
+    },
+    {
+      "title": "Rashid AlMajed (1080p)",
+      "code": "RASH",
+      "poster_url": "https://assets.mbcmood.com/channels/1720177618Rashid%20AlMajed.webp",
+      "stream_url": "https://dphwv2ufgnfsq.cloudfront.net/out/v1/59cd80dfe93a479eb8b4d79bc6f225ca/index.m3u8"
+    },
+    {
+      "title": "Red TV Lebanon (1080p)",
+      "code": "RED ",
+      "poster_url": "https://i.imgur.com/bWwY885.png",
+      "stream_url": "https://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Ritmu TV",
+      "code": "RITM",
+      "poster_url": "https://play-lh.googleusercontent.com/aO-2614npPjbJny21ljgGDRqfixPUG39uLfXwG-xX6fd2y5sxjp_SR6ty92d9l08yt10",
+      "stream_url": "https://659605a54e9a6.streamlock.net:8443/live/livestream/playlist.m3u8"
+    },
+    {
+      "title": "Rojava TV (1080p)",
+      "code": "ROJA",
+      "poster_url": "https://i.imgur.com/42noysO.png",
+      "stream_url": "https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8"
+    },
+    {
+      "title": "Ronahi TV (1080p)",
+      "code": "RONA",
+      "poster_url": "https://i.imgur.com/JSvJpD8.png",
+      "stream_url": "https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8"
+    },
+    {
+      "title": "Rotana Cinema Egypt (1080p) [Geo-blocked]",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/dGlKoLW.png",
+      "stream_url": "https://rotana.hibridcdn.net/rotananet/cinemamasr_net-7Y83PP5adWixDF93/playlist.m3u8"
+    },
+    {
+      "title": "Rotana Cinema KSA (540p)",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/pGgp38I.png",
+      "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8"
+    },
+    {
+      "title": "Rotana Classic (540p)",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/pMMUvkt.png",
+      "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8"
+    },
+    {
+      "title": "Rotana Clip (540p)",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/nhREk0o.png",
+      "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_clip/live.livx/playlist.m3u8"
+    },
+    {
+      "title": "Rotana Comedy (1080p) [Geo-blocked]",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/IlT8U6S.png",
+      "stream_url": "https://rotana.hibridcdn.net/rotananet/comedy_net-7Y83PP5adWixDF93/playlist.m3u8"
+    },
+    {
+      "title": "Rotana Drama (1080p) [Geo-blocked]",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/btnhPjZ.png",
+      "stream_url": "https://rotana.hibridcdn.net/rotananet/drama_net-7Y83PP5adWixDF93/playlist.m3u8"
+    },
+    {
+      "title": "Rotana FM KSA (720p)",
+      "code": "ROTA",
+      "poster_url": "https://rotanaradios.com/wp-content/uploads/2024/10/Asset-4.png",
+      "stream_url": "rtmp://live.restream.io/pull/play_320121_94512612fd0e084bd284"
+    },
+    {
+      "title": "Rotana Khalijia (1080p) [Geo-blocked]",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/6HMluzv.png",
+      "stream_url": "https://rotana.hibridcdn.net/rotananet/khaleejiya_net-7Y83PP5adWixDF93/playlist.m3u8"
+    },
+    {
+      "title": "Rotana Music",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/2zFQbQi.png",
+      "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_music/live.livx/playlist.m3u8"
+    },
+    {
+      "title": "Rotana Radio Jordan Studio (1080p) [Not 24/7]",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/xGDjlp5.png",
+      "stream_url": "http://45.63.116.205/hls/stream1.m3u8"
+    },
+    {
+      "title": "Rotana Tarab Jordan City View (720p) [Not 24/7]",
+      "code": "ROTA",
+      "poster_url": "https://i.imgur.com/NjgOBts.png",
+      "stream_url": "http://45.63.116.205/hls3/stream1.m3u8"
+    },
+    {
+      "title": "Roya TV (Jordan) (1080p)",
+      "code": "ROYA",
+      "poster_url": "https://i.imgur.com/WX80rty.png",
+      "stream_url": "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8"
+    },
+    {
+      "title": "RT Arabic (1080p) [Geo-blocked]",
+      "code": "RT A",
+      "poster_url": "https://i.imgur.com/G8vGrn1.png",
+      "stream_url": "https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8"
+    },
+    {
+      "title": "Safeer TV (1080p)",
+      "code": "SAFE",
+      "poster_url": "https://image.roku.com/developer_channels/prod/8389e15af8fe49ac7c36d201c24ebf62fbe5b22897c2879ca26ae936e0ed308d.png",
+      "stream_url": "https://cdn3.wowza.com/1/YStGZlJRdktzZkdK/VXROZWNW/hls/live/playlist.m3u8"
+    },
+    {
+      "title": "Sahara 24 (1080p)",
+      "code": "SAHA",
+      "poster_url": "https://i.imgur.com/pnzWYwT.png",
+      "stream_url": "https://live.saharamedias.net:3317/live/shara24live.m3u8"
+    },
+    {
+      "title": "Samarra TV (720p)",
+      "code": "SAMA",
+      "poster_url": "https://i.imgur.com/7uQoIXi.png",
+      "stream_url": "https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8"
+    },
+    {
+      "title": "Sat 7 Arabic (240p)",
+      "code": "SAT ",
+      "poster_url": "https://i.imgur.com/BzDjQeQ.png",
+      "stream_url": "https://svs.itworkscdn.net/sat7arabiclive/sat7arabic.smil/playlist_dvr.m3u8"
+    },
+    {
+      "title": "Sat 7 Kids (1080p)",
+      "code": "SAT ",
+      "poster_url": "https://i.imgur.com/M0ik0i2.png",
+      "stream_url": "https://svs.itworkscdn.net/sat7kidslive/sat7kids.smil/playlist_dvr.m3u8"
+    },
+    {
+      "title": "Saudi Thaqafiya TV (1080p)",
+      "code": "SAUD",
+      "poster_url": "https://shahid.mbc.net/mediaObject/55f69983-5b4b-47c7-9c25-06ed5ad860a4?height=auto&width=512&croppingPoint=&version=1&type=jpeg",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-thaqafeyyah/28c0d2a20dbf1dc049ce15d3973f494b/index.m3u8"
+    },
+    {
+      "title": "Saudia Radio (1080p)",
+      "code": "SAUD",
+      "poster_url": "https://aloula.faulio.com/storage/mediagallery/32/f9/fullhd_4c7e170fe0169d36ed17d45a645d4e69fb961793.png",
+      "stream_url": "https://live.kwikmotion.com/sbrksasaudiaradiolive/srpksasaudiaradio/playlist.m3u8"
+    },
+    {
+      "title": "SBC (1080p)",
+      "code": "SBC ",
+      "poster_url": "https://i.imgur.com/9JSQglj.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-sbc/90e09c0c28db26435799b4a14892a167/index.m3u8"
+    },
+    {
+      "title": "Senses TV (1080p)",
+      "code": "SENS",
+      "poster_url": "https://i.imgur.com/hnTx8eK.png",
+      "stream_url": "http://31.14.41.69:8080/hls/sensesonline/index.m3u8"
+    },
+    {
+      "title": "Seraj TV (1080i)",
+      "code": "SERA",
+      "poster_url": "https://i.imgur.com/1d25a9Q.png",
+      "stream_url": "https://43869de4e1a0d641.servers.dvcloud.tv/hls/al_aqsa_channel/6udfi7v8a3eof6nlps6e9ovfrs65c7l7.m3u8"
+    },
+    {
+      "title": "Shabab FM (720p) [Not 24/7]",
+      "code": "SHAB",
+      "poster_url": "https://i.imgur.com/4Cyz4Bn.png",
+      "stream_url": "https://streaming.zaytonatube.com:8081/ShababFM/shabab/index.m3u8"
+    },
+    {
+      "title": "Shams TV (Iraq) (1080p)",
+      "code": "SHAM",
+      "poster_url": "https://www.semakurd.net/sites/default/files/imagecache/400xY/shemis-tv.jpg",
+      "stream_url": "https://stream.shams.tv/hls/stream.m3u8"
+    },
+    {
+      "title": "Sharjah 2 (1080p)",
+      "code": "SHAR",
+      "poster_url": "https://i.imgur.com/Wd3Xvd1.png",
+      "stream_url": "https://svs.itworkscdn.net/smc2live/smc2tv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Sharjah Radio (1080p)",
+      "code": "SHAR",
+      "poster_url": "https://i.imgur.com/q7GGALe.png",
+      "stream_url": "https://svs.itworkscdn.net/smcradiolive/smcradiolive/playlist.m3u8"
+    },
+    {
+      "title": "Sharjah Radio Quran (1080p)",
+      "code": "SHAR",
+      "poster_url": "https://i.imgur.com/MxZlOvc.png",
+      "stream_url": "https://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8"
+    },
+    {
+      "title": "Sharjah Sports (1080p) [Geo-blocked]",
+      "code": "SHAR",
+      "poster_url": "https://i.imgur.com/CsEElsJ.png",
+      "stream_url": "https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Sharjah TV (1080p)",
+      "code": "SHAR",
+      "poster_url": "https://i.imgur.com/Oz2bPOt.png",
+      "stream_url": "https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Sky News Arabia (1080p)",
+      "code": "SKY ",
+      "poster_url": "https://i.imgur.com/SvjU4h6.png",
+      "stream_url": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8"
+    },
+    {
+      "title": "Sky News Arabia SD (1080p) [Not 24/7]",
+      "code": "SKY ",
+      "poster_url": "https://i.imgur.com/SvjU4h6.png",
+      "stream_url": "https://stream.skynewsarabia.com/ott/ott.m3u8"
+    },
+    {
+      "title": "Sky News Arabia Vertical (1080p)",
+      "code": "SKY ",
+      "poster_url": "https://i.imgur.com/FjtzQQs.png",
+      "stream_url": "https://live-stream.skynewsarabia.com/c-vertical-channel/vertical-stream/index.m3u8"
+    },
+    {
+      "title": "Sky News Arabia Vertical SD (1280p) [Not 24/7]",
+      "code": "SKY ",
+      "poster_url": "https://i.imgur.com/FjtzQQs.png",
+      "stream_url": "https://stream.skynewsarabia.com/vertical/vertical.m3u8"
+    },
+    {
+      "title": "Spacetoon Arabic (576p)",
+      "code": "SPAC",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png",
+      "stream_url": "https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8"
+    },
+    {
+      "title": "StoryChannel TV (720p)",
+      "code": "STOR",
+      "poster_url": "https://i.imgur.com/ZBV6xph.png",
+      "stream_url": "https://136044159.r.cdnsun.net/storychannel.m3u8"
+    },
+    {
+      "title": "Sudan TV (360p)",
+      "code": "SUDA",
+      "poster_url": "https://i.imgur.com/XUPAYAA.png",
+      "stream_url": "https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8"
+    },
+    {
+      "title": "Syria TV (1080p)",
+      "code": "SYRI",
+      "poster_url": "https://i.imgur.com/FjuVuXF.jpeg",
+      "stream_url": "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8"
+    },
+    {
+      "title": "Taha TV (576p)",
+      "code": "TAHA",
+      "poster_url": "https://i.imgur.com/hdsrxvX.png",
+      "stream_url": "https://stream.starmenajo.com/hls/app/live/ts:fhd.m3u8"
+    },
+    {
+      "title": "Takbeer TV (720p)",
+      "code": "TAKB",
+      "poster_url": "https://i.imgur.com/Cvnps2J.jpg",
+      "stream_url": "https://cd198.anystream.uk:9092/iqapp/t5kb86tv/playlist.m3u8"
+    },
+    {
+      "title": "Tanasuh TV (1080p)",
+      "code": "TANA",
+      "poster_url": "https://i.imgur.com/iBAhM2v.png",
+      "stream_url": "https://kilolink.pulsarstarsolutions.com/live/smil:tanasuhtv.smil/manifest.m3u8"
+    },
+    {
+      "title": "Tarab (1080p)",
+      "code": "TARA",
+      "poster_url": "https://assets.mbcmood.com/channels/1738059679TARAB_Logo.png",
+      "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx002/playlist.m3u8"
+    },
+    {
+      "title": "Tele Liban (720p) [Not 24/7]",
+      "code": "TELE",
+      "poster_url": "https://i.imgur.com/5VPYxJi.png",
+      "stream_url": "https://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8"
+    },
+    {
+      "title": "Tele Tchad (1080p)",
+      "code": "TELE",
+      "poster_url": "https://i.imgur.com/udSzfHD.png",
+      "stream_url": "https://strhlslb01.streamakaci.tv/str_tchad_tchad/str_tchad_multi/playlist.m3u8"
+    },
+    {
+      "title": "Thaqalayn TV (480p)",
+      "code": "THAQ",
+      "poster_url": "https://i.imgur.com/u02FSgI.png",
+      "stream_url": "http://62.60.207.173:8080/hls/thaqalayn/index.m3u8"
+    },
+    {
+      "title": "Thikrayat TV (1080p) [Geo-blocked]",
+      "code": "THIK",
+      "poster_url": "https://i.imgur.com/AKa1X9d.png",
+      "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-thikrayat/8cfa8fe0c96275735745b89c683b27e3/index.m3u8"
+    },
+    {
+      "title": "TRT Arabi (1080p) [Not 24/7]",
+      "code": "TRT ",
+      "poster_url": "https://i.imgur.com/dEfI2M9.png",
+      "stream_url": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8"
+    },
+    {
+      "title": "Turkmenistan (406p) [Not 24/7]",
+      "code": "TURK",
+      "poster_url": "https://i.imgur.com/iBBpBx4.png",
+      "stream_url": "https://alpha.tv.online.tm/hls/ch007.m3u8"
+    },
+    {
+      "title": "Turksat Tanitim (1080p) [Geo-blocked]",
+      "code": "TURK",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/T%C3%BCrksat_logo.svg/960px-T%C3%BCrksat_logo.svg.png",
+      "stream_url": "http://176.65.153.26:6004/play/a02s/index.m3u8"
+    },
+    {
+      "title": "TV2 (Algeria) (1080p)",
+      "code": "TV2 ",
+      "poster_url": "https://i.imgur.com/VEb631f.png",
+      "stream_url": "http://185.9.2.18/chid_347/index.m3u8"
+    },
+    {
+      "title": "UNews (1080p)",
+      "code": "UNEW",
+      "poster_url": "",
+      "stream_url": "https://cdn.catiacast.video/abr/9436b5ab3c1171ab04a59af11951292f/playlist.m3u8"
+    },
+    {
+      "title": "UTV (Iraq) (1080p)",
+      "code": "UTV ",
+      "poster_url": "https://i.imgur.com/9qFHjnu.png",
+      "stream_url": "https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8"
+    },
+    {
+      "title": "Voice of Lebanon (1080p)",
+      "code": "VOIC",
+      "poster_url": "https://i.imgur.com/f8WcqRY.png",
+      "stream_url": "https://svs.itworkscdn.net/vdltvlive/vdltv.smil/playlist.m3u8"
+    },
+    {
+      "title": "Wasat TV (1080p)",
+      "code": "WASA",
+      "poster_url": "https://i.imgur.com/f9pL2NE.png",
+      "stream_url": "https://alwasattv.hibridcdn.net/alwasattv/alwasat_abr/playlist.m3u8"
+    },
+    {
+      "title": "Watan TV (1080p)",
+      "code": "WATA",
+      "poster_url": "https://i.imgur.com/pZyKaUH.png",
+      "stream_url": "https://rp.tactivemedia.com/watantv_source/live/playlist.m3u8"
+    },
+    {
+      "title": "Watar Radio (1080p)",
+      "code": "WATA",
+      "poster_url": "https://sbauae.faulio.com/storage/mediagallery/d2/ad/fullhd_48adf2291d08266c05ed1b0c24f326c86b1095b7.png",
+      "stream_url": "https://svs.itworkscdn.net/smcwatarlive/smcwatar/playlist.m3u8"
+    },
+    {
+      "title": "Watar TV (720p) [Not 24/7]",
+      "code": "WATA",
+      "poster_url": "https://i.imgur.com/jdr22Sk.jpeg",
+      "stream_url": "http://htvint.mada.ps:8889/orient/index.m3u8"
+    },
+    {
+      "title": "Wattan TV (720p)",
+      "code": "WATT",
+      "poster_url": "https://i.imgur.com/sf2A9vT.png",
+      "stream_url": "https://htvmada.mada.ps:4443/wattan/index.m3u8"
+    },
+    {
+      "title": "Welat TV (1080i)",
+      "code": "WELA",
+      "poster_url": "https://avatars.githubusercontent.com/u/213803648?s=400&u=e27c09d39f813b9698de9c6559cbf7f196bf6fce&v=4",
+      "stream_url": "https://stream.badinan.xyz/welat/tv/playlist.m3u8"
+    },
+    {
+      "title": "Yemen Today TV (480p)",
+      "code": "YEME",
+      "poster_url": "https://i.imgur.com/8TzcJu5.png",
+      "stream_url": "https://video.yementdy.tv/hls/yementoday.m3u8"
+    },
+    {
+      "title": "Zagros TV (Iraq) (1080p)",
+      "code": "ZAGR",
+      "poster_url": "https://i.imgur.com/9Mspf32.png",
+      "stream_url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8"
+    },
+    {
+      "title": "Zarin TV (1080p)",
+      "code": "ZARI",
+      "poster_url": "",
+      "stream_url": "https://fl1002.bozztv.com/gf-zarintv/index.m3u8"
+    }
+  ],
   "live_categories": [
     {
       "name": "قنوات رياضية",
@@ -14997,6 +17176,2339 @@
       "name": "قنوات ترفيهية 24/7",
       "count": 0,
       "items": []
+    },
+    {
+      "name": "General",
+      "items": [
+        {
+          "title": "2M (576p)",
+          "code": "2M (",
+          "poster_url": "https://i.imgur.com/PJYTfHi.png",
+          "stream_url": "http://185.9.2.18/chid_218/index.m3u8"
+        },
+        {
+          "title": "2M Monde (360p)",
+          "code": "2M M",
+          "poster_url": "https://i.imgur.com/MvpntzA.png",
+          "stream_url": "https://cdn-globecast.akamaized.net/live/eds/2m_monde/hls_video_ts_tuhawxpiemz257adfc/2m_monde.m3u8"
+        },
+        {
+          "title": "2M Monde +1 (1080p)",
+          "code": "2M M",
+          "poster_url": "https://i.imgur.com/MvpntzA.png",
+          "stream_url": "https://d2qh3gh0k5vp3v.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/2M_ES.m3u8"
+        },
+        {
+          "title": "2M Monde HD",
+          "code": "2M M",
+          "poster_url": "https://i.imgur.com/MvpntzA.png",
+          "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/2m_monde/live.livx/playlist.m3u8"
+        },
+        {
+          "title": "3.16 Channel (1080p)",
+          "code": "3.16",
+          "poster_url": "https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/3.16%20Channel.jpeg",
+          "stream_url": "https://316hls.wns.live/hls/stream.m3u8"
+        },
+        {
+          "title": "Afaq TV",
+          "code": "AFAQ",
+          "poster_url": "https://i.imgur.com/t7CaTu3.png",
+          "stream_url": "https://stream.afaq.iq/live/channel/afaqtv/playlist.m3u8"
+        },
+        {
+          "title": "Ajman TV (1080p)",
+          "code": "AJMA",
+          "poster_url": "https://i.imgur.com/hVNIwgE.png",
+          "stream_url": "https://cdn1.logichost.in/ajmantv/live/playlist.m3u8"
+        },
+        {
+          "title": "Ajyal TV (720p)",
+          "code": "AJYA",
+          "poster_url": "https://i.imgur.com/i6Y7beR.jpg",
+          "stream_url": "http://htvajyal.mada.ps:8888/ajyal/index.m3u8"
+        },
+        {
+          "title": "Al Iraqia (1080p)",
+          "code": "AL I",
+          "poster_url": "https://i.imgur.com/8qQouTW.jpg",
+          "stream_url": "https://imn-live.esite-lab.com/hls/iraqia-general.m3u8"
+        },
+        {
+          "title": "Al Ittihad TV (552p) [Not 24/7]",
+          "code": "AL I",
+          "poster_url": "https://i.imgur.com/QMUjPXx.png",
+          "stream_url": "http://185.105.4.151:8080/_defapp_/ittihad/index.m3u8"
+        },
+        {
+          "title": "Al Jadeed (1080p)",
+          "code": "AL J",
+          "poster_url": "https://i.imgur.com/CfxR8o3.png",
+          "stream_url": "http://185.9.2.18/chid_391/mono.m3u8"
+        },
+        {
+          "title": "Al Maghribia (1080p)",
+          "code": "AL M",
+          "poster_url": "https://i.imgur.com/7GaahYh.png",
+          "stream_url": "http://185.9.2.18/chid_205/index.m3u8"
+        },
+        {
+          "title": "Al Masriyah (1080p)",
+          "code": "AL M",
+          "poster_url": "https://i.ibb.co/Kx7wmXCQ/almasriya.png",
+          "stream_url": "http://185.9.2.18/chid_247/index.m3u8"
+        },
+        {
+          "title": "Al Rasheed TV (1080p) [Not 24/7]",
+          "code": "AL R",
+          "poster_url": "https://i.imgur.com/ltyRjPK.png",
+          "stream_url": "https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8"
+        },
+        {
+          "title": "Al Rayyan Old TV (1080p)",
+          "code": "AL R",
+          "poster_url": "https://i.imgur.com/4qB5iN0.png",
+          "stream_url": "https://alrayyancdn.vidgyor.com/pub-nooldraybinbdh/liveabr/playlist_dvr.m3u8"
+        },
+        {
+          "title": "Al Rayyan TV (1080p)",
+          "code": "AL R",
+          "poster_url": "https://i.imgur.com/Ts3RjTV.png",
+          "stream_url": "https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8"
+        },
+        {
+          "title": "Al Saudiya (1080p)",
+          "code": "AL S",
+          "poster_url": "https://i.imgur.com/GRQTndk.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8"
+        },
+        {
+          "title": "Al Shallal TV (1080p)",
+          "code": "AL S",
+          "poster_url": "https://i.imgur.com/otAHLRo.png",
+          "stream_url": "https://amg01480-alshallalfze-alshallal-ono-q0hfg.amagi.tv/playlist.m3u8"
+        },
+        {
+          "title": "Al Sharqiya (1080p)",
+          "code": "AL S",
+          "poster_url": "https://i.imgur.com/mJIG5IV.png",
+          "stream_url": "http://185.9.2.18/chid_144/index.m3u8"
+        },
+        {
+          "title": "Al Sharqiya Min Kabla (1080p)",
+          "code": "AL S",
+          "poster_url": "https://i.imgur.com/m4qheI4.png",
+          "stream_url": "https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8"
+        },
+        {
+          "title": "Al Wousta TV (1080p)",
+          "code": "AL W",
+          "poster_url": "https://i.imgur.com/zgMqQPQ.png",
+          "stream_url": "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8"
+        },
+        {
+          "title": "Alawla TV (1080p)",
+          "code": "ALAW",
+          "poster_url": "https://i.imgur.com/3Kv0t3X.png",
+          "stream_url": "https://live.alawla.tv/hls/stream.m3u8"
+        },
+        {
+          "title": "Althania (1080p)",
+          "code": "ALTH",
+          "poster_url": "https://www.althania.tv/themes/custom/althania/assets/images/stv-logo.svg",
+          "stream_url": "https://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8"
+        },
+        {
+          "title": "Amman TV (720p)",
+          "code": "AMMA",
+          "poster_url": "https://i.imgur.com/5l7kw0b.png",
+          "stream_url": "https://ammantv-live.ercdn.net/ammantvhd/ammantvhd.m3u8"
+        },
+        {
+          "title": "Bahrain International (720p) [Not 24/7]",
+          "code": "BAHR",
+          "poster_url": "https://i.imgur.com/t6Lmntr.png",
+          "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:bahraininternational_all/playlist.m3u8"
+        },
+        {
+          "title": "Bahrain TV (720p) [Not 24/7]",
+          "code": "BAHR",
+          "poster_url": "https://i.imgur.com/LTD0jIm.png",
+          "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:bahraintvmain_all/playlist.m3u8"
+        },
+        {
+          "title": "Chada TV (720p)",
+          "code": "CHAD",
+          "poster_url": "https://freebox.cdn.scw.iliad.fr/medium_Logo_chada_tv_2ee1412d38.png",
+          "stream_url": "https://edge13.vedge.infomaniak.com/livecast/ik:chadatv/manifest.m3u8"
+        },
+        {
+          "title": "Dr Pal TV (720p)",
+          "code": "DR P",
+          "poster_url": "https://raw.githubusercontent.com/songwenhui239/Songwenhui239/refs/heads/main/Dr%20Pal%20TV.jpeg",
+          "stream_url": "https://stream.cisk.tech/drpal/index.m3u8"
+        },
+        {
+          "title": "Dubai TV International (1080p)",
+          "code": "DUBA",
+          "poster_url": "https://i.imgur.com/UMmbyHv.png",
+          "stream_url": "http://185.9.2.18/chid_139/index.m3u8"
+        },
+        {
+          "title": "Echorouk TV (1080p)",
+          "code": "ECHO",
+          "poster_url": "https://i.imgur.com/33rf7KV.png",
+          "stream_url": "http://edge01.cdn.omxx.net/live/ar/dz/xx/echoruk/index.m3u8"
+        },
+        {
+          "title": "El Bilad TV (1080p)",
+          "code": "EL B",
+          "poster_url": "https://i.imgur.com/7c1JjCd.png",
+          "stream_url": "http://edge01.cdn.omxx.net/live/ar/dz/xx/el_bilad/index.m3u8"
+        },
+        {
+          "title": "El Watania 1 (1080i)",
+          "code": "EL W",
+          "poster_url": "https://i.imgur.com/gNr2V14.png",
+          "stream_url": "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania1/chunklist.m3u8"
+        },
+        {
+          "title": "El Watania 2 (1080p)",
+          "code": "EL W",
+          "poster_url": "https://i.imgur.com/kgkrD3V.png",
+          "stream_url": "https://sw1.tanitweb.net/TunisiaTV/_definst_/watania2/playlist.m3u8?DVR"
+        },
+        {
+          "title": "Elsharq TV (1080p) [Not 24/7]",
+          "code": "ELSH",
+          "poster_url": "https://i.imgur.com/8vmfZb5.png",
+          "stream_url": "https://mn-nl.mncdn.com/elsharq_live/live/playlist.m3u8"
+        },
+        {
+          "title": "Elwatania TV (1080i)",
+          "code": "ELWA",
+          "poster_url": "https://i.imgur.com/NKR8WFq.png",
+          "stream_url": "https://livesstream.work.gd:5443/WebRTCApp/streams/stream.m3u8"
+        },
+        {
+          "title": "ERi-TV 1 (576p)",
+          "code": "ERI-",
+          "poster_url": "https://i.imgur.com/bTR0Huw.png",
+          "stream_url": "https://jmc-live.ercdn.net/eritreatv/eritreatv.m3u8"
+        },
+        {
+          "title": "Fajer TV 1 (1080p)",
+          "code": "FAJE",
+          "poster_url": "https://i.imgur.com/1xERxmB.png",
+          "stream_url": "https://e.siar.us/live/ozfest.m3u8"
+        },
+        {
+          "title": "Future TV (1080p)",
+          "code": "FUTU",
+          "poster_url": "https://i.imgur.com/OaqEpwe.png",
+          "stream_url": "https://live.kwikmotion.com/futurelive/ftv.smil/playlist.m3u8"
+        },
+        {
+          "title": "Hala London (1080p)",
+          "code": "HALA",
+          "poster_url": "https://i.imgur.com/bM4VZDH.png",
+          "stream_url": "https://halalondon-live.ercdn.net/halalondon/halalondon.m3u8"
+        },
+        {
+          "title": "Hala TV (1080p) [Not 24/7]",
+          "code": "HALA",
+          "poster_url": "https://i.imgur.com/028M4Ew.png",
+          "stream_url": "https://stream.panet.com/edge/halaTV/playlist.m3u8"
+        },
+        {
+          "title": "Iraq Future (480p)",
+          "code": "IRAQ",
+          "poster_url": "https://i.imgur.com/Z7woTe5.png",
+          "stream_url": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_040/Stream/playlist.m3u8"
+        },
+        {
+          "title": "Jordan TV (1080p)",
+          "code": "JORD",
+          "poster_url": "https://i.imgur.com/0XozB5N.png",
+          "stream_url": "https://jrtv-live.ercdn.net/jordanhd/jordanhd.m3u8"
+        },
+        {
+          "title": "Kaifa TV (576p)",
+          "code": "KAIF",
+          "poster_url": "https://i.imgur.com/zGGeSQg.png",
+          "stream_url": "http://82.212.74.2:8000/live/7311.m3u8"
+        },
+        {
+          "title": "KTV 1 (1080p)",
+          "code": "KTV ",
+          "poster_url": "https://i.imgur.com/kG0d8Ay.png",
+          "stream_url": "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "Kurdistan TV (720p) [Not 24/7]",
+          "code": "KURD",
+          "poster_url": "https://i.imgur.com/mjQptpc.png",
+          "stream_url": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8"
+        },
+        {
+          "title": "Lana TV (576p)",
+          "code": "LANA",
+          "poster_url": "https://i.imgur.com/xPoycVY.png",
+          "stream_url": "https://cdn.streamlane.tv/hls/ltv/master.m3u8"
+        },
+        {
+          "title": "LBC (576p)",
+          "code": "LBC ",
+          "poster_url": "https://s3.eu-central-1.amazonaws.com/rotana.website/channels/1688402500.webp",
+          "stream_url": "http://185.9.2.18/chid_327/index.m3u8"
+        },
+        {
+          "title": "LBC International (1080p)",
+          "code": "LBC ",
+          "poster_url": "https://i.imgur.com/h26xtUv.png",
+          "stream_url": "http://185.9.2.18/chid_521/index.m3u8"
+        },
+        {
+          "title": "Libya Al Wataniya (360p)",
+          "code": "LIBY",
+          "poster_url": "https://i.imgur.com/KSUny9D.jpeg",
+          "stream_url": "https://cdn-globecast.akamaized.net/live/eds/libya_al_watanya/hls_roku/index.m3u8"
+        },
+        {
+          "title": "MBC 1 (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/CiA3plN.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8"
+        },
+        {
+          "title": "MBC 1 Egypt (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/CiA3plN.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-na/eec141533c90dd34722c503a296dd0d8/index.m3u8"
+        },
+        {
+          "title": "MBC 1 USA (1080p) [Geo-blocked]",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/CiA3plN.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1-usa/fdac3a4fc0473f1f56e07ec1d63a4b7b/index.m3u8"
+        },
+        {
+          "title": "MBC Iraq (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/D0LxiPE.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8"
+        },
+        {
+          "title": "MBC Masr 2 (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/KHo7Gtn.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-2/754931856515075b0aabf0e583495c68/index.m3u8"
+        },
+        {
+          "title": "MBC Masr (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/o2elx0u.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8"
+        },
+        {
+          "title": "MBC Masr USA (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/o2elx0u.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-usa/cd8d40acdab28aac0582faa3bd3983f1/index.m3u8"
+        },
+        {
+          "title": "Moj TV (1080p)",
+          "code": "MOJ ",
+          "poster_url": "https://tvmoj.com/wp-content/uploads/2026/02/logojadidmoj-1-300x143.png",
+          "stream_url": "https://mojhls.wns.live/hls/stream.m3u8"
+        },
+        {
+          "title": "MTV Lebanon (1080p)",
+          "code": "MTV ",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Murr_tv.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mtv-lebanon/b8ebb2a5affb812f1541712adde10e26/index.m3u8"
+        },
+        {
+          "title": "Musawa Channel (1080p) [Not 24/7]",
+          "code": "MUSA",
+          "poster_url": "https://i.imgur.com/GB2Q9kl.png",
+          "stream_url": "https://pbc.furrera.ps/musawahd/index.m3u8"
+        },
+        {
+          "title": "Oman TV (1080p)",
+          "code": "OMAN",
+          "poster_url": "https://i.imgur.com/rBftT9x.png",
+          "stream_url": "https://partneta.cdn.mgmlcdn.com/omantv/smil:omantv.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "OTV (Lebanon) (1080p)",
+          "code": "OTV ",
+          "poster_url": "https://i.imgur.com/toxFMeY.png",
+          "stream_url": "https://otv.hibridcdn.net/otv/tv_abr/playlist.m3u8"
+        },
+        {
+          "title": "Palestine Mubasher (1080p)",
+          "code": "PALE",
+          "poster_url": "https://i.imgur.com/68llVTZ.png",
+          "stream_url": "https://pbc.furrera.ps/palestinelivehd/index.m3u8"
+        },
+        {
+          "title": "Palestine Satellite Channel (1080p)",
+          "code": "PALE",
+          "poster_url": "https://i.imgur.com/4B5FvmX.png",
+          "stream_url": "https://pbc.furrera.ps/palestinehd/index.m3u8"
+        },
+        {
+          "title": "Palestinetv (720p)",
+          "code": "PALE",
+          "poster_url": "https://i.ibb.co/svrZNZTX/Palestine.png",
+          "stream_url": "https://ncdn.telewebion.ir/palestine/live/playlist.m3u8"
+        },
+        {
+          "title": "Qatar Television 2 (1080p)",
+          "code": "QATA",
+          "poster_url": "https://i.imgur.com/iWJxDUm.png",
+          "stream_url": "https://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8"
+        },
+        {
+          "title": "Qatar Television (1080p)",
+          "code": "QATA",
+          "poster_url": "https://i.imgur.com/N5RB4sp.png",
+          "stream_url": "https://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8"
+        },
+        {
+          "title": "Radio Albalad TV (720p)",
+          "code": "RADI",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Nothing_whitespace_blank.png",
+          "stream_url": "http://streaming.zaytonatube.com:8080/radioalbalad/radioalbalad/playlist.m3u8"
+        },
+        {
+          "title": "RASD TV (1080i)",
+          "code": "RASD",
+          "poster_url": "https://i.imgur.com/9Pb8806.png",
+          "stream_url": "https://cloud.streamingconnect.tv/hls/rasdtv2/rasdtv.m3u8"
+        },
+        {
+          "title": "Rojava TV (1080p)",
+          "code": "ROJA",
+          "poster_url": "https://i.imgur.com/42noysO.png",
+          "stream_url": "https://hlspackager.akamaized.net/live/DB/ROJAVA_HD/HLS/ROJAVA_HD.m3u8"
+        },
+        {
+          "title": "Roya TV (Jordan) (1080p)",
+          "code": "ROYA",
+          "poster_url": "https://i.imgur.com/WX80rty.png",
+          "stream_url": "https://live.kwikmotion.com/royatvpublic/royatv.smil/playlist.m3u8"
+        },
+        {
+          "title": "SBC (1080p)",
+          "code": "SBC ",
+          "poster_url": "https://i.imgur.com/9JSQglj.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-sbc/90e09c0c28db26435799b4a14892a167/index.m3u8"
+        },
+        {
+          "title": "Sharjah Radio (1080p)",
+          "code": "SHAR",
+          "poster_url": "https://i.imgur.com/q7GGALe.png",
+          "stream_url": "https://svs.itworkscdn.net/smcradiolive/smcradiolive/playlist.m3u8"
+        },
+        {
+          "title": "Tanasuh TV (1080p)",
+          "code": "TANA",
+          "poster_url": "https://i.imgur.com/iBAhM2v.png",
+          "stream_url": "https://kilolink.pulsarstarsolutions.com/live/smil:tanasuhtv.smil/manifest.m3u8"
+        },
+        {
+          "title": "Tele Liban (720p) [Not 24/7]",
+          "code": "TELE",
+          "poster_url": "https://i.imgur.com/5VPYxJi.png",
+          "stream_url": "https://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8"
+        },
+        {
+          "title": "Tele Tchad (1080p)",
+          "code": "TELE",
+          "poster_url": "https://i.imgur.com/udSzfHD.png",
+          "stream_url": "https://strhlslb01.streamakaci.tv/str_tchad_tchad/str_tchad_multi/playlist.m3u8"
+        },
+        {
+          "title": "Turkmenistan (406p) [Not 24/7]",
+          "code": "TURK",
+          "poster_url": "https://i.imgur.com/iBBpBx4.png",
+          "stream_url": "https://alpha.tv.online.tm/hls/ch007.m3u8"
+        },
+        {
+          "title": "TV2 (Algeria) (1080p)",
+          "code": "TV2 ",
+          "poster_url": "https://i.imgur.com/VEb631f.png",
+          "stream_url": "http://185.9.2.18/chid_347/index.m3u8"
+        },
+        {
+          "title": "Wasat TV (1080p)",
+          "code": "WASA",
+          "poster_url": "https://i.imgur.com/f9pL2NE.png",
+          "stream_url": "https://alwasattv.hibridcdn.net/alwasattv/alwasat_abr/playlist.m3u8"
+        },
+        {
+          "title": "Watan TV (1080p)",
+          "code": "WATA",
+          "poster_url": "https://i.imgur.com/pZyKaUH.png",
+          "stream_url": "https://rp.tactivemedia.com/watantv_source/live/playlist.m3u8"
+        },
+        {
+          "title": "Watar TV (720p) [Not 24/7]",
+          "code": "WATA",
+          "poster_url": "https://i.imgur.com/jdr22Sk.jpeg",
+          "stream_url": "http://htvint.mada.ps:8889/orient/index.m3u8"
+        },
+        {
+          "title": "Zagros TV (Iraq) (1080p)",
+          "code": "ZAGR",
+          "poster_url": "https://i.imgur.com/9Mspf32.png",
+          "stream_url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8"
+        },
+        {
+          "title": "Zarin TV (1080p)",
+          "code": "ZARI",
+          "poster_url": "",
+          "stream_url": "https://fl1002.bozztv.com/gf-zarintv/index.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Music",
+      "items": [
+        {
+          "title": "Abdulmajeed Abdullah (1080p)",
+          "code": "ABDU",
+          "poster_url": "https://assets.mbcmood.com/channels/1720184087Abdullah%20Majeed%20Abdullah%20banner.png",
+          "stream_url": "https://d2hng5r56zpsbw.cloudfront.net/out/v1/9c4c990f44bb4767bb46271f326dd574/index.m3u8"
+        },
+        {
+          "title": "Aghani Aghani TV (1080p)",
+          "code": "AGHA",
+          "poster_url": "https://i.imgur.com/o6HSfNg.png",
+          "stream_url": "https://cdn.streamlane.tv/hls/aghanitv/index.m3u8"
+        },
+        {
+          "title": "Arabica TV (720p)",
+          "code": "ARAB",
+          "poster_url": "https://i.imgur.com/sTOoDy1.png",
+          "stream_url": "http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8"
+        },
+        {
+          "title": "El Radio 9090 FM (480p)",
+          "code": "EL R",
+          "poster_url": "https://www.9090.fm/images/logo.png",
+          "stream_url": "https://9090video.mobtada.com/hls/stream.m3u8"
+        },
+        {
+          "title": "Fairuz (1080p)",
+          "code": "FAIR",
+          "poster_url": "https://shahid.mbc.net/mediaObject/f809d51c-e83d-43c9-8236-78731c2216ad?type=png",
+          "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8"
+        },
+        {
+          "title": "Falastini TV (1080p)",
+          "code": "FALA",
+          "poster_url": "https://i.imgur.com/6B3Cims.png",
+          "stream_url": "https://rp.tactivemedia.com/palestiniantv_source/live/playlist.m3u8"
+        },
+        {
+          "title": "Jeddah Radio (1080p)",
+          "code": "JEDD",
+          "poster_url": "https://aloula.faulio.com/storage/mediagallery/bd/f5/fullhd_527bf54a5adb56ac17f572ac2cd0801304db3baf.png",
+          "stream_url": "https://live.kwikmotion.com/sbrksajeddahradiolive/srpksajeddahradio/chunks.m3u8"
+        },
+        {
+          "title": "Jordan Songs (1080p)",
+          "code": "JORD",
+          "poster_url": "https://i.imgur.com/1DE7Gmw.png",
+          "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8"
+        },
+        {
+          "title": "Majid Al Mohandis (1080p)",
+          "code": "MAJI",
+          "poster_url": "https://i.discogs.com/Fk9Bm8gTYJYeVXIJKX-EOGmYQ90sVQPtkIW5ZK4fydo/rs:fit/g:sm/q:90/h:372/w:412/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE2OTY4/MzMtMTU2ODk0NjI5/MC01Njk2LmpwZWc.jpeg",
+          "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx019/playlist.m3u8"
+        },
+        {
+          "title": "Marina TV (1080p)",
+          "code": "MARI",
+          "poster_url": "https://i.imgur.com/F2PzEaw.png",
+          "stream_url": "https://ffs.gulfsat.com/Marina-TV-HD/index.m3u8"
+        },
+        {
+          "title": "Mazzika (576p)",
+          "code": "MAZZ",
+          "poster_url": "https://i.imgur.com/P7PUHIx.png",
+          "stream_url": "http://149.100.11.235:8080/Mazzika/index.m3u8"
+        },
+        {
+          "title": "MBC Mood (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://shahid.mbc.net/mediaObject/c2b6a882-458b-446e-b0fe-f97f7992149a?height=auto&width=144&croppingPoint=&version=1&type=png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-mood/78367bf48ccdba501d0d014a10c21031/index.m3u8"
+        },
+        {
+          "title": "Melody FM (720p) [Not 24/7]",
+          "code": "MELO",
+          "poster_url": "https://i.imgur.com/J8omcNz.png",
+          "stream_url": "https://cdn3.wowza.com/1/OVRrOWxXUEswS2Yv/eGVxSWZy/hls/live/playlist.m3u8"
+        },
+        {
+          "title": "mfm (1080p)",
+          "code": "MFM ",
+          "poster_url": "https://www.mtv.com.lb/images/header/mfm-logo.svg",
+          "stream_url": "https://hms.pfs.gdn/hms/v1/broadcast/hlmvmp2hfriode891/playlist.m3u8"
+        },
+        {
+          "title": "Mohammed Abdo (1080p)",
+          "code": "MOHA",
+          "poster_url": "https://assets.mbcmood.com/channels/1720184012Mohammed%20Abdo%20banner.png",
+          "stream_url": "https://d2ow8h651gs7dx.cloudfront.net/out/v1/371fb663da604e659a2fb99bf89d92d4/index.m3u8"
+        },
+        {
+          "title": "Mosaique FM (1080p)",
+          "code": "MOSA",
+          "poster_url": "https://i.imgur.com/GDUykah.png",
+          "stream_url": "https://webcam.mosaiquefm.net/mosatv/_definst_/studio/playlist.m3u8?DVR"
+        },
+        {
+          "title": "Nidae AlIslam Radio (1080p)",
+          "code": "NIDA",
+          "poster_url": "https://aloula.faulio.com/storage/mediagallery/0f/c5/fullhd_5da380cdfc304fd7d4672a83aeb6c62bc1d3d3e8.png",
+          "stream_url": "https://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/playlist.m3u8"
+        },
+        {
+          "title": "NogoumFMTV (672p) [Not 24/7]",
+          "code": "NOGO",
+          "poster_url": "https://i.imgur.com/krp3kgv.png",
+          "stream_url": "https://nogoumtv.nrpstream.com/hls/stream.m3u8"
+        },
+        {
+          "title": "One TV (720p) [Not 24/7]",
+          "code": "ONE ",
+          "poster_url": "https://i.imgur.com/O4DuR9G.png",
+          "stream_url": "https://hms.pfs.gdn/v1/broadcast/one/playlist.m3u8"
+        },
+        {
+          "title": "OneFM (720p) [Not 24/7]",
+          "code": "ONEF",
+          "poster_url": "https://i.ibb.co/Vp2G9wTz/onefmlb.png",
+          "stream_url": "https://hms.pfs.gdn/v1/broadcast/onefm/playlist.m3u8"
+        },
+        {
+          "title": "Panorama FM (1080p)",
+          "code": "PANO",
+          "poster_url": "https://i.imgur.com/JkDD3bK.png",
+          "stream_url": "https://d6izdil55uftn.cloudfront.net/out/v1/0a06d1d6377c47edbd48721ed724bd08/index.m3u8"
+        },
+        {
+          "title": "Rabeh Saqer (1080p)",
+          "code": "RABE",
+          "poster_url": "https://shahid.mbc.net/mediaObject/b98b0635-c8ed-4a7c-9efa-5856e278f54b?type=png",
+          "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx004/playlist.m3u8"
+        },
+        {
+          "title": "Rashid AlMajed (1080p)",
+          "code": "RASH",
+          "poster_url": "https://assets.mbcmood.com/channels/1720177618Rashid%20AlMajed.webp",
+          "stream_url": "https://dphwv2ufgnfsq.cloudfront.net/out/v1/59cd80dfe93a479eb8b4d79bc6f225ca/index.m3u8"
+        },
+        {
+          "title": "Rotana FM KSA (720p)",
+          "code": "ROTA",
+          "poster_url": "https://rotanaradios.com/wp-content/uploads/2024/10/Asset-4.png",
+          "stream_url": "rtmp://live.restream.io/pull/play_320121_94512612fd0e084bd284"
+        },
+        {
+          "title": "Rotana Khalijia (1080p) [Geo-blocked]",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/6HMluzv.png",
+          "stream_url": "https://rotana.hibridcdn.net/rotananet/khaleejiya_net-7Y83PP5adWixDF93/playlist.m3u8"
+        },
+        {
+          "title": "Rotana Music",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/2zFQbQi.png",
+          "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_music/live.livx/playlist.m3u8"
+        },
+        {
+          "title": "Tarab (1080p)",
+          "code": "TARA",
+          "poster_url": "https://assets.mbcmood.com/channels/1738059679TARAB_Logo.png",
+          "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx002/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Religious",
+      "items": [
+        {
+          "title": "ABNsat (720p)",
+          "code": "ABNS",
+          "poster_url": "https://i.imgur.com/WhPlJzh.jpeg",
+          "stream_url": "https://mediaserver.abnvideos.com/streams/abnsat.m3u8"
+        },
+        {
+          "title": "Aghapy TV (1080p) [Not 24/7]",
+          "code": "AGHA",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/en/e/eb/AghapyTV.jpg",
+          "stream_url": "https://5b622f07944df.streamlock.net/aghapy.tv/aghapy.smil/playlist.m3u8"
+        },
+        {
+          "title": "Al Hayat TV (720p)",
+          "code": "AL H",
+          "poster_url": "https://i.imgur.com/M8ZuzeB.png",
+          "stream_url": "https://cdn3.wowza.com/5/OE5HREpIcEkySlNT/alhayat-live/ngrp:livestream_all/playlist.m3u8"
+        },
+        {
+          "title": "Al Horreya TV (1080p)",
+          "code": "AL H",
+          "poster_url": "https://i.imgur.com/EK75DMJ.png",
+          "stream_url": "http://media.smc-host.com:1935/alhorreya.tv/mp4:alhorreya3/playlist.m3u8"
+        },
+        {
+          "title": "Al Maaref TV (1080p)",
+          "code": "AL M",
+          "poster_url": "https://i.imgur.com/QFnztgo.png",
+          "stream_url": "https://bucharest.zeuscdn724.com/lb0/CH-AL-MA/index.m3u8"
+        },
+        {
+          "title": "Al Quran Al Kareem TV (720p)",
+          "code": "AL Q",
+          "poster_url": "https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png",
+          "stream_url": "http://m.live.net.sa:1935/live/quran/gmswf.m3u8"
+        },
+        {
+          "title": "Al Resalah (1080p) [Geo-blocked]",
+          "code": "AL R",
+          "poster_url": "https://i.imgur.com/7o4HgrP.png",
+          "stream_url": "https://rotana.hibridcdn.net/rotananet/risala_net-7Y83PP5adWixDF93/playlist.m3u8"
+        },
+        {
+          "title": "Al Sunnah Al Nabawiyah TV (720p)",
+          "code": "AL S",
+          "poster_url": "https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png",
+          "stream_url": "http://m.live.net.sa:1935/live/sunnah/gmswf.m3u8"
+        },
+        {
+          "title": "Al Wilayah (720p)",
+          "code": "AL W",
+          "poster_url": "https://i.imgur.com/OI1HQv5.png",
+          "stream_url": "https://nl.livekadeh.com/hls2/alwilayah_tv.m3u8"
+        },
+        {
+          "title": "Al-Aimma TV (1080p)",
+          "code": "AL-A",
+          "poster_url": "https://alaimma.tv/alaimma-logo.png",
+          "stream_url": "https://alaimma.tv/live/index.m3u8"
+        },
+        {
+          "title": "Al-Fady TV (1080p) [Not 24/7]",
+          "code": "AL-F",
+          "poster_url": "https://i.imgur.com/7L0l0iY.png",
+          "stream_url": "https://5d658d7e9f562.streamlock.net/alfadytv.tv/alfadytv.smil/playlist.m3u8"
+        },
+        {
+          "title": "Al-Iman TV (Lebanon) (240p) [Not 24/7]",
+          "code": "AL-I",
+          "poster_url": "https://i.imgur.com/4WKQppG.png",
+          "stream_url": "https://svs.itworkscdn.net/alimanlive/imantv.smil/playlist.m3u8"
+        },
+        {
+          "title": "Al-Jawadain TV (1080p) [Not 24/7]",
+          "code": "AL-J",
+          "poster_url": "https://i.imgur.com/Eo3UYCK.png",
+          "stream_url": "https://live.aljawadain.org/live/aljawadaintv/playlist.m3u8"
+        },
+        {
+          "title": "Al-Rafidain TV (720p) [Not 24/7]",
+          "code": "AL-R",
+          "poster_url": "https://i.imgur.com/rjXDCN5.png",
+          "stream_url": "https://arrafidain.tvplayer.online/arrafidaintv/source/playlist.m3u8"
+        },
+        {
+          "title": "Al-Sahat TV (720p)",
+          "code": "AL-S",
+          "poster_url": "https://i.imgur.com/UVndAta.png",
+          "stream_url": "https://assahat.b-cdn.net/Assahat/assahatobs/index.m3u8"
+        },
+        {
+          "title": "Alabbassia TV (1080p)",
+          "code": "ALAB",
+          "poster_url": "https://raw.githubusercontent.com/Alabbassia2026/Alabbassia-TV-Official/main/Logo%20PNG.png",
+          "stream_url": "https://stream.alabbassia.com/live/alabbassia/index.m3u8"
+        },
+        {
+          "title": "Alerth Alnabawi Channel (576p)",
+          "code": "ALER",
+          "poster_url": "https://i.imgur.com/iYibJxK.png",
+          "stream_url": "http://82.212.74.2:8000/live/7307.m3u8"
+        },
+        {
+          "title": "Alfath Sonnah TV (1080p)",
+          "code": "ALFA",
+          "poster_url": "https://i.imgur.com/7VYJStp.png",
+          "stream_url": "https://alfat7-q.com:5443/alsona/streams/096709129419176949609301.m3u8"
+        },
+        {
+          "title": "Alistiqama TV (576p)",
+          "code": "ALIS",
+          "poster_url": "https://i.imgur.com/2FPtYZr.png",
+          "stream_url": "https://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8"
+        },
+        {
+          "title": "Alkarma TV Australia (1080p)",
+          "code": "ALKA",
+          "poster_url": "https://i.imgur.com/90ykspa.png",
+          "stream_url": "https://5a8308add0b31.streamlock.net/alkarmatv.com/alkarmaau.smil/playlist.m3u8"
+        },
+        {
+          "title": "Alkarma TV Family (1080p) [Not 24/7]",
+          "code": "ALKA",
+          "poster_url": "https://i.imgur.com/yUEuQA2.png",
+          "stream_url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmaNA2.smil/playlist.m3u8"
+        },
+        {
+          "title": "Alkarma TV Middle East (1080p) [Not 24/7]",
+          "code": "ALKA",
+          "poster_url": "https://i.imgur.com/6OmNw5A.png",
+          "stream_url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame1.smil/playlist.m3u8"
+        },
+        {
+          "title": "Alkarma TV North America & Canada (1080p) [Not 24/7]",
+          "code": "ALKA",
+          "poster_url": "https://i.imgur.com/pnm60bq.png",
+          "stream_url": "https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmana1.smil/playlist.m3u8"
+        },
+        {
+          "title": "Alkarma TV Praise (720p) [Not 24/7]",
+          "code": "ALKA",
+          "poster_url": "https://i.imgur.com/bJLKkou.png",
+          "stream_url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmapa.smil/playlist.m3u8"
+        },
+        {
+          "title": "Alkarma TV Talmaza Discipleship (1080p) [Not 24/7]",
+          "code": "ALKA",
+          "poster_url": "https://i.imgur.com/t2ZkRbr.png",
+          "stream_url": "https://58cc65c534c67.streamlock.net/alkarmatv.com/alkarmame2.smil/playlist.m3u8"
+        },
+        {
+          "title": "Alkarma TV Youth & English (1080p) [Not 24/7]",
+          "code": "ALKA",
+          "poster_url": "https://i.imgur.com/kpuO8m7.png",
+          "stream_url": "https://5aafcc5de91f1.streamlock.net/alkarmatv.com/alkarmaus.smil/playlist.m3u8"
+        },
+        {
+          "title": "Almagd TV Middle East (1080p) [Not 24/7]",
+          "code": "ALMA",
+          "poster_url": "https://i.imgur.com/3pUik3b.png",
+          "stream_url": "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8"
+        },
+        {
+          "title": "Almagd TV North America (1080p)",
+          "code": "ALMA",
+          "poster_url": "https://i.imgur.com/3pUik3b.png",
+          "stream_url": "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8"
+        },
+        {
+          "title": "Alquran (1080p)",
+          "code": "ALQU",
+          "poster_url": "https://i.imgur.com/lqVwrAF.png",
+          "stream_url": "https://ktvlive.online/stream/hls/ch1.m3u8"
+        },
+        {
+          "title": "Assirat TV (576p)",
+          "code": "ASSI",
+          "poster_url": "https://i.imgur.com/ps4Gtj0.png",
+          "stream_url": "https://softverse.b-cdn.net/Assirat/assiratobs/playlist.m3u8"
+        },
+        {
+          "title": "ATVSat (1080p) [Not 24/7]",
+          "code": "ATVS",
+          "poster_url": "https://i.imgur.com/pwM5txv.png",
+          "stream_url": "https://stream.atvsat.com/atvsatlive/smil:atvsatlive.smil/playlist.m3u8"
+        },
+        {
+          "title": "Bahrain Quran (720p) [Not 24/7]",
+          "code": "BAHR",
+          "poster_url": "https://i.imgur.com/er5hOK4.png",
+          "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8"
+        },
+        {
+          "title": "BeitolAbbas TV Channel (720p)",
+          "code": "BEIT",
+          "poster_url": "https://i.imgur.com/s8PfUQy.png",
+          "stream_url": "https://live.beitolabbas.tv/live/beitolabbastv.m3u8"
+        },
+        {
+          "title": "Ch4Teen Documentary (1080p)",
+          "code": "CH4T",
+          "poster_url": "https://i.imgur.com/pHpFGeg.png",
+          "stream_url": "https://ch14.tv/live/ch4teendoc/playlist.m3u8"
+        },
+        {
+          "title": "Charity TV (1080p)",
+          "code": "CHAR",
+          "poster_url": "https://i.imgur.com/U9z8WBY.png",
+          "stream_url": "https://652930de05533.streamlock.net/live/ngrp:livestream_all/playlist.m3u8"
+        },
+        {
+          "title": "CNA (Algeria) (360p) [Not 24/7]",
+          "code": "CNA ",
+          "poster_url": "https://i.imgur.com/Ki3ySUE.png",
+          "stream_url": "https://live.creacast.com/cna/stream/playlist.m3u8"
+        },
+        {
+          "title": "Coptic TV (720p) [Not 24/7]",
+          "code": "COPT",
+          "poster_url": "https://www.ctvchannel.tv/images/CTV-logo-white.png",
+          "stream_url": "https://ctv.icopts.app/CTV/index.fmp4.m3u8"
+        },
+        {
+          "title": "Elbeshara GTV (1080p) [Not 24/7]",
+          "code": "ELBE",
+          "poster_url": "https://i.imgur.com/b0Wx7pE.png",
+          "stream_url": "http://media3.smc-host.com:1935/elbesharagtv.com/gtv.smil/playlist.m3u8"
+        },
+        {
+          "title": "God Stands TV Arabic",
+          "code": "GOD ",
+          "poster_url": "https://i.imgur.com/EO6cYUI.png",
+          "stream_url": "https://online.godstands.tv:5443/WebRTCApp/streams/Arabic.m3u8"
+        },
+        {
+          "title": "Habib TV (720p)",
+          "code": "HABI",
+          "poster_url": "https://i.ibb.co/spZRy7mg/habib.png",
+          "stream_url": "https://ncdn.telewebion.ir/habib/live/playlist.m3u8"
+        },
+        {
+          "title": "Holy Quran Radio Nablus (720p)",
+          "code": "HOLY",
+          "poster_url": "https://quran-radio.com/assets/images/site/quran-radio-logo-h-rtl.png",
+          "stream_url": "http://streaming.zaytonatube.com:8080/holyquran/holyquran/video.m3u8"
+        },
+        {
+          "title": "Imam Hussein TV 2 (1080p)",
+          "code": "IMAM",
+          "poster_url": "https://i.imgur.com/IXVSPdJ.png",
+          "stream_url": "http://ar.imamhossaintv.com/live/ih2.m3u8"
+        },
+        {
+          "title": "Iqraa Africa & Europe (1080p)",
+          "code": "IQRA",
+          "poster_url": "https://i.imgur.com/nUlZvSe.png",
+          "stream_url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8"
+        },
+        {
+          "title": "Iqraa Arabic (1080p) [Not 24/7]",
+          "code": "IQRA",
+          "poster_url": "https://i.imgur.com/HPVsIa4.png",
+          "stream_url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8"
+        },
+        {
+          "title": "Iqraa Quran (1080p)",
+          "code": "IQRA",
+          "poster_url": "https://i.imgur.com/HPVsIa4.png",
+          "stream_url": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8"
+        },
+        {
+          "title": "KTV Al Qurain (1080p)",
+          "code": "KTV ",
+          "poster_url": "https://i.imgur.com/naVEZtj.png",
+          "stream_url": "https://kwtktvaqta.cdn.mangomolo.com/ktvaq/smil:tktvaq.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "KTV Ethraa (1080p)",
+          "code": "KTV ",
+          "poster_url": "https://i.imgur.com/hqEbc49.png",
+          "stream_url": "https://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "LLBN TV Arabic (480p)",
+          "code": "LLBN",
+          "poster_url": "https://i.imgur.com/fbrQpC4.png",
+          "stream_url": "https://brightstar-arabic-pull-secure.akamaized.net/brightstararabic/stream.m3u8"
+        },
+        {
+          "title": "Logos TV (United States) (1080p) [Not 24/7]",
+          "code": "LOGO",
+          "poster_url": "https://i.imgur.com/h8DioXU.png",
+          "stream_url": "https://5a8308add0b31.streamlock.net/logoschannel.com/logostv.smil/playlist.m3u8"
+        },
+        {
+          "title": "LoveWorld Arabic (360p)",
+          "code": "LOVE",
+          "poster_url": "https://i.imgur.com/KYMjRjK.png",
+          "stream_url": "https://go5lm6a6dawb-hls-live.5centscdn.com/lwarabic/53132d996b4263ec0d7b602292c46eaf.sdp/playlist.m3u8"
+        },
+        {
+          "title": "MahdawiounTV (1080p) [Geo-blocked]",
+          "code": "MAHD",
+          "poster_url": "https://mahdawioun.tv/wp-content/uploads/2024/03/New-Logo-Color.png",
+          "stream_url": "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8"
+        },
+        {
+          "title": "Makkah TV (576p)",
+          "code": "MAKK",
+          "poster_url": "https://i.ibb.co/r2k71w5N/download.png",
+          "stream_url": "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8"
+        },
+        {
+          "title": "Marjaeyat TV Arabic (1080p)",
+          "code": "MARJ",
+          "poster_url": "https://i.imgur.com/LsYYkUI.png",
+          "stream_url": "https://livefa.marjaeyattv.com/mtv_ar/playlist.m3u8"
+        },
+        {
+          "title": "Mission Asia (1080p)",
+          "code": "MISS",
+          "poster_url": "https://i.imgur.com/B5mKwF6.png",
+          "stream_url": "https://livecdn.live247stream.com/missionasia/tv/playlist.m3u8"
+        },
+        {
+          "title": "MTA1 World (720p)",
+          "code": "MTA1",
+          "poster_url": "https://i.imgur.com/bYiRfAg.png",
+          "stream_url": "https://chlivemta1.akamaized.net/hls/live/2008145/mta1/playlist.m3u8"
+        },
+        {
+          "title": "MTA2 Europe (720p)",
+          "code": "MTA2",
+          "poster_url": "https://i.imgur.com/aVts0sz.png",
+          "stream_url": "https://chlivemta1.akamaized.net/hls/live/2008145/mta2/playlist.m3u8"
+        },
+        {
+          "title": "MTA3 Al-Arabia (1080p)",
+          "code": "MTA3",
+          "poster_url": "https://i.imgur.com/m3PEldJ.png",
+          "stream_url": "https://chlivemta1.akamaized.net/hls/live/2010556/mta3alarabia/playlist.m3u8"
+        },
+        {
+          "title": "MTA6 Asia (1080p)",
+          "code": "MTA6",
+          "poster_url": "https://i.imgur.com/nhCNPJI.png",
+          "stream_url": "https://livemtaasia.akamaized.net/hls/live/2039224/mta6asia/playlist.m3u8"
+        },
+        {
+          "title": "MTA7 Asia (1080p)",
+          "code": "MTA7",
+          "poster_url": "https://i.imgur.com/3Nl8Tpu.png",
+          "stream_url": "https://livemtaasia.akamaized.net/hls/live/2039224/mtaasia2/playlist.m3u8"
+        },
+        {
+          "title": "Muslim Network TV",
+          "code": "MUSL",
+          "poster_url": "",
+          "stream_url": "https://afghantv.app/hls2/muslimnetwork/index.m3u8"
+        },
+        {
+          "title": "Nour Al Koddass (406p) [Not 24/7]",
+          "code": "NOUR",
+          "poster_url": "https://i.imgur.com/dF4Mvts.png",
+          "stream_url": "https://svs.itworkscdn.net/nour1satlive/livestream/playlist.m3u8"
+        },
+        {
+          "title": "Nour Al Sharq (576p)",
+          "code": "NOUR",
+          "poster_url": "https://i.imgur.com/EEy2dUr.png",
+          "stream_url": "https://svs.itworkscdn.net/nour8satlive/livestream/playlist.m3u8"
+        },
+        {
+          "title": "Nour El Shabeb (720p)",
+          "code": "NOUR",
+          "poster_url": "https://i.imgur.com/cNr0vl1.png",
+          "stream_url": "https://svs.itworkscdn.net/nour3satlive/livestream/playlist.m3u8"
+        },
+        {
+          "title": "Nour Mariam (576p)",
+          "code": "NOUR",
+          "poster_url": "https://i.imgur.com/Ow5Lqh6.jpg",
+          "stream_url": "https://svs.itworkscdn.net/nour9satlive/livestream/playlist.m3u8"
+        },
+        {
+          "title": "Noursat (576p)",
+          "code": "NOUR",
+          "poster_url": "https://i.imgur.com/6Zs5rx4.png",
+          "stream_url": "https://svs.itworkscdn.net/nour4satlive/livestream/playlist.m3u8"
+        },
+        {
+          "title": "Qatar TV The Holy Quran (1080p)",
+          "code": "QATA",
+          "poster_url": "https://www.qmc.qa/img/LiveChannels/1ca67a44-9290-4b2a-8a16-d8c6e2260816.jpg",
+          "stream_url": "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8"
+        },
+        {
+          "title": "Safeer TV (1080p)",
+          "code": "SAFE",
+          "poster_url": "https://image.roku.com/developer_channels/prod/8389e15af8fe49ac7c36d201c24ebf62fbe5b22897c2879ca26ae936e0ed308d.png",
+          "stream_url": "https://cdn3.wowza.com/1/YStGZlJRdktzZkdK/VXROZWNW/hls/live/playlist.m3u8"
+        },
+        {
+          "title": "Sharjah 2 (1080p)",
+          "code": "SHAR",
+          "poster_url": "https://i.imgur.com/Wd3Xvd1.png",
+          "stream_url": "https://svs.itworkscdn.net/smc2live/smc2tv.smil/playlist.m3u8"
+        },
+        {
+          "title": "Sharjah Radio Quran (1080p)",
+          "code": "SHAR",
+          "poster_url": "https://i.imgur.com/MxZlOvc.png",
+          "stream_url": "https://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8"
+        },
+        {
+          "title": "Sharjah TV (1080p)",
+          "code": "SHAR",
+          "poster_url": "https://i.imgur.com/Oz2bPOt.png",
+          "stream_url": "https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8"
+        },
+        {
+          "title": "Thaqalayn TV (480p)",
+          "code": "THAQ",
+          "poster_url": "https://i.imgur.com/u02FSgI.png",
+          "stream_url": "http://62.60.207.173:8080/hls/thaqalayn/index.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "News",
+      "items": [
+        {
+          "title": "Afghanistan International (720p)",
+          "code": "AFGH",
+          "poster_url": "https://i.imgur.com/r8MmFRX.png",
+          "stream_url": "https://hls.afintl.com/hls/stream.m3u8"
+        },
+        {
+          "title": "AL24 News",
+          "code": "AL24",
+          "poster_url": "https://i.imgur.com/vyVEXYL.png",
+          "stream_url": "https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8"
+        },
+        {
+          "title": "Al Alam Al Yawm",
+          "code": "AL A",
+          "poster_url": "https://i.imgur.com/aAGjAoW.png",
+          "stream_url": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/chunklist_b928000.m3u8"
+        },
+        {
+          "title": "Al Araby TV 2 (1080p)",
+          "code": "AL A",
+          "poster_url": "https://i.imgur.com/Gp5mNea.png",
+          "stream_url": "https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8"
+        },
+        {
+          "title": "Al Araby TV (1080p)",
+          "code": "AL A",
+          "poster_url": "https://i.imgur.com/YMqWEe4.png",
+          "stream_url": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8"
+        },
+        {
+          "title": "Al Ekhbariya (1080p)",
+          "code": "AL E",
+          "poster_url": "https://i.imgur.com/WcRlHQm.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8"
+        },
+        {
+          "title": "Al Ghad TV (1080p)",
+          "code": "AL G",
+          "poster_url": "https://i.imgur.com/ga6NXb9.png",
+          "stream_url": "https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8"
+        },
+        {
+          "title": "Al Hadath (1080p)",
+          "code": "AL H",
+          "poster_url": "https://i.imgur.com/De4SEWE.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8"
+        },
+        {
+          "title": "Al Iraqia News (720p)",
+          "code": "AL I",
+          "poster_url": "https://i.imgur.com/feQTXeZ.jpg",
+          "stream_url": "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8"
+        },
+        {
+          "title": "Al Janoub TV",
+          "code": "AL J",
+          "poster_url": "https://i.imgur.com/rxDh6W1.png",
+          "stream_url": "https://live.alissahost.net/hls/test.m3u8"
+        },
+        {
+          "title": "Al Jazeera 2 (1080p)",
+          "code": "AL J",
+          "poster_url": "https://i.imgur.com/miq8O1Q.png",
+          "stream_url": "https://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8"
+        },
+        {
+          "title": "Al Jazeera (1080p)",
+          "code": "AL J",
+          "poster_url": "https://i.imgur.com/7bRVpnu.png",
+          "stream_url": "https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8"
+        },
+        {
+          "title": "Al Jazeera Mubasher 24 (1080p)",
+          "code": "AL J",
+          "poster_url": "https://i.imgur.com/LMCcIZ2.png",
+          "stream_url": "https://live-hls-apps-ajm24-fa.getaj.net/AJM24/index.m3u8"
+        },
+        {
+          "title": "Al Jazeera Mubasher (1080p)",
+          "code": "AL J",
+          "poster_url": "https://i.imgur.com/X80DQvF.png",
+          "stream_url": "https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8"
+        },
+        {
+          "title": "Al Jazeera Mubasher Broadcast 2 (1080p)",
+          "code": "AL J",
+          "poster_url": "https://i.imgur.com/nJmi6G6.png",
+          "stream_url": "https://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8"
+        },
+        {
+          "title": "Al Masar TV (576p)",
+          "code": "AL M",
+          "poster_url": "https://play-lh.googleusercontent.com/FHPrsr391mPFqKfTq6ZdvWPZNVfsZeTAVQ8rjQF-NosnRdNipUy5xa43RWkiF4tGcQU",
+          "stream_url": "https://starmenajo.com/hls/almasar/index.m3u8"
+        },
+        {
+          "title": "Al Mashhad (1080p)",
+          "code": "AL M",
+          "poster_url": "https://i.imgur.com/6G6fxs5.png",
+          "stream_url": "https://amg30483-amg30483c23-amgplt0794.playout.now3.amagi.tv/ts-ap-s1-n1/playlist/amg30483-amg30483c23-amgplt0794/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.coppa=0&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.ic=[IC]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.network_name=[networkname]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]"
+        },
+        {
+          "title": "Al Masirah (720p) [Not 24/7]",
+          "code": "AL M",
+          "poster_url": "https://i.imgur.com/V055t5e.png",
+          "stream_url": "https://live.cdnbridge.tv/Almasirah/Almasirah_all/playlist.m3u8"
+        },
+        {
+          "title": "Al Masirah Mubacher (642p) [Not 24/7]",
+          "code": "AL M",
+          "poster_url": "https://i.imgur.com/0xHb3XM.jpg",
+          "stream_url": "https://live2.cdnbridge.tv/AlmasirahMubasher/Mubasher_All/playlist.m3u8"
+        },
+        {
+          "title": "Al Mayadeen TV (576p)",
+          "code": "AL M",
+          "poster_url": "https://i.imgur.com/GtQOKeW.png",
+          "stream_url": "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8"
+        },
+        {
+          "title": "Al Najah News (720p)",
+          "code": "AL N",
+          "poster_url": "https://i.imgur.com/c2bwn4G.png",
+          "stream_url": "https://streaming.najah.edu:8443/hls/AlNajah.m3u8"
+        },
+        {
+          "title": "Al Sharqiya News (1080p)",
+          "code": "AL S",
+          "poster_url": "https://i.imgur.com/PeAcXB9.png",
+          "stream_url": "https://indexforce.com/newshighres/mystream/playlist.m3u8"
+        },
+        {
+          "title": "Al Yaum TV (1080p)",
+          "code": "AL Y",
+          "poster_url": "https://i.imgur.com/rBixF3P.png",
+          "stream_url": "https://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8"
+        },
+        {
+          "title": "Al-Manar (576p) [Not 24/7]",
+          "code": "AL-M",
+          "poster_url": "https://i.imgur.com/sOQLV7L.png",
+          "stream_url": "https://edge.fastpublish.me/live/index.m3u8"
+        },
+        {
+          "title": "Alalam News Channel Syria (1080p)",
+          "code": "ALAL",
+          "poster_url": "https://i.imgur.com/WQKYPKD.png",
+          "stream_url": "http://live2.alalam.ir/alalam.m3u8"
+        },
+        {
+          "title": "Alarabiya (1080p)",
+          "code": "ALAR",
+          "poster_url": "https://shahid.mbc.net/mediaObject/a4c125db-ede8-4970-9eed-963948c78651?height=auto&width=512&croppingPoint=&version=1&type=png",
+          "stream_url": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
+        },
+        {
+          "title": "Alghadeer TV (1080p)",
+          "code": "ALGH",
+          "poster_url": "https://i.imgur.com/YPj6kXq.png",
+          "stream_url": "https://sd343444.vodu.store:3356/live/Alghadeer/index.m3u8"
+        },
+        {
+          "title": "Alhaqeqa Aldawlia (1080p) [Not 24/7]",
+          "code": "ALHA",
+          "poster_url": "",
+          "stream_url": "https://ghaasiflu.online/alhqeqa/index.m3u8"
+        },
+        {
+          "title": "Alikhbaria Syria (1080p)",
+          "code": "ALIK",
+          "poster_url": "https://alikhbariah.com/wp-content/themes/alekhbariah-custom-theme/img/logo.webp",
+          "stream_url": "http://185.9.2.18/chid_423/index.m3u8"
+        },
+        {
+          "title": "Almahriah TV (576p)",
+          "code": "ALMA",
+          "poster_url": "https://i.imgur.com/GgEeTNr.png",
+          "stream_url": "https://starmenajo.com/hls/almahriah/index.m3u8"
+        },
+        {
+          "title": "Altaghier TV (1080p)",
+          "code": "ALTA",
+          "poster_url": "https://i.imgur.com/YTyCBvB.png",
+          "stream_url": "https://jmc-live.ercdn.net/altaghier/altaghier.m3u8"
+        },
+        {
+          "title": "ALWifak News TV (720p)",
+          "code": "ALWI",
+          "poster_url": "https://i.imgur.com/1vqhmNz.png",
+          "stream_url": "http://alwifaklive.info:1935/live/myStream/playlist.m3u8"
+        },
+        {
+          "title": "Alzarga TV (1080p)",
+          "code": "ALZA",
+          "poster_url": "https://i.imgur.com/aMxID9Q.png",
+          "stream_url": "https://dark-shape-0af9.maburahma21.workers.dev/live/8181.m3u8"
+        },
+        {
+          "title": "Anwar TV2 (720p)",
+          "code": "ANWA",
+          "poster_url": "https://i.imgur.com/yHZXPcn.png",
+          "stream_url": "https://cloud.odysee.live/content/f92670235a1ce2bce4cf77671cc4dcc2188baa1d/master.m3u8"
+        },
+        {
+          "title": "BBC Arabic (720p)",
+          "code": "BBC ",
+          "poster_url": "https://i.imgur.com/ScyTG6P.png",
+          "stream_url": "https://vs-cmaf-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_arabic_tv/pc_hd_abr_v2.mpd"
+        },
+        {
+          "title": "CGTN Arabic (1080p)",
+          "code": "CGTN",
+          "poster_url": "https://i.imgur.com/AkFFrS7.png",
+          "stream_url": "https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8"
+        },
+        {
+          "title": "Channel8 (720p)",
+          "code": "CHAN",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Channel8corp.png/960px-Channel8corp.png",
+          "stream_url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8"
+        },
+        {
+          "title": "Dijlah TV (1080p)",
+          "code": "DIJL",
+          "poster_url": "https://i.imgur.com/kyzH3G5.png",
+          "stream_url": "https://ghaasiflu.online/Dijlah/index.m3u8"
+        },
+        {
+          "title": "DW Arabic (1080p)",
+          "code": "DW A",
+          "poster_url": "https://i.imgur.com/8MRNFb9.png",
+          "stream_url": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"
+        },
+        {
+          "title": "Echorouk News (1080p)",
+          "code": "ECHO",
+          "poster_url": "https://i.imgur.com/TNtjYcw.png",
+          "stream_url": "http://edge01.cdn.omxx.net/live/ar/dz/xx/echoruk_news/index.m3u8"
+        },
+        {
+          "title": "Elyssa TV (1080p)",
+          "code": "ELYS",
+          "poster_url": "https://tv.elyssatv.com/logo.png",
+          "stream_url": "https://tv.elyssatv.com/live/master.m3u8"
+        },
+        {
+          "title": "Ennahar TV (1080p)",
+          "code": "ENNA",
+          "poster_url": "https://i.imgur.com/C0TCA1s.png",
+          "stream_url": "http://edge01.cdn.omxx.net/live/ar/dz/xx/ennahar_tv_algerie/index.m3u8"
+        },
+        {
+          "title": "France 24 Arabic (1080p)",
+          "code": "FRAN",
+          "poster_url": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_FRANCE_24/images/LOGO_HD/image.png",
+          "stream_url": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
+        },
+        {
+          "title": "Halab Today TV (1080p)",
+          "code": "HALA",
+          "poster_url": "https://pbs.twimg.com/profile_images/1779495135841075200/aPINrLwe_400x400.png",
+          "stream_url": "https://halabtoday-live.lg.mncdn.com/halabtoday/livestream/playlist.m3u8"
+        },
+        {
+          "title": "i24NEWS Arabic (1080p)",
+          "code": "I24N",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/LOGO_i24NEWS.png/960px-LOGO_i24NEWS.png",
+          "stream_url": "https://hlspackager.akamaized.net/live/DB/i24_ARABIC/HLS/i24_ARABIC.m3u8"
+        },
+        {
+          "title": "I News (1080p)",
+          "code": "I NE",
+          "poster_url": "https://i.imgur.com/9lOuzHQ.png",
+          "stream_url": "https://live.i-news.tv/hls/stream.m3u8"
+        },
+        {
+          "title": "Kolalnas TV",
+          "code": "KOLA",
+          "poster_url": "https://i.imgur.com/OyMxcRG.png",
+          "stream_url": "https://htvint.mada.ps/kolalnas/index.m3u8"
+        },
+        {
+          "title": "KTV News (1080p)",
+          "code": "KTV ",
+          "poster_url": "https://i.imgur.com/erZ0Ol1.png",
+          "stream_url": "https://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "Kurdsat News (1080p)",
+          "code": "KURD",
+          "poster_url": "https://i.imgur.com/F3XRwkt.png",
+          "stream_url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8"
+        },
+        {
+          "title": "Libya Al Ahrar TV (1080p)",
+          "code": "LIBY",
+          "poster_url": "https://i.imgur.com/xkQKVGi.png",
+          "stream_url": "https://stream-hls.castr.net/64490fcefe045f1b63012886/live_22d9a1f0c69c11ee9441219c2cc6d61f/index.fmp4.m3u8"
+        },
+        {
+          "title": "Ma'an TV (720p)",
+          "code": "MA'A",
+          "poster_url": "https://i.imgur.com/hRFa03k.png",
+          "stream_url": "https://htvmada.mada.ps:4443/maannews/index.m3u8"
+        },
+        {
+          "title": "Makan 33 (1080p)",
+          "code": "MAKA",
+          "poster_url": "https://i.imgur.com/RVtQTed.png",
+          "stream_url": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8"
+        },
+        {
+          "title": "Medi1TV Arabic (1080p)",
+          "code": "MEDI",
+          "poster_url": "https://i.imgur.com/3YsZPY6.jpeg",
+          "stream_url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8"
+        },
+        {
+          "title": "Medi1TV Maghreb (1080p)",
+          "code": "MEDI",
+          "poster_url": "https://i.imgur.com/F5OFQsp.jpeg",
+          "stream_url": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8"
+        },
+        {
+          "title": "Mekameleen TV (1080p)",
+          "code": "MEKA",
+          "poster_url": "https://i.imgur.com/q7iVchl.png",
+          "stream_url": "https://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8"
+        },
+        {
+          "title": "Miracle Channel (1080p)",
+          "code": "MIRA",
+          "poster_url": "https://i.imgur.com/yrt7Rw9.png",
+          "stream_url": "https://live.miracleonline.org/hls/miracle1.m3u8"
+        },
+        {
+          "title": "Nabaa TV (720p) [Not 24/7]",
+          "code": "NABA",
+          "poster_url": "https://i.imgur.com/p8eRgSs.png",
+          "stream_url": "http://31.14.40.237:1935/live/Nabaa/playlist.m3u8"
+        },
+        {
+          "title": "Nablus TV (720p) [Not 24/7]",
+          "code": "NABL",
+          "poster_url": "https://i.imgur.com/GoLhaDK.png",
+          "stream_url": "http://htvmada.mada.ps:8888/nabluslive/index.m3u8"
+        },
+        {
+          "title": "News of the World Arabic (720p)",
+          "code": "NEWS",
+          "poster_url": "https://i.imgur.com/MfyRQCs.png",
+          "stream_url": "https://live.nowtelly.com/now_arabic/live/playlist.m3u8"
+        },
+        {
+          "title": "Oman TV Mubashir (1080p)",
+          "code": "OMAN",
+          "poster_url": "https://i.imgur.com/UkQTR5b.png",
+          "stream_url": "https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "Palestine Al Yawm (720p)",
+          "code": "PALE",
+          "poster_url": "https://i.imgur.com/n8dSgx4.png",
+          "stream_url": "https://live.paltodaytv.com/paltv/live/playlist_sfm4s.m3u8"
+        },
+        {
+          "title": "Palestine Today (480p) [Geo-blocked]",
+          "code": "PALE",
+          "poster_url": "https://i.imgur.com/BS8XXug.png",
+          "stream_url": "https://live.paltodaytv.com/paltv/live/playlist.m3u8"
+        },
+        {
+          "title": "Red TV Lebanon (1080p)",
+          "code": "RED ",
+          "poster_url": "https://i.imgur.com/bWwY885.png",
+          "stream_url": "https://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8"
+        },
+        {
+          "title": "RT Arabic (1080p) [Geo-blocked]",
+          "code": "RT A",
+          "poster_url": "https://i.imgur.com/G8vGrn1.png",
+          "stream_url": "https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8"
+        },
+        {
+          "title": "Sahara 24 (1080p)",
+          "code": "SAHA",
+          "poster_url": "https://i.imgur.com/pnzWYwT.png",
+          "stream_url": "https://live.saharamedias.net:3317/live/shara24live.m3u8"
+        },
+        {
+          "title": "Shams TV (Iraq) (1080p)",
+          "code": "SHAM",
+          "poster_url": "https://www.semakurd.net/sites/default/files/imagecache/400xY/shemis-tv.jpg",
+          "stream_url": "https://stream.shams.tv/hls/stream.m3u8"
+        },
+        {
+          "title": "Sky News Arabia (1080p)",
+          "code": "SKY ",
+          "poster_url": "https://i.imgur.com/SvjU4h6.png",
+          "stream_url": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8"
+        },
+        {
+          "title": "Sky News Arabia SD (1080p) [Not 24/7]",
+          "code": "SKY ",
+          "poster_url": "https://i.imgur.com/SvjU4h6.png",
+          "stream_url": "https://stream.skynewsarabia.com/ott/ott.m3u8"
+        },
+        {
+          "title": "Sky News Arabia Vertical (1080p)",
+          "code": "SKY ",
+          "poster_url": "https://i.imgur.com/FjtzQQs.png",
+          "stream_url": "https://live-stream.skynewsarabia.com/c-vertical-channel/vertical-stream/index.m3u8"
+        },
+        {
+          "title": "Sky News Arabia Vertical SD (1280p) [Not 24/7]",
+          "code": "SKY ",
+          "poster_url": "https://i.imgur.com/FjtzQQs.png",
+          "stream_url": "https://stream.skynewsarabia.com/vertical/vertical.m3u8"
+        },
+        {
+          "title": "Syria TV (1080p)",
+          "code": "SYRI",
+          "poster_url": "https://i.imgur.com/FjuVuXF.jpeg",
+          "stream_url": "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8"
+        },
+        {
+          "title": "TRT Arabi (1080p) [Not 24/7]",
+          "code": "TRT ",
+          "poster_url": "https://i.imgur.com/dEfI2M9.png",
+          "stream_url": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8"
+        },
+        {
+          "title": "UNews (1080p)",
+          "code": "UNEW",
+          "poster_url": "",
+          "stream_url": "https://cdn.catiacast.video/abr/9436b5ab3c1171ab04a59af11951292f/playlist.m3u8"
+        },
+        {
+          "title": "Voice of Lebanon (1080p)",
+          "code": "VOIC",
+          "poster_url": "https://i.imgur.com/f8WcqRY.png",
+          "stream_url": "https://svs.itworkscdn.net/vdltvlive/vdltv.smil/playlist.m3u8"
+        },
+        {
+          "title": "Welat TV (1080i)",
+          "code": "WELA",
+          "poster_url": "https://avatars.githubusercontent.com/u/213803648?s=400&u=e27c09d39f813b9698de9c6559cbf7f196bf6fce&v=4",
+          "stream_url": "https://stream.badinan.xyz/welat/tv/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Movies",
+      "items": [
+        {
+          "title": "Aflam (1080p)",
+          "code": "AFLA",
+          "poster_url": "https://i.imgur.com/cTLj7Yt.png",
+          "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8"
+        },
+        {
+          "title": "iFilm Arabic",
+          "code": "IFIL",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/IFILM.png",
+          "stream_url": "https://live.presstv.co.uk/hls/ifilmar.m3u8"
+        },
+        {
+          "title": "MBC Bollywood (1080p) [Geo-blocked]",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/TTAGFHG.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-bollywood/546eb40d7dcf9a209255dd2496903764/index.m3u8"
+        },
+        {
+          "title": "MBC+ Drama (1080p)",
+          "code": "MBC+",
+          "poster_url": "https://i.imgur.com/lxWdjXG.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8"
+        },
+        {
+          "title": "Mix Hollywood (1080p)",
+          "code": "MIX ",
+          "poster_url": "https://i.imgur.com/1ENdbZn.png",
+          "stream_url": "https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8"
+        },
+        {
+          "title": "Movies Action (1080p)",
+          "code": "MOVI",
+          "poster_url": "https://i.imgur.com/NIVhISa.png",
+          "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8"
+        },
+        {
+          "title": "Movies Thriller (1080p)",
+          "code": "MOVI",
+          "poster_url": "https://i.imgur.com/JWihdcl.png",
+          "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8"
+        },
+        {
+          "title": "Nile Drama (576p)",
+          "code": "NILE",
+          "poster_url": "https://i.imgur.com/FasJFMM.png",
+          "stream_url": "http://185.9.2.18/chid_352/index.m3u8"
+        },
+        {
+          "title": "Rotana Cinema Egypt (1080p) [Geo-blocked]",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/dGlKoLW.png",
+          "stream_url": "https://rotana.hibridcdn.net/rotananet/cinemamasr_net-7Y83PP5adWixDF93/playlist.m3u8"
+        },
+        {
+          "title": "Rotana Cinema KSA (540p)",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/pGgp38I.png",
+          "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Education",
+      "items": [
+        {
+          "title": "Al Alamiya 2",
+          "code": "AL A",
+          "poster_url": "https://i.imgur.com/5FrE3Nv.png",
+          "stream_url": "http://82.212.74.98:8000/live/7815.m3u8"
+        },
+        {
+          "title": "Al Hiwar TV (1080p) [Not 24/7]",
+          "code": "AL H",
+          "poster_url": "https://i.imgur.com/UjOxwdd.png",
+          "stream_url": "https://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8"
+        },
+        {
+          "title": "Palestine Edu (1080p)",
+          "code": "PALE",
+          "poster_url": "https://i.imgur.com/AwVHXyC.png",
+          "stream_url": "https://pbc.furrera.ps/PalestineEDU/index.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Business",
+      "items": [
+        {
+          "title": "Al Arabiya Business (1080p)",
+          "code": "AL A",
+          "poster_url": "https://shahid.mbc.net/mediaObject/73142189-aeca-4f65-8977-d769c91e2573?height=auto&width=600&croppingPoint=&version=1&type=png",
+          "stream_url": "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8"
+        },
+        {
+          "title": "CNBC Arabiya (1080p)",
+          "code": "CNBC",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/CNBC_Arabia_2025.svg/960px-CNBC_Arabia_2025.svg.png",
+          "stream_url": "https://cnbc-live.akamaized.net/cnbc/master.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Documentary;News",
+      "items": [
+        {
+          "title": "Al Arabiya Programs (1280p)",
+          "code": "AL A",
+          "poster_url": "https://i.imgur.com/Hoc3cfO.png",
+          "stream_url": "https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Sports",
+      "items": [
+        {
+          "title": "Al Iraqia Sport (720p)",
+          "code": "AL I",
+          "poster_url": "https://i.imgur.com/DrrlxTO.png",
+          "stream_url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8"
+        },
+        {
+          "title": "Arryadia (720p)",
+          "code": "ARRY",
+          "poster_url": "https://i.imgur.com/XjzK3gZ.png",
+          "stream_url": "http://149.100.11.252:8000/play/a065/index.m3u8"
+        },
+        {
+          "title": "Bahrain Sports 1 (720p) [Not 24/7]",
+          "code": "BAHR",
+          "poster_url": "https://i.imgur.com/fBpLsbC.png",
+          "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"
+        },
+        {
+          "title": "Bahrain Sports 2 (720p) [Not 24/7]",
+          "code": "BAHR",
+          "poster_url": "https://i.imgur.com/ZkuZmIo.png",
+          "stream_url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8"
+        },
+        {
+          "title": "El-Heddaf TV (1080p)",
+          "code": "EL-H",
+          "poster_url": "https://i.imgur.com/cDkIDIA.png",
+          "stream_url": "https://live.elheddaftv.com:8081/elheddaftv/index.m3u8"
+        },
+        {
+          "title": "Jordan Sport (1080p) [Geo-blocked]",
+          "code": "JORD",
+          "poster_url": "https://i.imgur.com/2EmrZPQ.png",
+          "stream_url": "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8"
+        },
+        {
+          "title": "KTV Sport (1080p)",
+          "code": "KTV ",
+          "poster_url": "https://i.imgur.com/R1hGX1d.png",
+          "stream_url": "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "KTV Sport Plus (1080p)",
+          "code": "KTV ",
+          "poster_url": "https://i.imgur.com/l4oX0gf.png",
+          "stream_url": "https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "Oman Sports TV (1080p) [Not 24/7]",
+          "code": "OMAN",
+          "poster_url": "https://i.imgur.com/1omi7p8.png",
+          "stream_url": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "Sharjah Sports (1080p) [Geo-blocked]",
+          "code": "SHAR",
+          "poster_url": "https://i.imgur.com/CsEElsJ.png",
+          "stream_url": "https://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Documentary",
+      "items": [
+        {
+          "title": "Al Jazeera Documentary (1080p) [Geo-blocked]",
+          "code": "AL J",
+          "poster_url": "https://i.imgur.com/5dNJlLo.png",
+          "stream_url": "https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8"
+        },
+        {
+          "title": "Asharq Documentary (1080p)",
+          "code": "ASHA",
+          "poster_url": "https://i.imgur.com/v6VsFEt.png",
+          "stream_url": "https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Undefined",
+      "items": [
+        {
+          "title": "Al Madina (720p)",
+          "code": "AL M",
+          "poster_url": "https://i.imgur.com/NVOeM3P.png",
+          "stream_url": "https://streaming.zaytonatube.com:8081/AlMadinatv/almadina21/index.m3u8"
+        },
+        {
+          "title": "Al Qamar TV (1080p)",
+          "code": "AL Q",
+          "poster_url": "https://i.imgur.com/zkBT0C8.png",
+          "stream_url": "https://streamer3.premio.link/alqamar/playlist.m3u8"
+        },
+        {
+          "title": "Al Riyadh Radio (1080p)",
+          "code": "AL R",
+          "poster_url": "https://aloula.faulio.com/storage/mediagallery/37/1a/fullhd_399eddcc4305f34f41c7fab24c3518fab5d55d97.png",
+          "stream_url": "https://live.kwikmotion.com/sbrksariyadhradiolive/srpksariyadhradio/playlist.m3u8"
+        },
+        {
+          "title": "Al Saudiya Alaan (1080p)",
+          "code": "AL S",
+          "poster_url": "https://i.imgur.com/sEOjApe.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-ksa-now/71ed3aa814c643306c0a8bc4fcc7d17f/index.m3u8"
+        },
+        {
+          "title": "Al-Naeem TV",
+          "code": "AL-N",
+          "poster_url": "https://i.imgur.com/JyWjfIB.png",
+          "stream_url": "http://37.238.136.61/hls/stream.m3u8"
+        },
+        {
+          "title": "Alkhuzama Radio (1080p)",
+          "code": "ALKH",
+          "poster_url": "https://shahid.mbc.net/mediaObject/61010cbc-91c5-4ce1-94a4-ed40adadb97b",
+          "stream_url": "https://live.kwikmotion.com/sbrksakhuzamaradiolive/srpkhuzama/playlist.m3u8"
+        },
+        {
+          "title": "Alwesam TV (1080p)",
+          "code": "ALWE",
+          "poster_url": "https://i.imgur.com/rtqVAxf.png",
+          "stream_url": "https://stream.addresses-sat.com/Alwesam/index.m3u8"
+        },
+        {
+          "title": "Asil TV (576p)",
+          "code": "ASIL",
+          "poster_url": "https://i.imgur.com/gROQqFD.png",
+          "stream_url": "https://live.asil.tv/asiltv/index.m3u8"
+        },
+        {
+          "title": "Big Time Plus (1080p)",
+          "code": "BIG ",
+          "poster_url": "https://shahid.mbc.net/mediaObject/4e042cb6-500b-4e4c-a8ca-21a5a7a7a71b",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-big-time-plus/924283f994779a311c1389698ff7e736/index.m3u8"
+        },
+        {
+          "title": "Jordan Archive (1080p)",
+          "code": "JORD",
+          "poster_url": "https://i.imgur.com/8UrCl4k.png",
+          "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Archive/playlist.m3u8"
+        },
+        {
+          "title": "Jordan Drama (1080p)",
+          "code": "JORD",
+          "poster_url": "https://i.imgur.com/gvIAEsJ.png",
+          "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Drama/playlist.m3u8"
+        },
+        {
+          "title": "Jordan Tourism (1080p)",
+          "code": "JORD",
+          "poster_url": "https://i.imgur.com/gpeIoU9.png",
+          "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Tourism/playlist.m3u8"
+        },
+        {
+          "title": "Manu Chat",
+          "code": "MANU",
+          "poster_url": "https://i.imgur.com/voyoljW.png",
+          "stream_url": "https://vmi747311.contaboserver.net/hls/livetv.m3u8"
+        },
+        {
+          "title": "Pulse95 Radio (1080p)",
+          "code": "PULS",
+          "poster_url": "https://maraya.faulio.com/storage/mediagallery/60/26/fullhd_d5c3c81b0562a76bc63f073a5e0947f309b0215b.png",
+          "stream_url": "https://svs.itworkscdn.net/pulse95live/pulse96/playlist.m3u8"
+        },
+        {
+          "title": "Qaf TV (1080p)",
+          "code": "QAF ",
+          "poster_url": "https://i.imgur.com/hrk7Uce.png",
+          "stream_url": "https://customer-9vqui33qma2rownb.cloudflarestream.com/7792e558fe54e23bdd4b462ec275cdba/manifest/video.m3u8"
+        },
+        {
+          "title": "Radio Fann Jordan Studio (1080p) [Not 24/7]",
+          "code": "RADI",
+          "poster_url": "https://cdn-profiles.tunein.com/s142626/images/logod.jpg",
+          "stream_url": "http://45.63.116.205/hls2/stream1.m3u8"
+        },
+        {
+          "title": "Radio Yaqeen Jordan City View (1080p) [Not 24/7]",
+          "code": "RADI",
+          "poster_url": "https://i.imgur.com/wHOQU0R.png",
+          "stream_url": "http://45.63.116.205/hls4/stream1.m3u8"
+        },
+        {
+          "title": "Rajeen TV (1080p) [Not 24/7]",
+          "code": "RAJE",
+          "poster_url": "https://i.imgur.com/6Cx22ya.png",
+          "stream_url": "https://mn-nl.mncdn.com/palabroad/live/playlist.m3u8"
+        },
+        {
+          "title": "Ronahi TV (1080p)",
+          "code": "RONA",
+          "poster_url": "https://i.imgur.com/JSvJpD8.png",
+          "stream_url": "https://hlspackager.akamaized.net/live/DB/RONAHI_TV/HLS/RONAHI_TV.m3u8"
+        },
+        {
+          "title": "Rotana Clip (540p)",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/nhREk0o.png",
+          "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_clip/live.livx/playlist.m3u8"
+        },
+        {
+          "title": "Rotana Radio Jordan Studio (1080p) [Not 24/7]",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/xGDjlp5.png",
+          "stream_url": "http://45.63.116.205/hls/stream1.m3u8"
+        },
+        {
+          "title": "Rotana Tarab Jordan City View (720p) [Not 24/7]",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/NjgOBts.png",
+          "stream_url": "http://45.63.116.205/hls3/stream1.m3u8"
+        },
+        {
+          "title": "Samarra TV (720p)",
+          "code": "SAMA",
+          "poster_url": "https://i.imgur.com/7uQoIXi.png",
+          "stream_url": "https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8"
+        },
+        {
+          "title": "Sat 7 Arabic (240p)",
+          "code": "SAT ",
+          "poster_url": "https://i.imgur.com/BzDjQeQ.png",
+          "stream_url": "https://svs.itworkscdn.net/sat7arabiclive/sat7arabic.smil/playlist_dvr.m3u8"
+        },
+        {
+          "title": "Saudia Radio (1080p)",
+          "code": "SAUD",
+          "poster_url": "https://aloula.faulio.com/storage/mediagallery/32/f9/fullhd_4c7e170fe0169d36ed17d45a645d4e69fb961793.png",
+          "stream_url": "https://live.kwikmotion.com/sbrksasaudiaradiolive/srpksasaudiaradio/playlist.m3u8"
+        },
+        {
+          "title": "Senses TV (1080p)",
+          "code": "SENS",
+          "poster_url": "https://i.imgur.com/hnTx8eK.png",
+          "stream_url": "http://31.14.41.69:8080/hls/sensesonline/index.m3u8"
+        },
+        {
+          "title": "Shabab FM (720p) [Not 24/7]",
+          "code": "SHAB",
+          "poster_url": "https://i.imgur.com/4Cyz4Bn.png",
+          "stream_url": "https://streaming.zaytonatube.com:8081/ShababFM/shabab/index.m3u8"
+        },
+        {
+          "title": "Sudan TV (360p)",
+          "code": "SUDA",
+          "poster_url": "https://i.imgur.com/XUPAYAA.png",
+          "stream_url": "https://cdn-globecast.akamaized.net/live/eds/sudan_tv/hls_roku/index.m3u8"
+        },
+        {
+          "title": "Takbeer TV (720p)",
+          "code": "TAKB",
+          "poster_url": "https://i.imgur.com/Cvnps2J.jpg",
+          "stream_url": "https://cd198.anystream.uk:9092/iqapp/t5kb86tv/playlist.m3u8"
+        },
+        {
+          "title": "Turksat Tanitim (1080p) [Geo-blocked]",
+          "code": "TURK",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/T%C3%BCrksat_logo.svg/960px-T%C3%BCrksat_logo.svg.png",
+          "stream_url": "http://176.65.153.26:6004/play/a02s/index.m3u8"
+        },
+        {
+          "title": "UTV (Iraq) (1080p)",
+          "code": "UTV ",
+          "poster_url": "https://i.imgur.com/9qFHjnu.png",
+          "stream_url": "https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8"
+        },
+        {
+          "title": "Watar Radio (1080p)",
+          "code": "WATA",
+          "poster_url": "https://sbauae.faulio.com/storage/mediagallery/d2/ad/fullhd_48adf2291d08266c05ed1b0c24f326c86b1095b7.png",
+          "stream_url": "https://svs.itworkscdn.net/smcwatarlive/smcwatar/playlist.m3u8"
+        },
+        {
+          "title": "Wattan TV (720p)",
+          "code": "WATT",
+          "poster_url": "https://i.imgur.com/sf2A9vT.png",
+          "stream_url": "https://htvmada.mada.ps:4443/wattan/index.m3u8"
+        },
+        {
+          "title": "Yemen Today TV (480p)",
+          "code": "YEME",
+          "poster_url": "https://i.imgur.com/8TzcJu5.png",
+          "stream_url": "https://video.yementdy.tv/hls/yementoday.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Family",
+      "items": [
+        {
+          "title": "Al-Souriya TV (1080p)",
+          "code": "AL-S",
+          "poster_url": "https://i.imgur.com/8FILgXT.jpeg",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8"
+        },
+        {
+          "title": "MBC 5 (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/fRWaDyF.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-5/ee6b000cee0629411b666ab26cb13e9b/index.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Kids",
+      "items": [
+        {
+          "title": "Amou Yazid TV (576p)",
+          "code": "AMOU",
+          "poster_url": "https://i.imgur.com/L8UPGPC.png",
+          "stream_url": "http://mkstream.servehttp.com:1940/AmouYazid/ay1/playlist.m3u8"
+        },
+        {
+          "title": "Atfal & Mawaheb TV (1080p)",
+          "code": "ATFA",
+          "poster_url": "https://i.imgur.com/Y2BqP9m.png",
+          "stream_url": "https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8"
+        },
+        {
+          "title": "BabyFirst (720p)",
+          "code": "BABY",
+          "poster_url": "https://i.imgur.com/WxLHBwu.png",
+          "stream_url": "https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8"
+        },
+        {
+          "title": "Disney Channel EMEA (576p)",
+          "code": "DISN",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/2022_Disney_Channel_logo.svg",
+          "stream_url": "http://5.57.74.130/Disney/index.m3u8"
+        },
+        {
+          "title": "MBC 3 USA (1080p) [Geo-blocked]",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/PVt8OPN.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8"
+        },
+        {
+          "title": "Nickelodeon Arabia (1080i)",
+          "code": "NICK",
+          "poster_url": "https://i.imgur.com/E84jnP8.png",
+          "stream_url": "http://85.237.89.159:3342/ar-s/Nickelodeon/index.m3u8"
+        },
+        {
+          "title": "Taha TV (576p)",
+          "code": "TAHA",
+          "poster_url": "https://i.imgur.com/hdsrxvX.png",
+          "stream_url": "https://stream.starmenajo.com/hls/app/live/ts:fhd.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Documentary;Education",
+      "items": [
+        {
+          "title": "Asharq Discovery (1080p)",
+          "code": "ASHA",
+          "poster_url": "https://i.imgur.com/Czxi7yk.png",
+          "stream_url": "https://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Business;News",
+      "items": [
+        {
+          "title": "Asharq News (1080p)",
+          "code": "ASHA",
+          "poster_url": "https://i.imgur.com/bqRC3sl.png",
+          "stream_url": "https://live-news.asharq.com/asharq.m3u8"
+        },
+        {
+          "title": "Asharq Radio (1080p)",
+          "code": "ASHA",
+          "poster_url": "https://i.imgur.com/M6K8cD3.jpeg",
+          "stream_url": "https://svs.itworkscdn.net/asharqradiovlive/asharqradiov/playlist.m3u8"
+        },
+        {
+          "title": "QBC (1080p)",
+          "code": "QBC ",
+          "poster_url": "https://www.qbc.news/_next/static/media/logo.0~2x9wpd284~a.svg",
+          "stream_url": "https://googlecdn1.alkassdigital.net/livestream/qbc4/main.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Series",
+      "items": [
+        {
+          "title": "Bab Al Hara (1080p)",
+          "code": "BAB ",
+          "poster_url": "https://i.imgur.com/QtlnZbq.png",
+          "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8"
+        },
+        {
+          "title": "Maraya (1080p)",
+          "code": "MARA",
+          "poster_url": "https://shahid.mbc.net/mediaObject/d089a559-4f41-4def-a786-f98fcfbf0464?height=auto&width=288&croppingPoint=&version=1&type=png",
+          "stream_url": "https://shd-amg-fast.edgenextcdn.net/tx008/playlist.m3u8"
+        },
+        {
+          "title": "MBC Drama USA (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/g5PWnqp.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama-usa/ea2f5db904aff224b7066e59c7f585a2/index.m3u8"
+        },
+        {
+          "title": "MBC Masr Drama (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://media0070.elcinema.com/tvguide/1399_1.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8"
+        },
+        {
+          "title": "Rotana Drama (1080p) [Geo-blocked]",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/btnhPjZ.png",
+          "stream_url": "https://rotana.hibridcdn.net/rotananet/drama_net-7Y83PP5adWixDF93/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Animation;Kids",
+      "items": [
+        {
+          "title": "Cartoon Network Arabic",
+          "code": "CART",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Cartoon_Network_Arabic_logo.png/960px-Cartoon_Network_Arabic_logo.png",
+          "stream_url": "http://149.100.11.252:8000/play/a056/index.m3u8"
+        },
+        {
+          "title": "Spacetoon Arabic (576p)",
+          "code": "SPAC",
+          "poster_url": "https://upload.wikimedia.org/wikipedia/en/2/2b/Spacetoon_logo.png",
+          "stream_url": "https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Culture;Documentary",
+      "items": [
+        {
+          "title": "Close-Up China (1080p)",
+          "code": "CLOS",
+          "poster_url": "https://i.imgur.com/Erol9gj.png",
+          "stream_url": "https://fastlive.cctvplus.com/out/v1/8b4721e0e55f41c0b6dc1f62a79f4a2d/index.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Education;News",
+      "items": [
+        {
+          "title": "Dabanga TV (1080p)",
+          "code": "DABA",
+          "poster_url": "https://i.imgur.com/BH1N6TA.png",
+          "stream_url": "https://hls.dabangasudan.org/hls/stream.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Entertainment",
+      "items": [
+        {
+          "title": "Fujairah TV (720p)",
+          "code": "FUJA",
+          "poster_url": "https://i.imgur.com/D2tOhbE.png",
+          "stream_url": "https://live.kwikmotion.com/fujairahlive/fujairah.smil/playlist.m3u8"
+        },
+        {
+          "title": "Hya TV (1080p)",
+          "code": "HYA ",
+          "poster_url": "https://i.imgur.com/XjBIi0e.png",
+          "stream_url": "https://freem3u.xyz/api/live/play.m3u8?vid=187"
+        },
+        {
+          "title": "Kurdsat (1080p)",
+          "code": "KURD",
+          "poster_url": "https://i.imgur.com/UAbSwYA.png",
+          "stream_url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8"
+        },
+        {
+          "title": "MBC 4 (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/BcXASJp.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-4/24f134f1cd63db9346439e96b86ca6ed/index.m3u8"
+        },
+        {
+          "title": "MBC Drama (United Arab Emirates) (1080p)",
+          "code": "MBC ",
+          "poster_url": "https://i.imgur.com/g5PWnqp.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8"
+        },
+        {
+          "title": "Ritmu TV",
+          "code": "RITM",
+          "poster_url": "https://play-lh.googleusercontent.com/aO-2614npPjbJny21ljgGDRqfixPUG39uLfXwG-xX6fd2y5sxjp_SR6ty92d9l08yt10",
+          "stream_url": "https://659605a54e9a6.streamlock.net:8443/live/livestream/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Kids;Religious",
+      "items": [
+        {
+          "title": "God Stands Kids Club TV Arabic",
+          "code": "GOD ",
+          "poster_url": "https://i.imgur.com/FxDBbpz.jpeg",
+          "stream_url": "https://online.godstands.tv:5443/WebRTCApp/streams/KidsArabic.m3u8"
+        },
+        {
+          "title": "Koogi TV (1080p)",
+          "code": "KOOG",
+          "poster_url": "https://i.imgur.com/zojMTP9.png",
+          "stream_url": "https://5d658d7e9f562.streamlock.net/koogi.tv/koogi.smil/playlist.m3u8"
+        },
+        {
+          "title": "Sat 7 Kids (1080p)",
+          "code": "SAT ",
+          "poster_url": "https://i.imgur.com/M0ik0i2.png",
+          "stream_url": "https://svs.itworkscdn.net/sat7kidslive/sat7kids.smil/playlist_dvr.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "General;Religious",
+      "items": [
+        {
+          "title": "Holy Quran Radio (1080p)",
+          "code": "HOLY",
+          "poster_url": "https://aloula.faulio.com/storage/mediagallery/14/da/fullhd_823bc2fe722ede75410492d57fd6c201208b4224.png",
+          "stream_url": "https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Culture;Music;Religious",
+      "items": [
+        {
+          "title": "Ishtar TV SD (1080p)",
+          "code": "ISHT",
+          "poster_url": "https://i.imgur.com/qzApokm.png",
+          "stream_url": "https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Comedy",
+      "items": [
+        {
+          "title": "Jordan Comedy (1080p)",
+          "code": "JORD",
+          "poster_url": "https://i.imgur.com/DuwwoO2.png",
+          "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Comedy/playlist.m3u8"
+        },
+        {
+          "title": "Rotana Comedy (1080p) [Geo-blocked]",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/IlT8U6S.png",
+          "stream_url": "https://rotana.hibridcdn.net/rotananet/comedy_net-7Y83PP5adWixDF93/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Cooking",
+      "items": [
+        {
+          "title": "Jordan Kitchen (1080p)",
+          "code": "JORD",
+          "poster_url": "https://i.imgur.com/B45qcQX.png",
+          "stream_url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/cooking/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Documentary;Religious",
+      "items": [
+        {
+          "title": "Karbala Documentary",
+          "code": "KARB",
+          "poster_url": "https://www.karbala-tv.iq/documentary/static/img/logo.png",
+          "stream_url": "https://ktvlive.online/stream/hls/ch3.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Culture",
+      "items": [
+        {
+          "title": "KTV Arabe (1080p)",
+          "code": "KTV ",
+          "poster_url": "https://i.imgur.com/jg3VAxO.png",
+          "stream_url": "https://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "Oman TV Cultural (1080p)",
+          "code": "OMAN",
+          "poster_url": "https://i.imgur.com/b38wNPK.png",
+          "stream_url": "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8"
+        },
+        {
+          "title": "Saudi Thaqafiya TV (1080p)",
+          "code": "SAUD",
+          "poster_url": "https://shahid.mbc.net/mediaObject/55f69983-5b4b-47c7-9c25-06ed5ad860a4?height=auto&width=512&croppingPoint=&version=1&type=jpeg",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-thaqafeyyah/28c0d2a20dbf1dc049ce15d3973f494b/index.m3u8"
+        },
+        {
+          "title": "StoryChannel TV (720p)",
+          "code": "STOR",
+          "poster_url": "https://i.imgur.com/ZBV6xph.png",
+          "stream_url": "https://136044159.r.cdnsun.net/storychannel.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Cooking;Education",
+      "items": [
+        {
+          "title": "Master Chefs Academy TV (720p)",
+          "code": "MAST",
+          "poster_url": "https://platform-iuoamc.uk/storage/tv/branding/mca-tv-official-logo.png",
+          "stream_url": "https://platform-iuoamc.uk/iptv/mca-tv/index.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "General;Sports",
+      "items": [
+        {
+          "title": "Prime (Syria) (1080p)",
+          "code": "PRIM",
+          "poster_url": "https://prime1tv.com/wp-content/uploads/2025/12/7-1.png",
+          "stream_url": "https://cdn.bestream.io/prime/prime.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "Classic",
+      "items": [
+        {
+          "title": "Rotana Classic (540p)",
+          "code": "ROTA",
+          "poster_url": "https://i.imgur.com/pMMUvkt.png",
+          "stream_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8"
+        },
+        {
+          "title": "Thikrayat TV (1080p) [Geo-blocked]",
+          "code": "THIK",
+          "poster_url": "https://i.imgur.com/AKa1X9d.png",
+          "stream_url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-thikrayat/8cfa8fe0c96275735745b89c683b27e3/index.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "General;News",
+      "items": [
+        {
+          "title": "Seraj TV (1080i)",
+          "code": "SERA",
+          "poster_url": "https://i.imgur.com/1d25a9Q.png",
+          "stream_url": "https://43869de4e1a0d641.servers.dvcloud.tv/hls/al_aqsa_channel/6udfi7v8a3eof6nlps6e9ovfrs65c7l7.m3u8"
+        }
+      ]
     }
   ],
   "movie_categories": [
