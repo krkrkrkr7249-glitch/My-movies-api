@@ -1,1 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>KD TV - تطبيق الأفلام والمسلسلات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --card: #1a1d24;
+      --accent: #ff6b2b;
+      --accent-soft: rgba(255, 107, 43, 0.18);
+      --glass: rgba(28, 30, 36, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #ffffff;
+      --muted: #a1a6b3;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 110px;
+      overflow-x: hidden;
+    }
+
+    /* الشريط العلوي */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #9333ea);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* السلايدر الرئيسي Hero */
+    .hero {
+      position: relative;
+      height: 520px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px 16px 24px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg) 6%, rgba(12,13,16,0.45) 55%, rgba(12,13,16,0.65) 100%);
+      z-index: 1;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(35, 36, 42, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #e5e7eb;
+      margin-bottom: 8px;
+    }
+
+    .tag-orange {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-watch {
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 26px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .dots {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    /* الأقسام */
+    .section {
+      padding: 14px 16px 6px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .see-all {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* قائمة أفضل 10 */
+    .row-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .row-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .top10-item {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      flex-shrink: 0;
+      padding-right: 26px;
+      cursor: pointer;
+    }
+
+    .rank-num {
+      position: absolute;
+      right: -2px;
+      bottom: -10px;
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #ff8c42 0%, #ff5714 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      z-index: 3;
+      pointer-events: none;
+      text-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .poster-card {
+      width: 135px;
+      height: 195px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .poster-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+
+    .poster-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 10px;
+      background: linear-gradient(to top, rgba(0,0,0,0.92), transparent);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .year-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(6px);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* الشريط السفلي الزجاجي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 14px;
+      right: 14px;
+      z-index: 50;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-item.active {
+      background: rgba(255,255,255,0.12);
+      color: var(--accent);
+    }
+
+    /* نافذة التفاصيل والمشغل */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #181a20;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 14px;
+      background: #000;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <div class="top-bar">
+    <div class="top-actions">
+      <button class="icon-btn" onclick="alert('قسم الدعم والتواصل')">💬</button>
+      <button class="icon-btn" onclick="searchPrompt()">🔍</button>
+    </div>
+    <div class="brand">
+      <span id="appName">KD TV</span>
+      <span class="brand-badge">KD APP</span>
+    </div>
+  </div>
+
+  <!-- السلايدر الرئيسي -->
+  <div class="hero" id="heroBg" style="background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80');">
+    <div class="hero-card">
+      <div class="hero-meta">
+        <span class="tag-orange" id="heroType">فيلم</span>
+        <span id="heroYear">2023</span>
+        <span>•</span>
+        <span id="heroLang">هندي</span>
+      </div>
+      <div class="hero-title" id="heroTitle">Ajmer 92</div>
+      <div class="hero-buttons">
+        <button class="btn-watch" onclick="playCurrent()">▶ شاهد الآن</button>
+        <button class="btn-circle" onclick="alert('تمت الإضافة إلى قائمتي ✓')">+</button>
+        <button class="btn-circle" onclick="showInfo()">i</button>
+      </div>
+    </div>
+    <div class="dots" id="heroDots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- أفضل 10 أفلام -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">أفضل 10 أفلام</div>
+    </div>
+    <div class="row-scroll" id="top10List"></div>
+  </div>
+
+  <!-- مسلسلات -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">مسلسلات</div>
+      <div class="see-all" onclick="alert('عرض كل المسلسلات')">عرض الكل ›</div>
+    </div>
+    <div class="row-scroll" id="seriesList"></div>
+  </div>
+
+  <!-- الشريط السفلي -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="setTab(this)"><span>🏠</span><span>الرئيسية</span></div>
+    <div class="nav-item" onclick="setTab(this)"><span>📡</span><span>مباشر</span></div>
+    <div class="nav-item" onclick="setTab(this)"><span>🎬</span><span>أفلام</span></div>
+    <div class="nav-item" onclick="setTab(this)"><span>📺</span><span>مسلسلات</span></div>
+    <div class="nav-item" onclick="setTab(this)"><span>👤</span><span>حسابي</span></div>
+  </div>
+
+  <!-- نافذة المشغل / التفاصيل -->
+  <div class="modal" id="modalBox" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="modalTitle">عنوان الفيلم</h3>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <p id="modalDesc" style="color:var(--muted);font-size:14px;margin-top:10px;line-height:1.7;"></p>
+      <div id="playerContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    // رابط الـ API الخاص بك في GitHub
+    const API_URL = "https://raw.githubusercontent.com/krkrkrkr7249-glitch/My-movies-api/main/movies.json";
+
+    // بيانات احتياطية تعمل فوراً حتى لو تعذر الاتصال بالرابط
+    let appData = {
+      app_name: "KD TV",
+      featured: [
+        {
+          id: 1,
+          title: "Ajmer 92",
+          type: "فيلم",
+          year: "2023",
+          language: "هندي",
+          backdrop_url: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80",
+          stream_url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          description: "فيلم درامي يتناول أحداثاً مثيرة ومشوقة."
+        }
+      ],
+      top_10: [
+        { rank: 1, title: "Ajab Gajab Dhamal", year: "2024", poster_url: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=400&q=80", stream_url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+        { rank: 2, title: "Ajmer 92", year: "2023", poster_url: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80", stream_url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+        { rank: 3, title: "The Shadow", year: "2025", poster_url: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80", stream_url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+      ],
+      series: [
+        { title: "Akalla", year: "2025", poster_url: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=400&q=80" },
+        { title: "Night City", year: "2026", poster_url: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=400&q=80" },
+        { title: "Desert Storm", year: "2026", poster_url: "https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=400&q=80" }
+      ]
+    };
+
+    let currentHero = appData.featured[0];
+
+    function renderUI(data) {
+      if (data.app_name) document.getElementById("appName").textContent = data.app_name;
+
+      if (data.featured && data.featured.length > 0) {
+        currentHero = data.featured[0];
+        document.getElementById("heroTitle").textContent = currentHero.title;
+        document.getElementById("heroType").textContent = currentHero.type || "فيلم";
+        document.getElementById("heroYear").textContent = currentHero.year || "2025";
+        document.getElementById("heroLang").textContent = currentHero.language || "عربي";
+        if (currentHero.backdrop_url && !currentHero.backdrop_url.includes("via.placeholder")) {
+          document.getElementById("heroBg").style.backgroundImage = `url('${currentHero.backdrop_url}')`;
+        }
+      }
+
+      const top10El = document.getElementById("top10List");
+      top10El.innerHTML = (data.top_10 || []).map(item => `
+        <div class="top10-item" onclick="openPlayer('${item.title}', '${item.stream_url || ''}')">
+          <div class="rank-num">${item.rank}</div>
+          <div class="poster-card">
+            <img src="${item.poster_url}" alt="${item.title}" onerror="this.style.display='none'">
+            <div class="poster-overlay">${item.title} (${item.year})</div>
+          </div>
+        </div>
+      `).join("");
+
+      const seriesEl = document.getElementById("seriesList");
+      seriesEl.innerHTML = (data.series || []).map(item => `
+        <div class="poster-card" style="flex-shrink:0;" onclick="openPlayer('${item.title}', '${item.stream_url || ''}')">
+          <span class="year-pill">${item.year}</span>
+          <img src="${item.poster_url}" alt="${item.title}" onerror="this.style.display='none'">
+          <div class="poster-overlay">${item.title}</div>
+        </div>
+      `).join("");
+    }
+
+    function playCurrent() {
+      openPlayer(currentHero.title, currentHero.stream_url);
+    }
+
+    function showInfo() {
+      document.getElementById("modalTitle").textContent = currentHero.title;
+      document.getElementById("modalDesc").textContent = currentHero.description || "لا يوجد وصف متاح حالياً.";
+      document.getElementById("playerContainer").innerHTML = "";
+      document.getElementById("modalBox").classList.add("open");
+    }
+
+    function openPlayer(title, url) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = "جاري تشغيل البث المباشر...";
+      document.getElementById("playerContainer").innerHTML = url
+        ? `<video controls autoplay playsinline src="${url}"></video>`
+        : `<p style="margin-top:12px;color:#ff6b2b;">لم يتم إضافة رابط فيديو لهذا العنصر بعد.</p>`;
+      document.getElementById("modalBox").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("playerContainer").innerHTML = "";
+      document.getElementById("modalBox").classList.remove("open");
+    }
+
+    function setTab(el) {
+      document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function searchPrompt() {
+      const q = prompt("ابحث عن فيلم أو مسلسل:");
+      if (q) alert("جاري البحث عن: " + q);
+    }
+
+    // تشغيل الواجهة فوراً ثم محاولة جلب البيانات المحدثة من API
+    renderUI(appData);
+    fetch(API_URL)
+      .then(res => res.json())
+      .then(remoteData => {
+        appData = remoteData;
+        renderUI(appData);
+      })
+      .catch(() => console.log("تم استخدام البيانات الاحتياطية"));
+  </script>
+</body>
+</html>
