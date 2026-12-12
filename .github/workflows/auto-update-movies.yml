@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:
+  push:
+    paths:
+      - 'auto_fetch.py'
+      - '.github/workflows/auto-update-movies.yml'
 
 permissions:
   contents: write
