@@ -30,6 +30,7 @@ jobs:
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/ios
           npx cap add ios
+          sed -i '' "s/platform :ios, '[0-9.]*'/platform :ios, '15.0'/g" ios/App/Podfile
           npx cap sync ios
 
       - name: Build iOS Archive (Unsigned IPA)
