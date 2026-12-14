@@ -4,27 +4,21 @@ import re
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-TMDB_KEY = "169ec5f5f94d37df29bb3803bcad89b2"
-IMG_W500 = "https://image.tmdb.org/t/p/w500"
-IMG_ORIG = "https://image.tmdb.org/t/p/original"
+# 1. مصادر أفلام M3U (أضف هنا أي رابط M3U لأفلام VOD تحصل عليه)
+MOVIE_M3U_SOURCES = [
+    ("Pluto TV أفلام", "https://i.mjh.nz/PlutoTV/us.m3u8"),
+    ("Plex أفلام", "https://i.mjh.nz/Plex/us.m3u8"),
+    ("قنوات أفلام 24/7", "https://iptv-org.github.io/iptv/categories/movies.m3u"),
+    # أضف روابط M3U الخاصة بالأفلام هنا بنفس الصيغة:
+    # ("أفلام حديثة", "https://example.com/movies.m3u"),
+]
 
-GENRE_MAP = {
-    28: "أكشن", 12: "مغامرة", 16: "أنمي وكرتون", 35: "كوميديا", 80: "جريمة",
-    99: "وثائقي", 18: "دراما", 10751: "عائلي", 14: "فانتازيا", 36: "تاريخي",
-    27: "رعب", 10402: "موسيقى", 9648: "غموض", 10749: "رومانسي", 878: "خيال علمي",
-    53: "إثارة", 10752: "حرب", 37: "غربي", 10759: "أكشن ومغامرة", 10765: "خيال علمي وفانتازيا"
-}
-
-M3U_SOURCES = [
+# 2. مصادر البث المباشر M3U
+LIVE_M3U_SOURCES = [
     ("قنوات عربية", "https://iptv-org.github.io/iptv/languages/ara.m3u"),
     ("قنوات السعودية", "https://iptv-org.github.io/iptv/countries/sa.m3u"),
-    ("قنوات الخليج", "https://iptv-org.github.io/iptv/countries/ae.m3u"),
-    ("قنوات مصر", "https://iptv-org.github.io/iptv/countries/eg.m3u"),
     ("قنوات رياضية", "https://iptv-org.github.io/iptv/categories/sports.m3u"),
-    ("قنوات أفلام 24/7", "https://iptv-org.github.io/iptv/categories/movies.m3u"),
-    ("Pluto TV أفلام وترفيه", "https://i.mjh.nz/PlutoTV/us.m3u8"),
     ("Samsung TV Plus", "https://i.mjh.nz/SamsungTVPlus/us.m3u8"),
-    ("قنوات عالمية مختارة", "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"),
 ]
 
 HEADERS = {
@@ -36,41 +30,28 @@ def fetch_text(url, timeout=20):
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
 
-def fetch_tmdb_page(task):
-    kind, base_url, page = task
-    try:
-        raw = fetch_text(f"{base_url}{page}", timeout=15)
-        return kind, page, json.loads(raw).get("results", [])
-    except Exception:
-        return kind, page, []
-
 def is_stream_alive(item):
     url = item.get("stream_url", "")
     if not url or not url.startswith("http"):
         return None
     try:
-        req = urllib.request.Request(
-            url,
-            headers={**HEADERS, "Range": "bytes=0-1024"}
-        )
+        req = urllib.request.Request(url, headers={**HEADERS, "Range": "bytes=0-1024"})
         with urllib.request.urlopen(req, timeout=5) as resp:
-            code = resp.getcode()
-            chunk = resp.read(256)
-            if code in (200, 206, 301, 302) and len(chunk) > 0:
+            if resp.getcode() in (200, 206, 301, 302):
                 return item
     except Exception:
         return None
     return None
 
-def fetch_and_verify_live_channels():
+def parse_m3u_sources(sources_list, item_type="بث مباشر"):
     raw_candidates = []
     seen_urls = set()
 
-    for default_group, m3u_url in M3U_SOURCES:
+    for default_group, m3u_url in sources_list:
         try:
             text = fetch_text(m3u_url, timeout=25)
         except Exception as e:
-            print(f"Skip M3U {default_group}: {e}")
+            print(f"Skip {default_group}: {e}")
             continue
 
         lines = text.splitlines()
@@ -82,19 +63,12 @@ def fetch_and_verify_live_channels():
                 logo_m = re.search(r'tvg-logo="([^"]*)"', line, re.I)
                 group_m = re.search(r'group-title="([^"]*)"', line, re.I)
                 comma_idx = line.rfind(",")
-                title = line[comma_idx + 1:].strip() if comma_idx > -1 else "قناة مباشرة"
+                title = line[comma_idx + 1:].strip() if comma_idx > -1 else "بدون عنوان"
                 raw_grp = group_m.group(1).strip() if (group_m and group_m.group(1).strip()) else ""
-
-                # تمييز قنوات Pluto TV و Samsung TV Plus بوضوح
-                if "Pluto TV" in default_group:
-                    grp = f"Pluto TV • {raw_grp}" if raw_grp else default_group
-                elif "Samsung TV" in default_group:
-                    grp = f"Samsung TV • {raw_grp}" if raw_grp else default_group
-                else:
-                    grp = raw_grp or default_group
+                grp = f"{default_group} • {raw_grp}" if raw_grp and raw_grp.lower() != "undefined" else default_group
 
                 meta = {
-                    "title": title[:60],
+                    "title": title[:65],
                     "poster_url": logo_m.group(1).strip() if logo_m else "",
                     "group": grp
                 }
@@ -103,30 +77,30 @@ def fetch_and_verify_live_channels():
                     seen_urls.add(line)
                     raw_candidates.append({
                         "title": meta["title"],
-                        "code": re.sub(r"[^A-Za-z0-9\u0600-\u06FF]", "", meta["title"])[:4].upper() or "LIVE",
+                        "code": re.sub(r"[^A-Za-z0-9\u0600-\u06FF]", "", meta["title"])[:4].upper() or "M3U",
+                        "type": item_type,
+                        "year": "2026",
+                        "language": "مباشر",
                         "poster_url": meta["poster_url"],
+                        "backdrop_url": meta["poster_url"],
                         "stream_url": line,
                         "_group": meta["group"]
                     })
                 meta = None
 
-    print(f"Checking {len(raw_candidates)} streams for availability...")
-    verified_channels = []
+    verified = []
     groups = {}
-
-    # فحص متوازي سريع (30 اتصالاً) لحذف الروابط المعطلة تلقائياً
     with ThreadPoolExecutor(max_workers=30) as executor:
         futures = [executor.submit(is_stream_alive, ch) for ch in raw_candidates]
         for fut in as_completed(futures):
             res = fut.result()
             if res:
-                grp_name = res.pop("_group", "قنوات متنوعة")
-                verified_channels.append(res)
+                grp_name = res.pop("_group", "متنوع")
+                verified.append(res)
                 groups.setdefault(grp_name, []).append(res)
 
-    live_categories = [{"name": g_name, "items": items} for g_name, items in groups.items()]
-    print(f"Verified working streams: {len(verified_channels)} / {len(raw_candidates)}")
-    return verified_channels, live_categories
+    categories = [{"name": g_name, "items": items} for g_name, items in groups.items()]
+    return verified, categories
 
 def main():
     db = {
@@ -153,6 +127,7 @@ def main():
         "series_categories": []
     }
 
+    # الحفاظ على إعدادات الهوية والتواصل فقط وحذف كل أفلام TMDB القديمة
     if os.path.exists("movies.json"):
         try:
             with open("movies.json", "r", encoding="utf-8") as f:
@@ -165,107 +140,24 @@ def main():
                 ]:
                     if k in existing:
                         db[k] = existing[k]
-        except Exception as e:
-            print("Config load note:", e)
+        except Exception:
+            pass
 
-    sources = [
-        ("trending", f"https://api.themoviedb.org/3/trending/all/day?api_key={TMDB_KEY}&language=ar&page=", 5),
-        ("movie", f"https://api.themoviedb.org/3/movie/popular?api_key={TMDB_KEY}&language=ar&page=", 160),
-        ("movie_top", f"https://api.themoviedb.org/3/movie/top_rated?api_key={TMDB_KEY}&language=ar&page=", 110),
-        ("movie_now", f"https://api.themoviedb.org/3/movie/now_playing?api_key={TMDB_KEY}&language=ar&page=", 25),
-        ("movie_ar", f"https://api.themoviedb.org/3/discover/movie?api_key={TMDB_KEY}&language=ar&with_original_language=ar&sort_by=popularity.desc&page=", 40),
-        ("tv", f"https://api.themoviedb.org/3/tv/popular?api_key={TMDB_KEY}&language=ar&page=", 120),
-        ("tv_top", f"https://api.themoviedb.org/3/tv/top_rated?api_key={TMDB_KEY}&language=ar&page=", 70),
-        ("tv_ar", f"https://api.themoviedb.org/3/discover/tv?api_key={TMDB_KEY}&language=ar&with_original_language=ar&sort_by=popularity.desc&page=", 30),
-    ]
+    # سحب وفحص أفلام M3U فقط
+    movies_list, movie_cats = parse_m3u_sources(MOVIE_M3U_SOURCES, item_type="فيلم")
+    db["movie_categories"] = movie_cats
+    db["featured"] = [m for m in movies_list if m.get("poster_url")][:6]
+    db["top_10"] = [dict(m, rank=i + 1) for i, m in enumerate(movies_list[:10])]
 
-    tasks = []
-    for kind, base_url, pages in sources:
-        for page in range(1, pages + 1):
-            tasks.append((kind, base_url, page))
-
-    results_by_order = {}
-    with ThreadPoolExecutor(max_workers=12) as executor:
-        futures = {executor.submit(fetch_tmdb_page, t): idx for idx, t in enumerate(tasks)}
-        for fut in as_completed(futures):
-            idx = futures[fut]
-            results_by_order[idx] = fut.result()
-
-    seen_movies = set()
-    seen_series = set()
-    movie_cats_map = {}
-    series_cats_map = {}
-    series_list = []
-    new_featured = []
-    new_top10 = []
-
-    for idx in range(len(tasks)):
-        kind, _, items = results_by_order.get(idx, ("", 0, []))
-        for r in items:
-            tmdb_id = r.get("id")
-            if not tmdb_id or not r.get("poster_path"):
-                continue
-
-            is_tv = (r.get("media_type") == "tv") or kind.startswith("tv")
-            title = (r.get("title") or r.get("name") or r.get("original_title") or r.get("original_name") or "").strip()
-            if not title:
-                continue
-
-            year = (r.get("release_date") or r.get("first_air_date") or "2026")[:4]
-            g_ids = r.get("genre_ids") or [18]
-            genre_name = GENRE_MAP.get(g_ids[0], "مسلسلات متنوعة" if is_tv else "أفلام متنوعة")
-            desc = (r.get("overview") or "").strip()
-            if len(desc) > 220:
-                desc = desc[:217] + "..."
-
-            item = {
-                "tmdb_id": tmdb_id,
-                "title": title,
-                "year": year,
-                "language": "عربي" if r.get("original_language") == "ar" else "مترجم",
-                "type": "مسلسل" if is_tv else "فيلم",
-                "rating": str(round(r.get("vote_average", 8.0), 1)),
-                "description": desc,
-                "poster_url": f"{IMG_W500}{r['poster_path']}",
-                "backdrop_url": f"{IMG_ORIG}{r['backdrop_path']}" if r.get("backdrop_path") else f"{IMG_W500}{r['poster_path']}",
-                "stream_url": ""
-            }
-
-            if is_tv:
-                if tmdb_id in seen_series:
-                    continue
-                seen_series.add(tmdb_id)
-                series_list.append(item)
-                series_cats_map.setdefault(genre_name, []).append(item)
-            else:
-                if tmdb_id in seen_movies:
-                    continue
-                seen_movies.add(tmdb_id)
-                movie_cats_map.setdefault(genre_name, []).append(item)
-
-                if len(new_top10) < 10:
-                    top_item = dict(item)
-                    top_item["rank"] = len(new_top10) + 1
-                    new_top10.append(top_item)
-
-                if len(new_featured) < 6 and r.get("backdrop_path"):
-                    new_featured.append(item)
-
-    db["featured"] = new_featured
-    db["top_10"] = new_top10
-    db["series"] = series_list
-    db["movie_categories"] = [{"name": k, "items": v} for k, v in movie_cats_map.items()]
-    db["series_categories"] = [{"name": k, "items": v} for k, v in series_cats_map.items()]
-
-    # سحب القنوات المباشرة + Pluto TV + Samsung TV Plus مع فحص صلاحية كل رابط
-    live_ch, live_cats = fetch_and_verify_live_channels()
-    db["live_channels"] = live_ch
+    # سحب وفحص القنوات المباشرة فقط
+    live_list, live_cats = parse_m3u_sources(LIVE_M3U_SOURCES, item_type="بث مباشر")
+    db["live_channels"] = live_list
     db["live_categories"] = live_cats
 
     with open("movies.json", "w", encoding="utf-8") as f:
         json.dump(db, f, ensure_ascii=False, separators=(",", ":"))
 
-    print(f"Completed! Movies: {len(seen_movies)}, Series: {len(seen_series)}, Working Live: {len(live_ch)}")
+    print(f"Done! M3U Movies: {len(movies_list)}, Live Channels: {len(live_list)}")
 
 if __name__ == "__main__":
     main()
