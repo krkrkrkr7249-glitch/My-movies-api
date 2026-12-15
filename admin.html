@@ -2,330 +2,649 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>لوحة تحكم ServTV - إدارة الأكواد</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>لوحة تحكم متجر سيرف - ServTV Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080a0f;
-      --surface: #121622;
-      --surface-2: #1a2030;
-      --accent: #10b981;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.11);
+      --bg: #040907;
+      --surface: #0a1510;
+      --card: #102019;
+      --card-2: #172e24;
+      --primary: #059669;
+      --primary-dark: #064e3b;
+      --gold: #e5b94c;
+      --border: rgba(255, 255, 255, 0.1);
       --text: #f8fafc;
       --muted: #94a3b8;
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 18px 16px 60px; max-width: 760px; margin: 0 auto; }
-    h1 { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
-    .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 18px; margin-bottom: 16px;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: radial-gradient(circle at 80% 0%, rgba(6, 95, 70, 0.28), transparent 45%), var(--bg);
+      color: var(--text);
+      padding: calc(var(--safe-top) + 14px) 14px calc(var(--safe-bottom) + 90px);
+      max-width: 620px;
+      margin: 0 auto;
     }
-    .card-title { font-size: 16px; font-weight: 900; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-    label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
-    input {
-      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 13px; padding: 11px 13px;
-      font-size: 13px; margin-bottom: 12px; outline: none;
-    }
-    input:focus { border-color: var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn {
-      width: 100%; border: none; border-radius: 14px; padding: 12px;
-      font-size: 14px; font-weight: 900; cursor: pointer;
-    }
-    .btn-primary { background: #ffffff; color: #061018; }
-    .btn-accent { background: var(--accent); color: #041014; }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { width: auto; padding: 6px 12px; font-size: 12px; border-radius: 10px; }
-    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-    .code-row {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 15px; padding: 12px 14px; margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
-    .code-badge {
-      background: rgba(16, 185, 129, 0.16); color: #34d399;
-      padding: 3px 10px; border-radius: 8px; font-weight: 900; font-size: 13px; letter-spacing: 1px; direction: ltr;
-    }
-    .code-meta { font-size: 11px; color: var(--muted); margin-top: 4px; direction: ltr; text-align: right; }
+
     .toast {
-      position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-20px);
-      background: #181c28; color: #fff; border: 1px solid var(--border);
-      padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
-      opacity: 0; pointer-events: none; transition: 0.25s; z-index: 999;
+      position: fixed; top: calc(var(--safe-top) + 12px); left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: #064e3b; color: #fff; border: 1px solid #10b981;
+      padding: 10px 20px; border-radius: 14px; font-size: 13px; font-weight: 800;
+      z-index: 999; opacity: 0; pointer-events: none; transition: 0.25s ease;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.6); white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* الهيدر */
+    .admin-header {
+      background: linear-gradient(145deg, var(--surface), var(--card));
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 22px; padding: 16px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .header-brand { display: flex; align-items: center; gap: 12px; }
+    .header-logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      border: 1px solid rgba(229, 185, 76, 0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 16px; overflow: hidden; flex-shrink: 0;
+    }
+    .header-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .header-brand h1 { font-size: 18px; font-weight: 900; }
+    .header-brand span { font-size: 11px; color: var(--gold); font-weight: 800; }
+
+    /* الإحصائيات */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 10px; text-align: center;
+    }
+    .stat-num { font-size: 20px; font-weight: 900; color: #34d399; }
+    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    /* البطاقات والحقول */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; margin-bottom: 14px;
+    }
+    .panel-title {
+      font-size: 15px; font-weight: 900; color: var(--gold);
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+
+    label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); border-radius: 12px; padding: 11px 13px;
+      font-size: 13px; margin-bottom: 11px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+
+    /* التبويبات */
+    .tabs-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--surface); padding: 6px; border-radius: 16px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted);
+      padding: 10px 6px; border-radius: 11px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+    }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    /* الأزرار */
+    .btn-emerald {
+      width: 100%; background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+      padding: 13px; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .btn-outline {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 11px; padding: 9px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .btn-gold {
+      background: rgba(229, 185, 76, 0.16); color: var(--gold);
+      border: 1px solid rgba(229, 185, 76, 0.35); border-radius: 11px;
+      padding: 9px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    /* بطاقات الأكواد */
+    .code-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 13px; margin-bottom: 9px;
+    }
+    .code-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .code-pill {
+      background: rgba(16, 185, 129, 0.16); color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 10px; border-radius: 8px; font-size: 13px; font-weight: 900; letter-spacing: 1px;
+    }
+    .code-meta { font-size: 11px; color: var(--muted); line-height: 1.6; word-break: break-all; }
+    .code-actions { display: flex; gap: 6px; margin-top: 9px; }
+
+    /* رفع الشعار */
+    .logo-upload-box {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--card); border: 1px dashed rgba(16, 185, 129, 0.4);
+      border-radius: 16px; padding: 12px; margin-bottom: 12px;
+    }
+    .logo-preview {
+      width: 58px; height: 58px; border-radius: 15px;
+      background: var(--primary-dark); display: flex; align-items: center; justify-content: center;
+      font-weight: 900; overflow: hidden; flex-shrink: 0; border: 1px solid var(--gold);
+    }
+    .logo-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* زر الحفظ العائم السفلي */
+    .save-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(4, 9, 7, 0.94); backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 12px 14px calc(var(--safe-bottom) + 10px);
+    }
+    .save-dock-inner { max-width: 620px; margin: 0 auto; }
   </style>
 </head>
 <body>
 
   <div class="toast" id="toast"></div>
 
-  <h1>لوحة تحكم ServTV</h1>
-  <p class="sub">إدارة أكواد التفعيل (VIP) وربط سيرفرات Xtream وإعدادات التطبيق</p>
-
-  <!-- الاتصال بـ GitHub -->
-  <div class="card">
-    <div class="card-title">
-      <span>1. الربط مع مستودع GitHub</span>
-      <button class="btn btn-ghost btn-sm" onclick="loadFromGitHub()">جلب البيانات</button>
+  <!-- رأس اللوحة -->
+  <div class="admin-header">
+    <div class="header-brand">
+      <div class="header-logo" id="hdrLogo">ST</div>
+      <div>
+        <h1 id="hdrTitle">لوحة تحكم متجر سيرف</h1>
+        <span id="connStatus">متصل بـ GitHub</span>
+      </div>
     </div>
-    <label>GitHub Personal Access Token (يُحفظ في جهازك فقط)</label>
-    <input id="ghToken" type="password" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" oninput="localStorage.setItem('servtv_gh_token', this.value)" />
-    <div id="syncStatus" style="font-size:12px;color:var(--muted);">الحالة: جاهز</div>
+    <button class="btn-gold" onclick="fetchFromGitHub(true)">تحديث البيانات</button>
   </div>
 
-  <!-- إنشاء كود جديد وربطه بـ Xtream -->
-  <div class="card">
-    <div class="card-title">
-      <span>2. إنشاء كود تفعيل جديد (VIP)</span>
-      <button class="btn btn-ghost btn-sm" onclick="generateRandomCode()">توليد كود عشوائي</button>
+  <!-- الإحصائيات -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num" id="statCodes">0</div>
+      <div class="stat-lbl">الأكواد المفعّلة</div>
     </div>
-    <div class="grid-2">
-      <div>
-        <label>كود التفعيل</label>
-        <input id="newCode" dir="ltr" placeholder="SERV-1001" style="font-weight:900;text-transform:uppercase;" />
-      </div>
-      <div>
-        <label>اسم العميل / ملاحظة (اختياري)</label>
-        <input id="newNote" placeholder="مثلاً: اشتراك سنة - أحمد" />
-      </div>
+    <div class="stat-box">
+      <div class="stat-num" id="statPlans">4</div>
+      <div class="stat-lbl">باقات الأسعار</div>
     </div>
-    <label>رابط سيرفر Xtream (Host URL من لوحة الموزع)</label>
-    <input id="newXtUrl" dir="ltr" placeholder="http://example-server.com:8080" />
-    <div class="grid-2">
-      <div>
-        <label>Xtream Username</label>
-        <input id="newXtUser" dir="ltr" placeholder="username" />
-      </div>
-      <div>
-        <label>Xtream Password</label>
-        <input id="newXtPass" dir="ltr" placeholder="password" />
-      </div>
-    </div>
-    <button class="btn btn-accent" onclick="addNewCode()">إضافة الكود للقائمة</button>
-  </div>
-
-  <!-- قائمة الأكواد الفعالة -->
-  <div class="card">
-    <div class="card-title">
-      <span>الأكواد المفعّلة حالياً (<span id="codesCount">0</span>)</span>
-    </div>
-    <div id="codesList">
-      <p style="font-size:13px;color:var(--muted);text-align:center;">لا توجد أكواد بعد.</p>
+    <div class="stat-box">
+      <div class="stat-num" style="color:var(--gold);" id="statState">VIP</div>
+      <div class="stat-lbl">حالة المتجر</div>
     </div>
   </div>
 
-  <!-- إعدادات الهوية والتواصل -->
-  <div class="card">
-    <div class="card-title"><span>3. الهوية وبيانات التواصل</span></div>
-    <div class="grid-2">
-      <div>
-        <label>اسم التطبيق</label>
-        <input id="appName" placeholder="ServTV" />
-      </div>
-      <div>
-        <label>الشارة (Badge)</label>
-        <input id="appBadge" placeholder="SERV TV" />
-      </div>
+  <!-- التوكن -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>1. مفتاح الربط السحابي (GitHub Token)</span>
+      <button class="btn-outline" style="padding:4px 10px;font-size:11px;" onclick="toggleTokenVis()">إظهار / إخفاء</button>
     </div>
-    <label>رابط الشعار (Logo URL)</label>
-    <input id="logoUrl" dir="ltr" placeholder="https://..." />
-    <div class="grid-2">
-      <div>
-        <label>رقم الواتساب (لطلب الأكواد)</label>
-        <input id="waNum" dir="ltr" placeholder="05xxxxxxxx" />
-      </div>
-      <div>
-        <label>يوزر التليجرام (بدون @)</label>
-        <input id="tgUser" dir="ltr" placeholder="username" />
-      </div>
+    <div style="display:flex;gap:8px;">
+      <input id="ghToken" type="password" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" style="margin-bottom:0;" oninput="saveTokenLocal()" />
+      <button class="btn-emerald" style="width:auto;padding:0 18px;white-space:nowrap;" onclick="fetchFromGitHub(true)">جلب</button>
     </div>
-    <label>قناة التليجرام (بدون @)</label>
-    <input id="tgChan" dir="ltr" placeholder="channel_name" />
-    <label>شريط التنبيه العلوي المتحرك (اختياري)</label>
-    <input id="topNotice" placeholder="مرحباً بكم في ServTV..." />
   </div>
 
-  <!-- زر الحفظ والنشر -->
-  <button class="btn btn-primary" style="padding:15px;font-size:16px;" onclick="publishToGitHub()">
-    حفظ ونشر التعديلات على التطبيق
-  </button>
+  <!-- شريط التبويبات -->
+  <div class="tabs-bar">
+    <button class="tab-btn active" onclick="switchAdminTab('codes', this)">الأكواد والعملاء</button>
+    <button class="tab-btn" onclick="switchAdminTab('brand', this)">صورة التطبيق والمتجر</button>
+    <button class="tab-btn" onclick="switchAdminTab('plans', this)">الأسعار والتواصل</button>
+  </div>
+
+  <!-- التبويب 1: الأكواد والعملاء -->
+  <div id="tab-codes" class="tab-section active">
+    <div class="panel">
+      <div class="panel-title">
+        <span>إنشاء كود تفعيل جديد</span>
+        <button class="btn-gold" style="padding:4px 10px;font-size:11px;" onclick="generateRandomCode()">توليد كود عشوائي</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>كود التفعيل</label>
+          <input id="newCode" dir="ltr" placeholder="SERV-1001" style="text-transform:uppercase;font-weight:900;" />
+        </div>
+        <div>
+          <label>اسم العميل + الباقة</label>
+          <input id="newNote" placeholder="أحمد - شهر 10 ريال" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>مدة الاشتراك</label>
+          <select id="newDuration">
+            <option value="30">شهر واحد (10 ريال)</option>
+            <option value="90">3 شهور (25 ريال)</option>
+            <option value="180">6 شهور (40 ريال)</option>
+            <option value="450">سنة + 3 شهور زيادة (65 ريال)</option>
+          </select>
+        </div>
+        <div>
+          <label>رابط سيرفر برق (Host URL)</label>
+          <input id="newHost" dir="ltr" value="http://otv41.store:80" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Xtream Username</label>
+          <input id="newUser" dir="ltr" placeholder="اسم المستخدم من برق" />
+        </div>
+        <div>
+          <label>Xtream Password</label>
+          <input id="newPass" dir="ltr" placeholder="كلمة المرور من برق" />
+        </div>
+      </div>
+
+      <button class="btn-emerald" onclick="addNewCode()">+ إضافة الكود للقائمة</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>الأكواد المفعّلة حالياً (<span id="codesCountLbl">0</span>)</span>
+      </div>
+      <input id="searchCodesIn" placeholder="ابحث باسم العميل أو الكود..." oninput="renderCodesList()" />
+      <div id="codesListWrap"></div>
+    </div>
+  </div>
+
+  <!-- التبويب 2: صورة التطبيق والمتجر -->
+  <div id="tab-brand" class="tab-section">
+    <div class="panel">
+      <div class="panel-title"><span>هوية وصورة التطبيق والمتجر</span></div>
+
+      <div class="logo-upload-box">
+        <div class="logo-preview" id="brandPreviewBox">ST</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:900;margin-bottom:4px;">شعار التطبيق وأيقونة المتجر</div>
+          <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">ارفع صورة من ألبوم الآيفون أو الصق رابط صورة مباشر:</p>
+          <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
+          <div style="display:flex;gap:6px;">
+            <button class="btn-emerald" style="padding:8px 12px;font-size:12px;" onclick="document.getElementById('logoFileInput').click()">اختيار صورة من الجوال</button>
+            <button class="btn-outline" style="padding:8px 10px;font-size:11px;color:#f87171;" onclick="clearLogoImg()">حذف</button>
+          </div>
+        </div>
+      </div>
+
+      <label>رابط الشعار (Logo URL - يتعبأ تلقائياً عند رفع صورة)</label>
+      <input id="brandLogoUrl" dir="ltr" placeholder="https://example.com/logo.png" oninput="syncBrandFields()" />
+
+      <div class="grid-2">
+        <div>
+          <label>اسم التطبيق</label>
+          <input id="brandAppName" placeholder="ServTV" oninput="syncBrandFields()" />
+        </div>
+        <div>
+          <label>اسم المتجر (الشارة)</label>
+          <input id="brandStoreBadge" placeholder="متجر سيرف" oninput="syncBrandFields()" />
+        </div>
+      </div>
+
+      <label>شريط العروض والإعلانات في الرئيسية (اختياري)</label>
+      <input id="brandNotice" placeholder="مثال: اشترك سنة واحصل على 3 شهور مجاناً بـ 65 ريال فقط!" oninput="syncBrandFields()" />
+    </div>
+  </div>
+
+  <!-- التبويب 3: الأسعار والتواصل -->
+  <div id="tab-plans" class="tab-section">
+    <div class="panel">
+      <div class="panel-title"><span>تعديل باقات الأسعار للعملاء</span></div>
+      <div id="plansEditorWrap"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>بيانات التواصل لطلب الأكواد</span></div>
+      <label>رقم الواتساب (مع رمز الدولة مثل 9665XXXXXXXX)</label>
+      <input id="contactWa" dir="ltr" placeholder="966500000000" oninput="syncContactFields()" />
+
+      <label>يوزر التليجرام (بدون @)</label>
+      <input id="contactTgUser" dir="ltr" placeholder="ServStore" oninput="syncContactFields()" />
+
+      <label>رابط أو يوزر قناة التليجرام</label>
+      <input id="contactTgChan" dir="ltr" placeholder="ServTV_Channel" oninput="syncContactFields()" />
+    </div>
+  </div>
+
+  <!-- شريط الحفظ السفلي -->
+  <div class="save-dock">
+    <div class="save-dock-inner">
+      <button class="btn-emerald" id="publishBtn" onclick="saveToGitHub()">حفظ ونشر التعديلات على التطبيق</button>
+    </div>
+  </div>
 
   <script>
     const REPO_OWNER = "krkrkrkr7249-glitch";
     const REPO_NAME = "My-movies-api";
     const FILE_PATH = "movies.json";
-    const API_ENDPOINT = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
+    const RAW_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${FILE_PATH}`;
 
-    let currentData = {};
+    const DEFAULT_PLANS = [
+      { title: "اشتراك شهر", price: "10 ريال", note: "تجربة", featured: false },
+      { title: "اشتراك 3 شهور", price: "25 ريال", note: "الأكثر طلباً", featured: false },
+      { title: "اشتراك 6 شهور", price: "40 ريال", note: "توفير", featured: false },
+      { title: "سنة + 3 شهور زيادة", price: "65 ريال", note: "15 شهر VIP", featured: true }
+    ];
+
+    let appData = {
+      app_name: "ServTV",
+      app_badge: "متجر سيرف",
+      logo_url: "",
+      site_icon_url: "",
+      whatsapp_number: "",
+      telegram_user: "",
+      telegram_channel: "",
+      top_notice: "",
+      pricing_plans: JSON.parse(JSON.stringify(DEFAULT_PLANS)),
+      activation_codes: []
+    };
+
     let currentSha = null;
-
-    document.getElementById("ghToken").value = localStorage.getItem("servtv_gh_token") || "";
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2500);
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function switchAdminTab(tabName, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+    }
+
+    function saveTokenLocal() {
+      localStorage.setItem("serv_gh_token", document.getElementById("ghToken").value.trim());
+    }
+
+    function toggleTokenVis() {
+      const inp = document.getElementById("ghToken");
+      inp.type = inp.type === "password" ? "text" : "password";
     }
 
     function generateRandomCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let res = "SERV-";
-      for (let i = 0; i < 6; i++) res += chars[Math.floor(Math.random() * chars.length)];
-      document.getElementById("newCode").value = res;
+      const num = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById("newCode").value = `SERV-${num}`;
     }
 
-    function decodeBase64Unicode(str) {
-      return decodeURIComponent(escape(atob(str.replace(/\n/g, ""))));
+    /* ضغط الصورة المرفوعة من الآيفون لتكون خفيفة جداً وسريعة التحميل */
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const size = 160;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, size, size);
+          const compressed = canvas.toDataURL("image/webp", 0.82);
+          document.getElementById("brandLogoUrl").value = compressed;
+          appData.logo_url = compressed;
+          appData.site_icon_url = compressed;
+          updateBrandPreviews();
+          showToast("تم تجهيز الشعار بنجاح، اضغط حفظ بالأسفل لنشره");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
-    function encodeBase64Unicode(str) {
-      return btoa(unescape(encodeURIComponent(str)));
+    function clearLogoImg() {
+      document.getElementById("brandLogoUrl").value = "";
+      appData.logo_url = "";
+      appData.site_icon_url = "";
+      updateBrandPreviews();
+      showToast("تم حذف الشعار");
     }
 
-    async function loadFromGitHub() {
-      const token = document.getElementById("ghToken").value.trim();
-      const status = document.getElementById("syncStatus");
-      status.textContent = "جاري جلب البيانات...";
+    function updateBrandPreviews() {
+      const name = appData.app_name || "ServTV";
+      const fallback = name.slice(0, 2).toUpperCase();
+      const logo = appData.logo_url || "";
+      const html = logo ? `<img src="${logo}" alt="">` : fallback;
+      document.getElementById("hdrLogo").innerHTML = html;
+      document.getElementById("brandPreviewBox").innerHTML = html;
+      document.getElementById("hdrTitle").textContent = `${name} - ${appData.app_badge || "متجر سيرف"}`;
+    }
 
-      try {
-        const headers = { "Accept": "application/vnd.github.v3+json" };
-        if (token) headers["Authorization"] = `token ${token}`;
+    function syncBrandFields() {
+      appData.app_name = document.getElementById("brandAppName").value.trim() || "ServTV";
+      appData.app_badge = document.getElementById("brandStoreBadge").value.trim() || "متجر سيرف";
+      appData.logo_url = document.getElementById("brandLogoUrl").value.trim();
+      appData.site_icon_url = appData.logo_url;
+      appData.top_notice = document.getElementById("brandNotice").value.trim();
+      updateBrandPreviews();
+    }
 
-        const res = await fetch(`${API_ENDPOINT}?t=${Date.now()}`, { headers });
-        if (!res.ok) throw new Error("فشل الجلب");
-        const json = await res.json();
-        currentSha = json.sha;
+    function syncContactFields() {
+      appData.whatsapp_number = document.getElementById("contactWa").value.trim();
+      appData.telegram_user = document.getElementById("contactTgUser").value.trim();
+      appData.telegram_channel = document.getElementById("contactTgChan").value.trim();
+    }
 
-        if (json.content) {
-          currentData = JSON.parse(decodeBase64Unicode(json.content));
-        } else {
-          // للملفات الكبيرة أكثر من 1MB نجلبها من raw
-          const rawRes = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${FILE_PATH}?t=${Date.now()}`);
-          currentData = await rawRes.json();
-        }
-
-        fillForm();
-        status.textContent = "تم جلب البيانات بنجاح";
-        showToast("تم تحميل إعدادات التطبيق");
-      } catch (e) {
-        status.textContent = "تعذر الجلب، تأكد من التوكن أو الاتصال";
-        showToast("خطأ في جلب الملف");
+    function renderPlansEditor() {
+      if (!Array.isArray(appData.pricing_plans) || !appData.pricing_plans.length) {
+        appData.pricing_plans = JSON.parse(JSON.stringify(DEFAULT_PLANS));
       }
-    }
-
-    function fillForm() {
-      document.getElementById("appName").value = currentData.app_name || "ServTV";
-      document.getElementById("appBadge").value = currentData.app_badge || "SERV TV";
-      document.getElementById("logoUrl").value = currentData.logo_url || "";
-      document.getElementById("waNum").value = currentData.whatsapp_number || "";
-      document.getElementById("tgUser").value = currentData.telegram_user || "";
-      document.getElementById("tgChan").value = currentData.telegram_channel || "";
-      document.getElementById("topNotice").value = currentData.top_notice || "";
-      renderCodes();
-    }
-
-    function renderCodes() {
-      const list = currentData.activation_codes || [];
-      document.getElementById("codesCount").textContent = list.length;
-      const box = document.getElementById("codesList");
-      if (!list.length) {
-        box.innerHTML = `<p style="font-size:13px;color:var(--muted);text-align:center;">لا توجد أكواد بعد.</p>`;
-        return;
-      }
-      box.innerHTML = list.map((c, idx) => `
-        <div class="code-row">
-          <div>
-            <span class="code-badge">${c.code}</span>
-            ${c.note ? `<span style="font-size:12px;margin-right:8px;font-weight:700;">${c.note}</span>` : ""}
-            <div class="code-meta">${c.xtream_url ? `${c.xtream_url} | ${c.xtream_user}` : "كود بدون ربط Xtream"}</div>
+      document.getElementById("plansEditorWrap").innerHTML = appData.pricing_plans.map((p, idx) => `
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px;margin-bottom:8px;">
+          <div class="grid-2">
+            <div>
+              <label>اسم الباقة ${idx + 1}</label>
+              <input value="${p.title}" oninput="appData.pricing_plans[${idx}].title=this.value" style="margin-bottom:6px;" />
+            </div>
+            <div>
+              <label>السعر</label>
+              <input value="${p.price}" oninput="appData.pricing_plans[${idx}].price=this.value" style="margin-bottom:6px;" />
+            </div>
           </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-ghost btn-sm" onclick="copyCode('${c.code}')">نسخ</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteCode(${idx})">حذف</button>
-          </div>
+          <label>شارة صغيرة (اختياري)</label>
+          <input value="${p.note || ""}" oninput="appData.pricing_plans[${idx}].note=this.value" style="margin-bottom:0;" />
         </div>
       `).join("");
     }
 
     function addNewCode() {
-      const code = document.getElementById("newCode").value.trim().toUpperCase();
-      const note = document.getElementById("newNote").value.trim();
-      const xtream_url = document.getElementById("newXtUrl").value.trim();
-      const xtream_user = document.getElementById("newXtUser").value.trim();
-      const xtream_pass = document.getElementById("newXtPass").value.trim();
+      const code = (document.getElementById("newCode").value || "").trim().toUpperCase();
+      const note = (document.getElementById("newNote").value || "").trim();
+      const days = Number(document.getElementById("newDuration").value || 30);
+      const url = (document.getElementById("newHost").value || "").trim();
+      const user = (document.getElementById("newUser").value || "").trim();
+      const pass = (document.getElementById("newPass").value || "").trim();
 
-      if (!code) return showToast("اكتب الكود أو اضغط توليد كود عشوائي");
-      if (!currentData.activation_codes) currentData.activation_codes = [];
-
-      if (currentData.activation_codes.some(c => c.code.toUpperCase() === code)) {
-        return showToast("هذا الكود موجود مسبقاً");
+      if (!code || !url || !user || !pass) {
+        return showToast("أدخل الكود وبيانات السيرفر الثلاث كاملة");
       }
 
-      currentData.activation_codes.unshift({ code, note, xtream_url, xtream_user, xtream_pass });
+      localStorage.setItem("serv_last_host", url);
+
+      const expDate = new Date();
+      expDate.setDate(expDate.getDate() + days);
+      const expiresAt = expDate.toISOString().slice(0, 10);
+
+      appData.activation_codes = appData.activation_codes || [];
+      appData.activation_codes.unshift({
+        code,
+        note: note || "عميل VIP",
+        expires_at: expiresAt,
+        xtream_url: url,
+        xtream_user: user,
+        xtream_pass: pass
+      });
+
       document.getElementById("newCode").value = "";
       document.getElementById("newNote").value = "";
-      document.getElementById("newXtUser").value = "";
-      document.getElementById("newXtPass").value = "";
-      renderCodes();
-      showToast("تمت الإضافة — اضغط حفظ ونشر بالأسفل");
+      document.getElementById("newUser").value = "";
+      document.getElementById("newPass").value = "";
+      generateRandomCode();
+      renderCodesList();
+      showToast("تمت إضافة الكود — اضغط حفظ ونشر بالأسفل");
     }
 
     function deleteCode(idx) {
-      currentData.activation_codes.splice(idx, 1);
-      renderCodes();
-      showToast("تم الحذف — اضغط حفظ ونشر لتأكيد التغيير");
+      appData.activation_codes.splice(idx, 1);
+      renderCodesList();
+      showToast("تم حذف الكود — اضغط حفظ بالأسفل لتأكيد الحذف");
     }
 
-    function copyCode(code) {
-      navigator.clipboard?.writeText(code);
-      showToast(`تم نسخ الكود: ${code}`);
-    }
-
-    async function publishToGitHub() {
-      const token = document.getElementById("ghToken").value.trim();
-      if (!token) return showToast("أدخل GitHub Token أولاً");
-
-      currentData.activation_enabled = true;
-      currentData.app_name = document.getElementById("appName").value.trim() || "ServTV";
-      currentData.app_badge = document.getElementById("appBadge").value.trim() || "SERV TV";
-      currentData.logo_url = document.getElementById("logoUrl").value.trim();
-      currentData.whatsapp_number = document.getElementById("waNum").value.trim();
-      currentData.telegram_user = document.getElementById("tgUser").value.trim();
-      currentData.telegram_channel = document.getElementById("tgChan").value.trim();
-      currentData.top_notice = document.getElementById("topNotice").value.trim();
-
-      showToast("جاري الحفظ والنشر...");
-      try {
-        const res = await fetch(API_ENDPOINT, {
-          method: "PUT",
-          headers: {
-            "Authorization": `token ${token}`,
-            "Accept": "application/vnd.github.v3+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            message: "Update VIP codes and settings from Admin Panel",
-            content: encodeBase64Unicode(JSON.stringify(currentData)),
-            sha: currentSha
-          })
-        });
-        if (!res.ok) throw new Error("فشل الحفظ");
-        const out = await res.json();
-        currentSha = out.content.sha;
-        showToast("تم الحفظ والنشر بنجاح");
-      } catch (e) {
-        showToast("فشل النشر: تأكد من صلاحية التوكن وجلب البيانات أولاً");
+    function copyClientMsg(idx) {
+      const c = appData.activation_codes[idx];
+      if (!c) return;
+      const appLink = `https://${REPO_OWNER}.github.io/${REPO_NAME}/`;
+      const msg = `شكراً لاشتراكك في ${appData.app_badge || "متجر سيرف"} ✨\n\n🔑 كود التفعيل: ${c.code}\n📅 صالح حتى: ${c.expires_at || "حسب الباقة"}\n📲 رابط التطبيق: ${appLink}\n\nمشاهدة ممتعة!`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => showToast("تم نسخ رسالة التسليم الجاهزة للعميل"));
       }
     }
 
-    loadFromGitHub();
+    function renderCodesList() {
+      const q = (document.getElementById("searchCodesIn").value || "").trim().toLowerCase();
+      const list = appData.activation_codes || [];
+      document.getElementById("statCodes").textContent = list.length;
+      document.getElementById("codesCountLbl").textContent = list.length;
+
+      const filtered = list.map((c, i) => ({ ...c, _idx: i }))
+        .filter(c => (c.code || "").toLowerCase().includes(q) || (c.note || "").toLowerCase().includes(q));
+
+      document.getElementById("codesListWrap").innerHTML = filtered.length
+        ? filtered.map(c => `
+          <div class="code-card">
+            <div class="code-top">
+              <span class="code-pill">${c.code}</span>
+              <span style="font-size:12px;font-weight:800;color:var(--gold);">${c.note || ""}</span>
+            </div>
+            <div class="code-meta">
+              الانتهاء: ${c.expires_at || "غير محدد"} | اليوزر: ${c.xtream_user || "-"}
+            </div>
+            <div class="code-actions">
+              <button class="btn-emerald" style="padding:7px 10px;font-size:11px;" onclick="copyClientMsg(${c._idx})">نسخ رسالة التسليم</button>
+              <button class="btn-outline" style="padding:7px 10px;font-size:11px;color:#f87171;" onclick="deleteCode(${c._idx})">حذف</button>
+            </div>
+          </div>
+        `).join("")
+        : `<p style="color:var(--muted);font-size:12px;text-align:center;padding:12px;">لا توجد أكواد مطابقة.</p>`;
+    }
+
+    function populateAllFields() {
+      document.getElementById("brandAppName").value = appData.app_name || "ServTV";
+      document.getElementById("brandStoreBadge").value = appData.app_badge || "متجر سيرف";
+      document.getElementById("brandLogoUrl").value = appData.logo_url || "";
+      document.getElementById("brandNotice").value = appData.top_notice || "";
+
+      document.getElementById("contactWa").value = appData.whatsapp_number || "";
+      document.getElementById("contactTgUser").value = appData.telegram_user || "";
+      document.getElementById("contactTgChan").value = appData.telegram_channel || "";
+
+      updateBrandPreviews();
+      renderPlansEditor();
+      renderCodesList();
+    }
+
+    async function fetchFromGitHub(notify = false) {
+      const token = document.getElementById("ghToken").value.trim();
+      try {
+        if (token) {
+          const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}?t=${Date.now()}`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.v3+json" }
+          });
+          if (!res.ok) throw new Error("Token or repo error");
+          const json = await res.json();
+          currentSha = json.sha;
+          const decoded = decodeURIComponent(escape(atob(json.content.replace(/\s/g, ""))));
+          appData = { ...appData, ...JSON.parse(decoded) };
+          document.getElementById("connStatus").textContent = "متصل وجاهز للنشر ✓";
+        } else {
+          const r = await fetch(`${RAW_URL}?t=${Date.now()}`);
+          if (r.ok) appData = { ...appData, ...(await r.json()) };
+        }
+        populateAllFields();
+        if (notify) showToast("تم جلب أحدث البيانات بنجاح");
+      } catch {
+        if (notify) showToast("تعذر الجلب، تأكد من صحة GitHub Token");
+      }
+    }
+
+    async function saveToGitHub() {
+      const token = document.getElementById("ghToken").value.trim();
+      if (!token) return showToast("أدخل GitHub Token في الأعلى أولاً");
+
+      syncBrandFields();
+      syncContactFields();
+
+      const btn = document.getElementById("publishBtn");
+      btn.textContent = "جاري الحفظ والنشر...";
+      btn.disabled = true;
+
+      try {
+        if (!currentSha) {
+          const check = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}?t=${Date.now()}`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.v3+json" }
+          });
+          if (check.ok) {
+            const j = await check.json();
+            currentSha = j.sha;
+          }
+        }
+
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(appData, null, 2))));
+        const putRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github.v3+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Update ServTV store settings & VIP codes",
+            content: encoded,
+            sha: currentSha
+          })
+        });
+
+        if (!putRes.ok) throw new Error("Save failed");
+        const out = await putRes.json();
+        currentSha = out.content.sha;
+        showToast("تم الحفظ والنشر بنجاح! سيصل للتطبيق خلال 45 ثانية");
+      } catch {
+        showToast("فشل الحفظ، اضغط جلب البيانات ثم أعد المحاولة");
+      } finally {
+        btn.textContent = "حفظ ونشر التعديلات على التطبيق";
+        btn.disabled = false;
+      }
+    }
+
+    // تهيئة أولية
+    const savedTok = localStorage.getItem("serv_gh_token");
+    if (savedTok) document.getElementById("ghToken").value = savedTok;
+    const savedHost = localStorage.getItem("serv_last_host");
+    if (savedHost) document.getElementById("newHost").value = savedHost;
+
+    generateRandomCode();
+    fetchFromGitHub(false);
   </script>
 </body>
 </html>
