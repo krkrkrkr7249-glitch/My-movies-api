@@ -33,5 +33,14 @@
       "featured": true
     }
   ],
-  "activation_codes": []
+  "activation_codes": [
+    {
+      "code": "SERV-9691",
+      "note": "Asim-تجريبي",
+      "expires_at": "2027-01-14",
+      "xtream_url": "http://otv41.store/",
+      "xtream_user": "7083805646",
+      "xtream_pass": "2195992787"
+    }
+  ]
 }
