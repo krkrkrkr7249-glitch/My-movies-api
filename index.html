@@ -858,6 +858,7 @@
   </div>
 
   <script>
+    const CF_WORKER_URL = "https://sweet-dew-50e6.reemoh7249.workers.dev";
     const API_URL = "https://raw.githubusercontent.com/krkrkrkr7249-glitch/My-movies-api/main/movies.json";
 
     let store = {
@@ -868,7 +869,7 @@
       live_categories: [], movie_categories: [], series_categories: [], series: []
     };
 
-    let prefs = JSON.parse(localStorage.getItem("servtv_prefs_xt2") || "null") || {
+    let prefs = JSON.parse(localStorage.getItem("servtv_prefs_xt3") || "null") || {
       favorites: [], history: [], lastSync: null,
       theme: "dark", playerMode: "avplayer",
       activatedCode: null, freeMode: false,
@@ -892,7 +893,7 @@
     let activeDetailItem = null, activeDetailCategory = "", activePlayerItem = null;
     let barTimer = null, hlsInstance = null;
 
-    function savePrefs() { localStorage.setItem("servtv_prefs_xt2", JSON.stringify(prefs)); }
+    function savePrefs() { localStorage.setItem("servtv_prefs_xt3", JSON.stringify(prefs)); }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -918,59 +919,29 @@
       return (raw || "").trim().replace(/\/$/, "").replace(/:80$/i, "");
     }
 
-    async function fetchWithTimeout(url, ms = 9000) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), ms);
-      try {
-        const res = await fetch(url, { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return await res.text();
-      } catch (e) {
-        clearTimeout(timer);
-        throw e;
-      }
-    }
-
-    /* اتصال متوازي سريع بواجهة Xtream API عبر عدة جسور HTTPS */
     async function xtreamFetch(action, extraParams = "") {
       const xt = prefs.xtream;
       if (!xt || !xt.url || !xt.user || !xt.pass) throw new Error("No Xtream");
       const base = normalizeHost(xt.url);
       const cleanUrl = `${base}/player_api.php?username=${encodeURIComponent(xt.user.trim())}&password=${encodeURIComponent(xt.pass.trim())}${action ? `&action=${action}` : ""}${extraParams}`;
 
-      const runners = [];
-
-      // 1. AllOrigins JSON Wrapper (يتخطى حظر Mixed Content و CORS بكفاءة عالية)
-      runners.push(
-        fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(cleanUrl)}`, 10000)
-          .then(txt => {
-            const wrap = JSON.parse(txt);
-            if (!wrap || !wrap.contents) throw new Error("Empty allorigins");
-            return JSON.parse(wrap.contents);
-          })
-      );
-
-      // 2. CodeTabs HTTPS Proxy
-      runners.push(
-        fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(cleanUrl)}`, 10000)
-          .then(txt => JSON.parse(txt))
-      );
-
-      // 3. CorsProxy.org
-      runners.push(
-        fetchWithTimeout(`https://corsproxy.org/?${encodeURIComponent(cleanUrl)}`, 10000)
-          .then(txt => JSON.parse(txt))
-      );
-
-      // 4. اتصال مباشر في حال كان الرابط HTTPS أو من بيئة تدعم HTTP
-      if (cleanUrl.startsWith("https://") || window.location.protocol !== "https:") {
-        runners.push(fetchWithTimeout(cleanUrl, 7000).then(txt => JSON.parse(txt)));
-      } else {
-        runners.push(fetchWithTimeout(cleanUrl.replace(/^http:\/\//i, "https://"), 6000).then(txt => JSON.parse(txt)));
+      if (CF_WORKER_URL && CF_WORKER_URL.startsWith("http")) {
+        const wBase = CF_WORKER_URL.replace(/\/$/, "");
+        const res = await fetch(`${wBase}/?url=${encodeURIComponent(cleanUrl)}`);
+        if (res.ok) return await res.json();
       }
 
-      return await Promise.any(runners);
+      const fallbacks = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(cleanUrl)}`,
+        cleanUrl.replace(/^http:\/\//i, "https://")
+      ];
+      for (const u of fallbacks) {
+        try {
+          const r = await fetch(u);
+          if (r.ok) return await r.json();
+        } catch {}
+      }
+      throw new Error("Xtream connection failed");
     }
 
     async function loadXtreamLibrary(silent = false) {
@@ -1017,7 +988,7 @@
         if (!silent) showToast("تم تحميل مكتبة VIP بنجاح");
       } catch (e) {
         xtState.connected = false;
-        if (!silent) showToast("تعذر الاتصال بالسيرفر، تأكد من صلاحية الاشتراك");
+        if (!silent) showToast("تعذر الاتصال بالسيرفر، تأكد من رابط الجسر وصلاحية الاشتراك");
       }
     }
 
