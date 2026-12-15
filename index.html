@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="obsidian">
+<html lang="ar" dir="rtl" data-theme="serv">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ServTV" />
-  <title>ServTV Cinema</title>
+  <title>ServTV</title>
 
   <link id="siteFavicon" rel="icon" type="image/png" href="" />
   <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
@@ -15,13 +15,14 @@
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
   <style>
     :root {
-      --bg: #050507;
-      --bg-elevated: #0d0e13;
-      --card: #13151d;
-      --card-2: #1b1e29;
-      --primary: #e50914;
-      --primary-glow: rgba(229, 9, 20, 0.38);
-      --gold: #f5c518;
+      --bg: #040907;
+      --bg-elevated: #09130f;
+      --card: #0e1c16;
+      --card-2: #152920;
+      --primary: #059669;
+      --primary-dark: #064e3b;
+      --primary-glow: rgba(16, 185, 129, 0.32);
+      --gold: #e5b94c;
       --border: rgba(255, 255, 255, 0.09);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -31,34 +32,36 @@
       --safe-right: env(safe-area-inset-right, 16px);
     }
 
-    html[data-theme="royal"] {
-      --bg: #060812;
-      --bg-elevated: #0c1022;
-      --card: #121831;
-      --card-2: #1a2244;
-      --primary: #3b82f6;
-      --primary-glow: rgba(59, 130, 246, 0.35);
+    html[data-theme="obsidian"] {
+      --bg: #060709;
+      --bg-elevated: #0e1015;
+      --card: #151821;
+      --card-2: #1e222e;
+      --primary: #10b981;
+      --primary-dark: #065f46;
     }
 
     html[data-theme="gold"] {
       --bg: #080705;
-      --bg-elevated: #12100c;
-      --card: #191610;
-      --card-2: #242017;
-      --primary: #eab308;
-      --primary-glow: rgba(234, 179, 8, 0.35);
+      --bg-elevated: #12100b;
+      --card: #1a160f;
+      --card-2: #262016;
+      --primary: #d97706;
+      --primary-dark: #78350f;
+      --primary-glow: rgba(217, 119, 6, 0.32);
     }
 
     html[data-theme="light"] {
-      --bg: #f4f5f7;
+      --bg: #f2f6f4;
       --bg-elevated: #ffffff;
       --card: #ffffff;
-      --card-2: #e5e7eb;
-      --primary: #dc2626;
-      --primary-glow: rgba(220, 38, 38, 0.22);
-      --border: rgba(15, 23, 42, 0.09);
-      --text: #0f172a;
-      --muted: #475569;
+      --card-2: #e6eeea;
+      --primary: #047857;
+      --primary-dark: #064e3b;
+      --primary-glow: rgba(4, 120, 87, 0.2);
+      --border: rgba(6, 78, 59, 0.12);
+      --text: #062118;
+      --muted: #4b6359;
     }
 
     * {
@@ -70,7 +73,9 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 85% 0%, rgba(6, 95, 70, 0.22), transparent 42%),
+        var(--bg);
       color: var(--text);
       padding-bottom: calc(var(--safe-bottom) + 96px);
       overflow-x: hidden;
@@ -87,65 +92,88 @@
 
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes marquee { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
     .spinning svg { animation: spin 0.8s linear infinite; }
 
-    /* إشعارات علوية */
     .toast {
       position: fixed; top: calc(var(--safe-top) + 58px); left: 50%;
       transform: translateX(-50%) translateY(-12px);
-      background: rgba(18, 20, 28, 0.96); color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(9, 19, 15, 0.96); color: #fff;
+      border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 9px 18px; border-radius: 14px; font-size: 13px; font-weight: 800;
       z-index: 700; opacity: 0; pointer-events: none; transition: 0.22s ease;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65); white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* شاشة التفعيل VIP */
+    /* شاشة التفعيل VIP + باقات الأسعار */
     .lock-screen {
       position: fixed; inset: 0; z-index: 600;
-      background: radial-gradient(circle at 50% 0%, var(--primary-glow), transparent 52%), var(--bg);
+      background: radial-gradient(circle at 50% 0%, rgba(6, 95, 70, 0.35), transparent 55%), var(--bg);
       display: none; flex-direction: column; align-items: center; justify-content: center;
-      padding: calc(var(--safe-top) + 18px) 20px calc(var(--safe-bottom) + 18px);
+      padding: calc(var(--safe-top) + 14px) 18px calc(var(--safe-bottom) + 14px);
       text-align: center; overflow-y: auto;
     }
     .lock-box {
-      width: 100%; max-width: 370px; background: var(--bg-elevated);
-      border: 1px solid var(--border); border-radius: 26px; padding: 28px 20px;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.75); animation: fadeIn 0.25s ease;
+      width: 100%; max-width: 390px; background: var(--bg-elevated);
+      border: 1px solid rgba(16, 185, 129, 0.22); border-radius: 26px; padding: 22px 18px;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.78); animation: fadeIn 0.25s ease;
     }
     .lock-emblem {
-      width: 66px; height: 66px; border-radius: 20px; margin: 0 auto 14px;
-      background: linear-gradient(135deg, var(--primary), #991b1b);
+      width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 12px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       display: flex; align-items: center; justify-content: center;
       font-size: 22px; font-weight: 900; color: #fff; overflow: hidden;
+      border: 1px solid rgba(229, 185, 76, 0.35);
       box-shadow: 0 10px 26px var(--primary-glow);
     }
     .lock-emblem img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* الشريط العلوي المتوافق مع Dynamic Island */
+    /* بطاقات الأسعار الصغيرة */
+    .plans-mini-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+      margin: 12px 0 14px; text-align: right;
+    }
+    .plan-mini-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 10px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+    .plan-mini-card.featured-plan {
+      border-color: rgba(229, 185, 76, 0.45);
+      background: linear-gradient(145deg, var(--card), rgba(6, 78, 59, 0.45));
+    }
+    .plan-dur { font-size: 11px; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .plan-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 3px; }
+    .plan-price { font-size: 12px; font-weight: 900; color: var(--gold); }
+    .plan-tag { font-size: 9px; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.14); padding: 1px 6px; border-radius: 6px; }
+
+    /* الشريط العلوي */
     .top-bar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 90;
       display: flex; justify-content: space-between; align-items: center;
       padding: calc(var(--safe-top) + 8px) max(16px, var(--safe-right)) 10px max(16px, var(--safe-left));
-      background: linear-gradient(to bottom, rgba(5, 5, 7, 0.94) 55%, transparent 100%);
+      background: linear-gradient(to bottom, rgba(4, 9, 7, 0.95) 58%, transparent 100%);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     }
-    html[data-theme="light"] .top-bar { background: linear-gradient(to bottom, rgba(244, 245, 247, 0.94) 55%, transparent 100%); }
+    html[data-theme="light"] .top-bar { background: linear-gradient(to bottom, rgba(242, 246, 244, 0.95) 58%, transparent 100%); }
 
     .brand-cluster { display: flex; align-items: center; gap: 9px; }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #7f1d1d);
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 900; color: #fff; overflow: hidden;
+      border: 1px solid rgba(229, 185, 76, 0.3);
     }
     .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-title { font-size: 19px; font-weight: 900; letter-spacing: -0.3px; }
+    .brand-title { font-size: 18px; font-weight: 900; letter-spacing: -0.2px; }
+    .store-sub { font-size: 10px; font-weight: 800; color: var(--gold); display: block; margin-top: -2px; }
     .status-pill {
       display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
-      padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; color: var(--muted);
+      background: rgba(6, 78, 59, 0.38); border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #a7f3d0;
     }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; }
     .status-dot.online { background: #10b981; box-shadow: 0 0 8px #10b981; }
@@ -153,14 +181,22 @@
     .top-btns { display: flex; gap: 8px; }
     .circle-icon-btn {
       width: 36px; height: 36px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border);
       color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .circle-icon-btn:active, .cta-primary:active, .cta-ghost:active, .m-card:active, .genre-card:active { transform: scale(0.96); }
+    .circle-icon-btn:active, .cta-primary:active, .cta-ghost:active, .m-card:active, .genre-card:active, .all-catalog-btn:active { transform: scale(0.96); }
 
-    /* واجهة العرض السينمائي الرئيسية (Hero Spotlight) */
+    .notice-strip {
+      margin: calc(var(--safe-top) + 56px) 16px -44px; position: relative; z-index: 40;
+      background: rgba(6, 78, 59, 0.45); border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 12px; padding: 6px 12px; font-size: 11px; font-weight: 800; color: #d1fae5;
+      overflow: hidden; white-space: nowrap; display: none;
+    }
+    .notice-strip span { display: inline-block; animation: marquee 16s linear infinite; }
+
+    /* واجهة العرض الرئيسية */
     .cinema-hero {
-      position: relative; width: 100%; height: calc(430px + var(--safe-top));
+      position: relative; width: 100%; height: calc(415px + var(--safe-top));
       background-size: cover; background-position: center top; background-color: var(--bg-elevated);
       display: flex; flex-direction: column; justify-content: flex-end;
       padding: calc(var(--safe-top) + 56px) 18px 18px;
@@ -169,25 +205,25 @@
     .cinema-hero::before {
       content: ""; position: absolute; inset: 0;
       background:
-        linear-gradient(to top, var(--bg) 4%, rgba(5, 5, 7, 0.55) 48%, rgba(5, 5, 7, 0.72) 100%),
-        radial-gradient(circle at 20% 30%, transparent 20%, rgba(5, 5, 7, 0.55) 100%);
+        linear-gradient(to top, var(--bg) 5%, rgba(4, 9, 7, 0.52) 50%, rgba(4, 9, 7, 0.78) 100%);
       z-index: 1;
     }
     .hero-inner { position: relative; z-index: 2; text-align: right; }
     .hero-tags { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; flex-wrap: wrap; }
-    .badge-red { background: var(--primary); color: #fff; font-size: 11px; font-weight: 900; padding: 2px 10px; border-radius: 6px; }
-    .badge-gold { background: rgba(245, 197, 24, 0.16); color: var(--gold); border: 1px solid rgba(245, 197, 24, 0.35); font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
-    .hero-heading { font-size: 26px; font-weight: 900; line-height: 1.25; margin-bottom: 14px; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8); }
+    .badge-emerald { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border: 1px solid rgba(255,255,255,0.14); font-size: 11px; font-weight: 900; padding: 2px 10px; border-radius: 7px; }
+    .badge-gold { background: rgba(229, 185, 76, 0.16); color: var(--gold); border: 1px solid rgba(229, 185, 76, 0.35); font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 7px; }
+    .hero-heading { font-size: 25px; font-weight: 900; line-height: 1.25; margin-bottom: 14px; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85); }
     .hero-actions { display: flex; align-items: center; gap: 10px; }
 
     .cta-primary {
-      background: var(--primary); color: #fff; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
       padding: 12px 22px; font-size: 14px; font-weight: 900;
       display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
       box-shadow: 0 10px 24px var(--primary-glow);
     }
     .cta-ghost {
-      background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px);
       color: var(--text); border: 1px solid var(--border); border-radius: 14px;
       padding: 12px 15px; font-size: 13px; font-weight: 800;
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
@@ -200,12 +236,12 @@
     .quick-tabs::-webkit-scrollbar { display: none; }
     .q-tab {
       background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 7px 15px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      padding: 7px 14px; border-radius: 11px; font-size: 12px; font-weight: 800;
       white-space: nowrap; cursor: pointer;
     }
-    .q-tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .q-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* الصفوف الأفقية وبطاقات البوستر السينمائية */
+    /* الصفوف الأفقية وبطاقات البوستر */
     .page { display: none; }
     .page.active { display: block; animation: fadeIn 0.22s ease; }
     .sub-wrap { padding: calc(var(--safe-top) + 58px) 16px 16px; }
@@ -214,27 +250,27 @@
     .rail-head { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 10px; }
     .rail-title { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
     .rail-title::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: var(--primary); }
-    .rail-more { font-size: 12px; font-weight: 800; color: var(--muted); cursor: pointer; }
+    .rail-more { font-size: 12px; font-weight: 800; color: var(--gold); cursor: pointer; }
 
     .h-scroll { display: flex; gap: 11px; overflow-x: auto; padding: 0 16px 8px; scrollbar-width: none; }
     .h-scroll::-webkit-scrollbar { display: none; }
 
     .m-card {
-      width: 124px; flex-shrink: 0; cursor: pointer; content-visibility: auto;
+      width: 120px; flex-shrink: 0; cursor: pointer; content-visibility: auto;
     }
     .m-poster-box {
-      width: 100%; height: 182px; border-radius: 14px; overflow: hidden; position: relative;
+      width: 100%; aspect-ratio: 2 / 3; border-radius: 13px; overflow: hidden; position: relative;
       background: linear-gradient(155deg, var(--card), var(--card-2));
       border: 1px solid var(--border); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
     }
     .m-poster-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
     .m-fallback {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      padding: 10px; text-align: center; font-size: 15px; font-weight: 900; color: var(--muted); z-index: 0;
+      padding: 8px; text-align: center; font-size: 13px; font-weight: 900; color: var(--muted); z-index: 0;
     }
     .m-badge {
-      position: absolute; top: 7px; left: 7px; z-index: 2;
-      background: rgba(5, 5, 7, 0.78); backdrop-filter: blur(6px);
+      position: absolute; top: 6px; left: 6px; z-index: 2;
+      background: rgba(4, 9, 7, 0.82); backdrop-filter: blur(6px);
       color: var(--gold); font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 6px;
     }
     .m-name {
@@ -244,29 +280,38 @@
 
     /* بطاقات البث المباشر */
     .live-tile {
-      min-width: 154px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
+      min-width: 150px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 15px; padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
     }
-    .live-dot-tag { font-size: 10px; font-weight: 900; color: #ef4444; display: inline-flex; align-items: center; gap: 4px; }
+    .live-dot-tag { font-size: 10px; font-weight: 900; color: #34d399; display: inline-flex; align-items: center; gap: 4px; }
     .live-title-txt { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* شبكة التصنيفات الحديثة */
+    /* زر عرض كل الأفلام / كل المسلسلات + شبكة التصنيفات الذكية */
+    .all-catalog-btn {
+      width: 100%; background: linear-gradient(135deg, var(--primary-dark), #047857);
+      border: 1px solid rgba(229, 185, 76, 0.35); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 12px; color: #fff;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(6, 78, 59, 0.35);
+    }
+    .all-catalog-btn h3 { font-size: 15px; font-weight: 900; }
+    .all-catalog-btn p { font-size: 11px; color: #a7f3d0; font-weight: 700; margin-top: 2px; }
+
     .search-field {
       width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text);
-      border-radius: 14px; padding: 12px 14px; font-size: 14px; margin-bottom: 14px; outline: none;
+      border-radius: 13px; padding: 11px 14px; font-size: 13px; margin-bottom: 10px; outline: none;
     }
-    .genre-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .genre-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .genre-card {
-      background: linear-gradient(145deg, var(--card), var(--bg-elevated));
-      border: 1px solid var(--border); border-radius: 16px; padding: 14px 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 11px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       cursor: pointer; position: relative; overflow: hidden; content-visibility: auto;
     }
     .genre-card::after {
-      content: ""; position: absolute; right: 0; top: 20%; bottom: 20%; width: 3px;
+      content: ""; position: absolute; right: 0; top: 22%; bottom: 22%; width: 3px;
       background: var(--primary); border-radius: 3px;
     }
-    .genre-card h4 { font-size: 13px; font-weight: 800; line-height: 1.35; padding-right: 6px; }
+    .genre-card h4 { font-size: 12.5px; font-weight: 800; line-height: 1.35; padding-right: 6px; word-break: break-word; }
     .genre-arrow { color: var(--muted); flex-shrink: 0; }
 
     /* نافذة تصفح محتوى التصنيف (طبقة 200) */
@@ -283,23 +328,22 @@
     .cat-sheet-body {
       flex: 1; overflow-y: auto; padding: 14px 16px calc(var(--safe-bottom) + 90px);
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .grid-3 .m-card { width: 100%; }
-    .grid-3 .m-poster-box { height: 158px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 .m-card { width: 100%; min-width: 0; }
 
-    /* صفحة تفاصيل الفيلم أو المسلسل (طبقة 300 — تظهر فوق نافذة التصنيف دائماً) */
+    /* صفحة تفاصيل الفيلم أو المسلسل (طبقة 300) */
     .details-screen {
       position: fixed; inset: 0; z-index: 300; background: var(--bg);
       overflow-y: auto; display: none; padding-bottom: calc(var(--safe-bottom) + 40px);
     }
     .details-screen.open { display: block; animation: fadeIn 0.2s ease; }
     .det-banner {
-      position: relative; height: calc(290px + var(--safe-top)); width: 100%;
+      position: relative; height: calc(280px + var(--safe-top)); width: 100%;
       background-size: cover; background-position: center; background-color: var(--card);
     }
     .det-banner::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top, var(--bg) 6%, rgba(5, 5, 7, 0.45) 60%, rgba(5, 5, 7, 0.82) 100%);
+      background: linear-gradient(to top, var(--bg) 6%, rgba(4, 9, 7, 0.45) 60%, rgba(4, 9, 7, 0.85) 100%);
     }
     .det-nav {
       position: absolute; top: calc(var(--safe-top) + 10px); left: 16px; right: 16px; z-index: 5;
@@ -308,15 +352,16 @@
     .det-body { position: relative; z-index: 4; margin-top: -85px; padding: 0 18px; }
     .det-main-row { display: flex; gap: 14px; align-items: flex-end; margin-bottom: 18px; }
     .det-poster {
-      width: 112px; height: 164px; border-radius: 16px; object-fit: cover;
+      width: 112px; aspect-ratio: 2 / 3; border-radius: 15px; object-fit: cover;
       border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.7); flex-shrink: 0;
     }
-    .det-title { font-size: 22px; font-weight: 900; line-height: 1.25; margin-bottom: 8px; }
+    .det-title { font-size: 21px; font-weight: 900; line-height: 1.25; margin-bottom: 8px; }
     .det-meta { display: flex; gap: 7px; flex-wrap: wrap; }
     .chip { background: var(--card-2); border: 1px solid var(--border); padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; color: var(--muted); }
 
     .btn-block-primary {
-      width: 100%; background: var(--primary); color: #fff; border: none; border-radius: 15px;
+      width: 100%; background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; border: 1px solid rgba(255,255,255,0.14); border-radius: 15px;
       padding: 14px; font-size: 15px; font-weight: 900;
       display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
       box-shadow: 0 10px 24px var(--primary-glow); margin-bottom: 10px;
@@ -324,7 +369,7 @@
     .btn-block-secondary {
       width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border);
       border-radius: 15px; padding: 13px; font-size: 14px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; margin-bottom: 14px;
     }
 
     /* المواسم والحلقات */
@@ -335,7 +380,7 @@
       padding: 7px 14px; border-radius: 10px; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer;
     }
     .s-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .ep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .ep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .ep-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
       padding: 11px 6px; text-align: center; font-size: 12px; font-weight: 800; cursor: pointer;
@@ -359,12 +404,12 @@
     .p-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .p-center { display: flex; align-items: center; justify-content: center; gap: 36px; }
     .p-btn {
-      width: 42px; height: 42px; border-radius: 50%; background: rgba(25, 27, 35, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.16); color: #fff;
+      width: 42px; height: 42px; border-radius: 50%; background: rgba(14, 28, 22, 0.88);
+      border: 1px solid rgba(16, 185, 129, 0.3); color: #fff;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .p-tag-btn {
-      background: rgba(25, 27, 35, 0.88); border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(14, 28, 22, 0.9); border: 1px solid rgba(16, 185, 129, 0.3);
       color: #fff; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .p-spinner { width: 38px; height: 38px; border: 3px solid rgba(255,255,255,0.22); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
@@ -373,19 +418,19 @@
     .p-time { font-size: 11px; color: #e2e8f0; font-weight: 700; min-width: 42px; }
 
     /* حسابي والإعدادات */
-    .acc-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 18px; margin-bottom: 14px; }
-    .menu-list { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
-    .menu-row { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 700; cursor: pointer; }
+    .acc-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+    .menu-list { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
+    .menu-row { padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .menu-row:last-child { border-bottom: none; }
-    .seg-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
-    .seg-opt { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 9px 4px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .seg-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .seg-opt { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 11px; padding: 9px 4px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .seg-opt.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* الشريط السفلي العائم (طبقة 100) */
+    /* الشريط السفلي العائم */
     .bottom-dock {
       position: fixed; bottom: calc(var(--safe-bottom) + 6px); left: 14px; right: 14px; z-index: 100;
-      background: rgba(15, 17, 24, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 24px; padding: 7px;
+      background: rgba(9, 19, 15, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(16, 185, 129, 0.22); border-radius: 24px; padding: 7px;
       display: flex; justify-content: space-around; align-items: center;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
@@ -393,7 +438,7 @@
       display: flex; flex-direction: column; align-items: center; gap: 3px;
       color: var(--muted); font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 16px; cursor: pointer;
     }
-    .dock-item.active { background: var(--primary); color: #fff; }
+    .dock-item.active { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; }
 
     /* النافذة المنبثقة (طبقة 400) */
     .modal {
@@ -403,7 +448,7 @@
     }
     .modal.open { display: flex; }
     .modal-panel {
-      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 26px;
+      background: var(--bg-elevated); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 26px;
       width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto; padding: 18px; animation: fadeIn 0.2s ease;
     }
   </style>
@@ -412,18 +457,26 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- شاشة التفعيل VIP -->
+  <!-- شاشة التفعيل VIP + باقات الأسعار للعملاء -->
   <div class="lock-screen" id="activationScreen">
     <div class="lock-box">
       <div class="lock-emblem" id="lockLogo">ST</div>
-      <h2 style="font-size:21px;font-weight:900;margin-bottom:6px;">بوابة <span id="lockAppName">ServTV</span></h2>
-      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
-        أدخل كود الاشتراك لتشغيل مكتبة الأفلام والمسلسلات والقنوات المباشرة.
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:4px;">بوابة <span id="lockAppName">ServTV</span></h2>
+      <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:12px;">
+        أدخل كود الاشتراك لفتح مكتبة الأفلام والمسلسلات والقنوات المباشرة
       </p>
-      <input id="actCodeInput" class="search-field" style="text-align:center;font-weight:900;letter-spacing:2px;text-transform:uppercase;" placeholder="SERV-XXXX" dir="ltr" />
-      <button class="btn-block-primary" onclick="verifyActivationCode()">تفعيل الاشتراك الآن</button>
-      <button class="btn-block-secondary" style="margin-bottom:8px;" onclick="openSupportModal(true)">تواصل معنا للحصول على كود</button>
-      <button class="q-tab" style="width:100%;padding:11px;" onclick="enterFreeMode()">تصفح المعاينة المجانية</button>
+
+      <input id="actCodeInput" class="search-field" style="text-align:center;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;" placeholder="SERV-XXXX" dir="ltr" />
+      <button class="btn-block-primary" style="margin-bottom:8px;" onclick="verifyActivationCode()">تفعيل الكود الآن</button>
+
+      <!-- باقات الأسعار بخط صغير -->
+      <div style="text-align:right;margin-top:12px;">
+        <span style="font-size:11px;font-weight:800;color:var(--gold);">باقات الاشتراك المتاحة (اضغط لطلب الباقة):</span>
+        <div class="plans-mini-grid" id="lockPlansGrid"></div>
+      </div>
+
+      <button class="btn-block-secondary" style="margin-bottom:8px;padding:11px;font-size:13px;" onclick="openSupportModal(true)">تواصل معنا للحصول على كود</button>
+      <button class="q-tab" style="width:100%;padding:10px;" onclick="enterFreeMode()">تصفح المعاينة المجانية</button>
     </div>
   </div>
 
@@ -433,6 +486,7 @@
       <div class="brand-icon" id="headerLogo">ST</div>
       <div>
         <div class="brand-title" id="appName">ServTV</div>
+        <span class="store-sub" id="storeBadgeTxt">متجر سيرف</span>
       </div>
       <span class="status-pill"><span class="status-dot" id="serverStatusDot"></span><span id="connLabel">VIP</span></span>
     </div>
@@ -446,15 +500,17 @@
     </div>
   </div>
 
+  <div class="notice-strip" id="topNoticeBar"><span id="topNoticeText"></span></div>
+
   <!-- الرئيسية -->
   <div id="page-home" class="page active">
     <div class="cinema-hero" id="heroBg">
       <div class="hero-inner">
         <div class="hero-tags">
-          <span class="badge-red" id="heroType">حصري</span>
+          <span class="badge-emerald" id="heroType">حصري</span>
           <span class="badge-gold">FHD • مباشر</span>
         </div>
-        <h1 class="hero-heading" id="heroTitle">ServTV Cinema</h1>
+        <h1 class="hero-heading" id="heroTitle">ServTV</h1>
         <div class="hero-actions">
           <button class="cta-primary" onclick="openDetailsView(currentHeroItem, 'مختارات اليوم')">
             <svg class="ic ic-sm ic-fill" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
@@ -486,7 +542,7 @@
     <div class="rail" id="moviesHomeSection">
       <div class="rail-head">
         <div class="rail-title">أحدث الأفلام</div>
-        <div class="rail-more" onclick="switchPage('movies')">التصنيفات ›</div>
+        <div class="rail-more" onclick="openAllCatalog('vod')">عرض كل الأفلام ›</div>
       </div>
       <div class="h-scroll" id="homeRecent"></div>
     </div>
@@ -494,7 +550,7 @@
     <div class="rail" id="seriesHomeSection">
       <div class="rail-head">
         <div class="rail-title">مسلسلات مختارة</div>
-        <div class="rail-more" onclick="switchPage('series')">التصنيفات ›</div>
+        <div class="rail-more" onclick="openAllCatalog('series')">عرض كل المسلسلات ›</div>
       </div>
       <div class="h-scroll" id="homeSeries"></div>
     </div>
@@ -502,67 +558,112 @@
     <div class="rail" id="liveHomeSection">
       <div class="rail-head">
         <div class="rail-title">قنوات البث المباشر</div>
-        <div class="rail-more" onclick="switchPage('live')">كل القنوات ›</div>
+        <div class="rail-more" onclick="switchPage('live')">كل الباقات ›</div>
       </div>
       <div class="h-scroll" id="homeLiveStrip"></div>
     </div>
   </div>
 
-  <!-- البث المباشر -->
-  <div id="page-live" class="page sub-wrap">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h2 style="font-size:22px;font-weight:900;">البث المباشر</h2>
-      <span class="badge-red" id="liveCatBadge">0</span>
-    </div>
-    <input class="search-field" type="text" placeholder="ابحث عن باقة قنوات..." oninput="renderLiveCategories(this.value)" />
-    <div class="genre-grid" id="liveCategoriesGrid"></div>
-  </div>
-
   <!-- الأفلام -->
   <div id="page-movies" class="page sub-wrap">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h2 style="font-size:22px;font-weight:900;">مكتبة الأفلام</h2>
-      <span class="badge-red" id="movieCatBadge">0</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="font-size:21px;font-weight:900;">مكتبة الأفلام</h2>
+      <span class="badge-emerald" id="movieCatBadge">0</span>
     </div>
-    <input class="search-field" type="text" placeholder="ابحث عن تصنيف أفلام..." oninput="renderMovieCategories(this.value)" />
+
+    <!-- زر عرض كل الأفلام -->
+    <div class="all-catalog-btn" onclick="openAllCatalog('vod')">
+      <div>
+        <h3>عرض كل الأفلام</h3>
+        <p>تصفح جميع أفلام السيرفر في قائمة واحدة مع بحث فوري</p>
+      </div>
+      <svg class="ic" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
+
+    <div class="quick-tabs" style="padding:0 0 10px;">
+      <button class="q-tab active" onclick="setCatPreset('movie', '', this)">الكل</button>
+      <button class="q-tab" onclick="setCatPreset('movie', 'netflix', this)">نتفلكس</button>
+      <button class="q-tab" onclick="setCatPreset('movie', 'shahid', this)">شاهد</button>
+      <button class="q-tab" onclick="setCatPreset('movie', 'arabic', this)">عربي</button>
+      <button class="q-tab" onclick="setCatPreset('movie', 'english', this)">أجنبي</button>
+      <button class="q-tab" onclick="setCatPreset('movie', '4k', this)">4K</button>
+    </div>
+
+    <input class="search-field" id="movieCatSearchInput" type="text" placeholder="ابحث عن تصنيف أفلام..." oninput="renderMovieCategories(this.value)" />
     <div class="genre-grid" id="movieCategoriesGrid"></div>
   </div>
 
   <!-- المسلسلات -->
   <div id="page-series" class="page sub-wrap">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h2 style="font-size:22px;font-weight:900;">مكتبة المسلسلات</h2>
-      <span class="badge-red" id="seriesCatBadge">0</span>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="font-size:21px;font-weight:900;">مكتبة المسلسلات</h2>
+      <span class="badge-emerald" id="seriesCatBadge">0</span>
     </div>
-    <input class="search-field" type="text" placeholder="ابحث عن تصنيف مسلسلات..." oninput="renderSeriesCategories(this.value)" />
+
+    <!-- زر عرض كل المسلسلات -->
+    <div class="all-catalog-btn" onclick="openAllCatalog('series')">
+      <div>
+        <h3>عرض كل المسلسلات</h3>
+        <p>تصفح جميع مسلسلات السيرفر في قائمة واحدة مع بحث فوري</p>
+      </div>
+      <svg class="ic" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
+
+    <div class="quick-tabs" style="padding:0 0 10px;">
+      <button class="q-tab active" onclick="setCatPreset('series', '', this)">الكل</button>
+      <button class="q-tab" onclick="setCatPreset('series', 'netflix', this)">نتفلكس</button>
+      <button class="q-tab" onclick="setCatPreset('series', 'shahid', this)">شاهد</button>
+      <button class="q-tab" onclick="setCatPreset('series', 'arabic', this)">عربي</button>
+      <button class="q-tab" onclick="setCatPreset('series', 'turkish', this)">تركي</button>
+      <button class="q-tab" onclick="setCatPreset('series', 'anime', this)">أنمي</button>
+    </div>
+
+    <input class="search-field" id="seriesCatSearchInput" type="text" placeholder="ابحث عن تصنيف مسلسلات..." oninput="renderSeriesCategories(this.value)" />
     <div class="genre-grid" id="seriesCategoriesGrid"></div>
+  </div>
+
+  <!-- البث المباشر -->
+  <div id="page-live" class="page sub-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="font-size:21px;font-weight:900;">البث المباشر</h2>
+      <span class="badge-emerald" id="liveCatBadge">0</span>
+    </div>
+    <input class="search-field" type="text" placeholder="ابحث عن باقة قنوات..." oninput="renderLiveCategories(this.value)" />
+    <div class="genre-grid" id="liveCategoriesGrid"></div>
   </div>
 
   <!-- حسابي -->
   <div id="page-account" class="page sub-wrap">
-    <h2 style="font-size:22px;font-weight:900;margin-bottom:12px;">حسابي والإعدادات</h2>
+    <h2 style="font-size:21px;font-weight:900;margin-bottom:12px;">حسابي والباقات</h2>
     <div class="acc-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <h3 id="accTitle" style="font-size:19px;font-weight:900;">ServTV</h3>
+          <h3 id="accTitle" style="font-size:18px;font-weight:900;">ServTV</h3>
           <p id="membershipStatusTxt" style="font-size:12px;color:var(--gold);font-weight:800;margin-top:3px;">عضوية VIP</p>
         </div>
-        <button class="cta-primary" style="padding:9px 16px;font-size:12px;" onclick="syncContent(true)">تحديث السيرفر</button>
+        <button class="cta-primary" style="padding:9px 15px;font-size:12px;" onclick="syncContent(true)">تحديث السيرفر</button>
       </div>
     </div>
 
+    <!-- باقات الأسعار في حسابي -->
+    <div class="acc-card">
+      <div style="font-size:13px;font-weight:900;color:var(--gold);margin-bottom:4px;">أسعار الاشتراك في متجر سيرف</div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:6px;">اختر الباقة المناسبة لطلبها أو تجديد اشتراكك مباشرة:</p>
+      <div class="plans-mini-grid" style="margin:6px 0 0;" id="accountPlansGrid"></div>
+    </div>
+
     <div class="menu-list">
-      <div class="menu-row" onclick="openActivationPrompt()"><span>تغيير أو إدخال كود VIP</span><span style="color:var(--primary);">تفعيل ›</span></div>
+      <div class="menu-row" onclick="openActivationPrompt()"><span>إدخال أو تغيير كود VIP</span><span style="color:#34d399;">تفعيل ›</span></div>
       <div class="menu-row" onclick="openXtreamManualModal()"><span>بيانات سيرفر Xtream</span><span id="xtreamStatusBadge" style="color:#10b981;">متصل ›</span></div>
       <div class="menu-row" onclick="openListModal('قائمتي المفضلة', prefs.favorites)"><span>قائمتي المفضلة</span><span id="favCountLabel">0 ›</span></div>
       <div class="menu-row" onclick="openListModal('سجل المشاهدة', prefs.history)"><span>سجل المشاهدة</span><span id="histCountBadge">0 ›</span></div>
-      <div class="menu-row" onclick="openSupportModal(true)"><span>الدعم وطلب الأكواد</span><span>›</span></div>
+      <div class="menu-row" onclick="openSupportModal(true)"><span>تواصل معنا عبر واتساب وتليجرام</span><span>›</span></div>
     </div>
 
-    <p style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px;">مظهر التطبيق</p>
+    <p style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;">مظهر التطبيق</p>
     <div class="seg-4">
-      <button class="seg-opt" id="theme-obsidian" onclick="setTheme('obsidian')">سينمائي</button>
-      <button class="seg-opt" id="theme-royal" onclick="setTheme('royal')">ملكي</button>
+      <button class="seg-opt" id="theme-serv" onclick="setTheme('serv')">سيرف أخضر</button>
+      <button class="seg-opt" id="theme-obsidian" onclick="setTheme('obsidian')">داكن</button>
       <button class="seg-opt" id="theme-gold" onclick="setTheme('gold')">ذهبي</button>
       <button class="seg-opt" id="theme-light" onclick="setTheme('light')">فاتح</button>
     </div>
@@ -573,17 +674,21 @@
     </div>
   </div>
 
-  <!-- نافذة تصفح محتوى التصنيف (طبقة 200) -->
+  <!-- نافذة تصفح التصنيف أو كل الأفلام/المسلسلات (طبقة 200) -->
   <div class="cat-sheet" id="categorySheet">
     <div class="cat-sheet-head">
-      <h3 id="catSheetTitle" style="font-size:17px;font-weight:900;">التصنيف</h3>
+      <div>
+        <h3 id="catSheetTitle" style="font-size:16px;font-weight:900;">التصنيف</h3>
+        <span id="catSheetCount" style="font-size:11px;color:var(--gold);font-weight:800;"></span>
+      </div>
       <button class="circle-icon-btn" onclick="closeCategorySheet()">
         <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="cat-sheet-body">
-      <input class="search-field" id="catSheetSearch" type="text" placeholder="ابحث داخل هذا القسم..." oninput="filterCategorySheet(this.value)" />
+      <input class="search-field" id="catSheetSearch" type="text" placeholder="ابحث بالاسم داخل هذه القائمة..." oninput="filterCategorySheet(this.value)" />
       <div id="catSheetGrid" class="grid-3"></div>
+      <div id="catSheetMoreWrap" style="margin-top:16px;text-align:center;"></div>
     </div>
   </div>
 
@@ -606,7 +711,7 @@
         <div style="flex:1;">
           <h1 class="det-title" id="detTitle">عنوان العمل</h1>
           <div class="det-meta">
-            <span class="badge-red" id="detTypeBadge">فيلم</span>
+            <span class="badge-emerald" id="detTypeBadge">فيلم</span>
             <span class="chip" id="detRatingBadge" style="display:none;">★ 8.5</span>
             <span class="chip" id="detCatSub">VIP</span>
           </div>
@@ -636,7 +741,7 @@
     </div>
   </div>
 
-  <!-- مشغل ملء الشاشة المدمج (طبقة 500) -->
+  <!-- مشغل ملء الشاشة (طبقة 500) -->
   <div class="player-overlay" id="fullscreenPlayer">
     <div class="player-stage" id="playerStage" onclick="toggleNativeHud()"></div>
 
@@ -649,7 +754,7 @@
         <div style="display:flex;align-items:center;gap:10px;max-width:60%;">
           <div style="text-align:right;overflow:hidden;">
             <h4 id="nativeTitleTxt" style="font-size:14px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">تشغيل</h4>
-            <p id="nativeSubTxt" style="font-size:11px;color:#94a3b8;">سيرفر VIP</p>
+            <p id="nativeSubTxt" style="font-size:11px;color:#a7f3d0;">سيرفر سيرف</p>
           </div>
           <button class="p-btn" onclick="closeFullscreenPlayer()">
             <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -705,11 +810,11 @@
     </div>
   </div>
 
-  <!-- النافذة المنبثقة للبحث والإعدادات (طبقة 400) -->
+  <!-- النافذة المنبثقة (طبقة 400) -->
   <div class="modal" id="modalBox" onclick="if(event.target===this) closeModal()">
     <div class="modal-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 id="modalTitle" style="font-size:17px;font-weight:900;">ServTV</h3>
+        <h3 id="modalTitle" style="font-size:16px;font-weight:900;">ServTV</h3>
         <button class="circle-icon-btn" onclick="closeModal()">
           <svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -722,14 +827,22 @@
     const CF_WORKER_URL = "https://sweet-dew-50e6.reemoh7249.workers.dev";
     const API_URL = "https://raw.githubusercontent.com/krkrkrkr7249-glitch/My-movies-api/main/movies.json";
 
+    const DEFAULT_PLANS = [
+      { title: "اشتراك شهر", price: "10 ريال", note: "تجربة", featured: false },
+      { title: "اشتراك 3 شهور", price: "25 ريال", note: "الأكثر طلباً", featured: false },
+      { title: "اشتراك 6 شهور", price: "40 ريال", note: "توفير", featured: false },
+      { title: "سنة + 3 شهور زيادة", price: "65 ريال", note: "15 شهر VIP", featured: true }
+    ];
+
     let store = {
-      app_name: "ServTV", logo_url: "", whatsapp_number: "",
-      telegram_user: "", telegram_channel: "", activation_codes: [],
+      app_name: "ServTV", app_badge: "متجر سيرف", logo_url: "", site_icon_url: "",
+      whatsapp_number: "", telegram_user: "", telegram_channel: "",
+      top_notice: "", pricing_plans: DEFAULT_PLANS, activation_codes: [],
       featured: [], live_channels: [], live_categories: []
     };
 
-    let prefs = JSON.parse(localStorage.getItem("servtv_cinema_v1") || "null") || {
-      favorites: [], history: [], theme: "obsidian",
+    let prefs = JSON.parse(localStorage.getItem("servtv_serv_v2") || "null") || {
+      favorites: [], history: [], theme: "serv",
       activatedCode: null, freeMode: false, xtream: null
     };
 
@@ -739,14 +852,16 @@
     };
 
     window._itemBank = [];
-    window._catSheetItems = [];
+    window._catSheetAll = [];
+    window._catSheetFiltered = [];
+    window._catSheetRenderCount = 60;
     window._seasonsMap = {};
 
     let heroIdx = 0, currentHeroItem = null, heroTimer = null;
     let activeDetailItem = null, activeDetailCategory = "", activePlayerItem = null;
     let barTimer = null, hlsInstance = null;
 
-    function savePrefs() { localStorage.setItem("servtv_cinema_v1", JSON.stringify(prefs)); }
+    function savePrefs() { localStorage.setItem("servtv_serv_v2", JSON.stringify(prefs)); }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -781,6 +896,30 @@
         return `${CF_WORKER_URL.replace(/\/$/, "")}/?url=${encodeURIComponent(rawUrl)}`;
       }
       return rawUrl.replace(/^http:\/\//i, "https://");
+    }
+
+    function renderPricingHtml() {
+      const plans = (Array.isArray(store.pricing_plans) && store.pricing_plans.length) ? store.pricing_plans : DEFAULT_PLANS;
+      return plans.map(p => `
+        <div class="plan-mini-card ${p.featured ? "featured-plan" : ""}" onclick="orderPlan('${escHtml(p.title)} - ${escHtml(p.price)}')">
+          <div class="plan-dur">${escHtml(p.title)}</div>
+          <div class="plan-price-row">
+            <span class="plan-price">${escHtml(p.price)}</span>
+            ${p.note ? `<span class="plan-tag">${escHtml(p.note)}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function orderPlan(planLabel) {
+      const waRaw = (store.whatsapp_number || "").replace(/\D/g, "");
+      const waLink = waRaw ? (waRaw.startsWith("0") ? "966" + waRaw.slice(1) : waRaw) : "";
+      const msg = encodeURIComponent(`السلام عليكم، أرغب في الاشتراك في باقة (${planLabel}) لتطبيق ${store.app_name || "ServTV"}`);
+      if (waLink) {
+        window.open(`https://wa.me/${waLink}?text=${msg}`, "_blank");
+      } else {
+        openSupportModal(true);
+      }
     }
 
     async function xtreamFetch(action, extraParams = "") {
@@ -918,6 +1057,8 @@
       const vip = isVipActive();
       scr.style.display = (vip || prefs.freeMode) ? "none" : "flex";
       document.getElementById("lockAppName").textContent = store.app_name || "ServTV";
+      document.getElementById("lockPlansGrid").innerHTML = renderPricingHtml();
+      document.getElementById("accountPlansGrid").innerHTML = renderPricingHtml();
       const st = document.getElementById("membershipStatusTxt");
       if (st) st.textContent = vip ? `اشتراك VIP مفعّل (${prefs.activatedCode || "مباشر"})` : "وضع المعاينة المجانية";
     }
@@ -928,6 +1069,7 @@
 
     function openActivationPrompt() {
       document.getElementById("actCodeInput").value = prefs.activatedCode || "";
+      document.getElementById("lockPlansGrid").innerHTML = renderPricingHtml();
       document.getElementById("activationScreen").style.display = "flex";
     }
 
@@ -952,26 +1094,42 @@
         if (prefs.xtream) loadXtreamLibrary(false);
         else showToast("تم تفعيل الكود بنجاح");
       } else {
-        showToast("الكود غير صحيح، تواصل معنا للحصول على كود");
+        showToast("الكود غير صحيح، اختر باقة بالأسفل للحصول على كود");
       }
     }
 
     function applyBranding() {
       const name = store.app_name || "ServTV";
-      document.title = name;
+      const badge = store.app_badge || "متجر سيرف";
+      document.title = `${name} - ${badge}`;
       document.getElementById("appName").textContent = name;
+      document.getElementById("storeBadgeTxt").textContent = badge;
       document.getElementById("accTitle").textContent = name;
+
       const fallback = name.slice(0, 2).toUpperCase();
-      const logo = (store.logo_url && store.logo_url.startsWith("http")) ? `<img src="${store.logo_url}" alt="">` : fallback;
-      document.getElementById("headerLogo").innerHTML = logo;
-      document.getElementById("lockLogo").innerHTML = logo;
+      const hasLogo = store.logo_url && (store.logo_url.startsWith("http") || store.logo_url.startsWith("data:image"));
+      const logoHtml = hasLogo ? `<img src="${store.logo_url}" alt="">` : fallback;
+      document.getElementById("headerLogo").innerHTML = logoHtml;
+      document.getElementById("lockLogo").innerHTML = logoHtml;
+
+      const iconUrl = store.site_icon_url || (hasLogo ? store.logo_url : "");
+      if (iconUrl) {
+        document.getElementById("siteFavicon").href = iconUrl;
+        document.getElementById("appleTouchIcon").href = iconUrl;
+      }
+
+      const nBar = document.getElementById("topNoticeBar");
+      if (store.top_notice) {
+        document.getElementById("topNoticeText").textContent = store.top_notice;
+        nBar.style.display = "block";
+      } else nBar.style.display = "none";
     }
 
     function applyTheme() {
-      document.documentElement.setAttribute("data-theme", prefs.theme || "obsidian");
-      ["obsidian", "royal", "gold", "light"].forEach(t => {
+      document.documentElement.setAttribute("data-theme", prefs.theme || "serv");
+      ["serv", "obsidian", "gold", "light"].forEach(t => {
         const b = document.getElementById("theme-" + t);
-        if (b) b.classList.toggle("active", (prefs.theme || "obsidian") === t);
+        if (b) b.classList.toggle("active", (prefs.theme || "serv") === t);
       });
     }
 
@@ -984,8 +1142,8 @@
       document.getElementById("page-" + page).classList.add("active");
       document.querySelectorAll(".dock-item").forEach(n => n.classList.remove("active"));
       document.getElementById("nav-" + page).classList.add("active");
-      if (page === "movies") renderMovieCategories("");
-      if (page === "series") renderSeriesCategories("");
+      if (page === "movies") renderMovieCategories(document.getElementById("movieCatSearchInput")?.value || "");
+      if (page === "series") renderSeriesCategories(document.getElementById("seriesCatSearchInput")?.value || "");
       if (page === "live") renderLiveCategories("");
       if (page === "account") renderAccountInfo();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -999,12 +1157,24 @@
       document.getElementById("liveHomeSection").style.display = (mode === "all" || mode === "live") ? "block" : "none";
     }
 
+    function setCatPreset(kind, kw, btn) {
+      btn.parentElement.querySelectorAll(".q-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (kind === "movie") {
+        document.getElementById("movieCatSearchInput").value = kw;
+        renderMovieCategories(kw);
+      } else {
+        document.getElementById("seriesCatSearchInput").value = kw;
+        renderSeriesCategories(kw);
+      }
+    }
+
     function movieCardHtml(item, idx, catLabel) {
       const hasImg = item.poster_url && item.poster_url.startsWith("http");
       return `
         <div class="m-card" onclick="openItemByIdx(${idx}, '${escHtml(catLabel)}')">
           <div class="m-poster-box">
-            <div class="m-fallback">${escHtml((item.title || "VIP").slice(0, 12))}</div>
+            <div class="m-fallback">${escHtml((item.title || "VIP").slice(0, 14))}</div>
             ${item.rating ? `<span class="m-badge">★ ${escHtml(item.rating)}</span>` : ""}
             ${hasImg ? `<img src="${item.poster_url}" alt="" loading="lazy" onerror="this.remove()">` : ""}
           </div>
@@ -1063,8 +1233,8 @@
       if (!xtState.connected || !xtState.vodCats.length) {
         document.getElementById("movieCatBadge").textContent = "VIP";
         document.getElementById("movieCategoriesGrid").innerHTML = `
-          <div style="grid-column:span 2;text-align:center;padding:26px 14px;background:var(--card);border-radius:18px;border:1px solid var(--border);">
-            <p style="font-size:14px;font-weight:800;margin-bottom:12px;">اضغط لتحديث والاتصال بمكتبة الأفلام</p>
+          <div style="grid-column:span 2;text-align:center;padding:24px 14px;background:var(--card);border-radius:18px;border:1px solid var(--border);">
+            <p style="font-size:13px;font-weight:800;margin-bottom:12px;">اضغط لتحديث والاتصال بمكتبة الأفلام</p>
             <button class="btn-block-primary" onclick="loadXtreamLibrary(false)">تحديث السيرفر الآن</button>
           </div>
         `;
@@ -1085,8 +1255,8 @@
       if (!xtState.connected || !xtState.seriesCats.length) {
         document.getElementById("seriesCatBadge").textContent = "VIP";
         document.getElementById("seriesCategoriesGrid").innerHTML = `
-          <div style="grid-column:span 2;text-align:center;padding:26px 14px;background:var(--card);border-radius:18px;border:1px solid var(--border);">
-            <p style="font-size:14px;font-weight:800;margin-bottom:12px;">اضغط لتحديث والاتصال بمكتبة المسلسلات</p>
+          <div style="grid-column:span 2;text-align:center;padding:24px 14px;background:var(--card);border-radius:18px;border:1px solid var(--border);">
+            <p style="font-size:13px;font-weight:800;margin-bottom:12px;">اضغط لتحديث والاتصال بمكتبة المسلسلات</p>
             <button class="btn-block-primary" onclick="loadXtreamLibrary(false)">تحديث السيرفر الآن</button>
           </div>
         `;
@@ -1107,8 +1277,8 @@
       if (!xtState.connected || !xtState.liveCats.length) {
         document.getElementById("liveCatBadge").textContent = "VIP";
         document.getElementById("liveCategoriesGrid").innerHTML = `
-          <div style="grid-column:span 2;text-align:center;padding:26px 14px;background:var(--card);border-radius:18px;border:1px solid var(--border);">
-            <p style="font-size:14px;font-weight:800;margin-bottom:12px;">اضغط لتحديث القنوات المباشرة</p>
+          <div style="grid-column:span 2;text-align:center;padding:24px 14px;background:var(--card);border-radius:18px;border:1px solid var(--border);">
+            <p style="font-size:13px;font-weight:800;margin-bottom:12px;">اضغط لتحديث القنوات المباشرة</p>
             <button class="btn-block-primary" onclick="loadXtreamLibrary(false)">تحديث السيرفر الآن</button>
           </div>
         `;
@@ -1124,22 +1294,48 @@
       `).join("");
     }
 
-    /* فتح قائمة التصنيف في نافذة مستقلة (طبقة 200) */
+    /* فتح جميع الأفلام أو جميع المسلسلات دفعة واحدة */
+    async function openAllCatalog(kind) {
+      const title = kind === "vod" ? "جميع الأفلام" : "جميع المسلسلات";
+      document.getElementById("catSheetTitle").textContent = title;
+      document.getElementById("catSheetCount").textContent = "جاري الجلب...";
+      document.getElementById("catSheetSearch").value = "";
+      document.getElementById("catSheetMoreWrap").innerHTML = "";
+      document.getElementById("catSheetGrid").innerHTML = `<p style="color:var(--muted);grid-column:span 3;text-align:center;padding:30px 0;">جاري تحميل المكتبة الكاملة...</p>`;
+      document.getElementById("categorySheet").classList.add("open");
+
+      try {
+        const action = kind === "vod" ? "get_vod_streams" : "get_series";
+        const raw = await xtreamFetch(action, "");
+        window._catSheetAll = (Array.isArray(raw) ? raw : []).map(x => kind === "vod" ? mapXtreamVod(x) : mapXtreamSeries(x));
+        window._catSheetFiltered = window._catSheetAll;
+        window._catSheetRenderCount = 60;
+        renderCategorySheetPage(title);
+      } catch {
+        document.getElementById("catSheetGrid").innerHTML = `<p style="color:#ef4444;grid-column:span 3;text-align:center;padding:30px 0;">تعذر تحميل القائمة الكاملة.</p>`;
+      }
+    }
+
+    /* فتح تصنيف محدد */
     async function openCategorySheet(kind, catId, catName) {
       document.getElementById("catSheetTitle").textContent = catName;
+      document.getElementById("catSheetCount").textContent = "";
       document.getElementById("catSheetSearch").value = "";
+      document.getElementById("catSheetMoreWrap").innerHTML = "";
       document.getElementById("catSheetGrid").innerHTML = `<p style="color:var(--muted);grid-column:span 3;text-align:center;padding:30px 0;">جاري تحميل المحتوى...</p>`;
       document.getElementById("categorySheet").classList.add("open");
 
       try {
         const action = kind === "vod" ? "get_vod_streams" : (kind === "series" ? "get_series" : "get_live_streams");
         const raw = await xtreamFetch(action, `&category_id=${encodeURIComponent(catId)}`);
-        window._catSheetItems = (Array.isArray(raw) ? raw : []).slice(0, 240).map(x => {
+        window._catSheetAll = (Array.isArray(raw) ? raw : []).map(x => {
           if (kind === "vod") return mapXtreamVod(x);
           if (kind === "series") return mapXtreamSeries(x);
           return mapXtreamLive(x);
         });
-        renderCategorySheetGrid(window._catSheetItems, catName);
+        window._catSheetFiltered = window._catSheetAll;
+        window._catSheetRenderCount = 60;
+        renderCategorySheetPage(catName);
       } catch {
         document.getElementById("catSheetGrid").innerHTML = `<p style="color:#ef4444;grid-column:span 3;text-align:center;padding:30px 0;">تعذر تحميل محتوى هذا القسم.</p>`;
       }
@@ -1147,21 +1343,37 @@
 
     function filterCategorySheet(q) {
       const term = (q || "").trim().toLowerCase();
-      const filtered = (window._catSheetItems || []).filter(it => (it.title || "").toLowerCase().includes(term));
-      renderCategorySheetGrid(filtered, document.getElementById("catSheetTitle").textContent);
+      window._catSheetFiltered = window._catSheetAll.filter(it => (it.title || "").toLowerCase().includes(term));
+      window._catSheetRenderCount = 60;
+      renderCategorySheetPage(document.getElementById("catSheetTitle").textContent);
     }
 
-    function renderCategorySheetGrid(list, catName) {
-      document.getElementById("catSheetGrid").innerHTML = list.length
-        ? list.map(it => movieCardHtml(it, registerItem(it), catName)).join("")
+    function loadMoreCategorySheet() {
+      window._catSheetRenderCount += 60;
+      renderCategorySheetPage(document.getElementById("catSheetTitle").textContent);
+    }
+
+    function renderCategorySheetPage(catName) {
+      const total = window._catSheetFiltered.length;
+      document.getElementById("catSheetCount").textContent = `${total} عمل متاح`;
+      const slice = window._catSheetFiltered.slice(0, window._catSheetRenderCount);
+      document.getElementById("catSheetGrid").innerHTML = slice.length
+        ? slice.map(it => movieCardHtml(it, registerItem(it), catName)).join("")
         : `<p style="color:var(--muted);grid-column:span 3;text-align:center;padding:24px 0;">لا توجد نتائج مطابقة.</p>`;
+
+      const moreWrap = document.getElementById("catSheetMoreWrap");
+      if (total > window._catSheetRenderCount) {
+        moreWrap.innerHTML = `<button class="cta-primary" onclick="loadMoreCategorySheet()">عرض المزيد (${total - window._catSheetRenderCount} متبقي)</button>`;
+      } else {
+        moreWrap.innerHTML = "";
+      }
     }
 
     function closeCategorySheet() {
       document.getElementById("categorySheet").classList.remove("open");
     }
 
-    /* صفحة تفاصيل الفيلم أو المسلسل (طبقة 300 — تظهر فوق القائمة فوراً) */
+    /* صفحة تفاصيل الفيلم أو المسلسل (طبقة 300) */
     async function openDetailsView(item, catName = "") {
       if (!item) return;
       activeDetailItem = item;
@@ -1259,7 +1471,7 @@
         : `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>إضافة إلى قائمتي</span>`;
     }
 
-    /* مشغل ملء الشاشة المدمج عبر جسر السيرفر */
+    /* مشغل ملء الشاشة المدمج */
     function startFullscreenPlayer(item) {
       if (!item || !item.stream_url) return showToast("لا يوجد رابط بث متاح");
       activePlayerItem = item;
@@ -1270,7 +1482,7 @@
       hud.classList.remove("hidden-hud");
       document.getElementById("fullscreenPlayer").classList.add("open");
       document.getElementById("nativeTitleTxt").textContent = item.title || "تشغيل";
-      document.getElementById("nativeSubTxt").textContent = activeDetailCategory || "سيرفر VIP";
+      document.getElementById("nativeSubTxt").textContent = store.app_badge || "متجر سيرف";
 
       if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
 
@@ -1307,7 +1519,7 @@
           tryLoadSource(candidates[attemptIdx]);
         } else {
           playWrap.innerHTML = `
-            <div style="text-align:center;background:rgba(15,17,24,0.92);padding:16px 20px;border-radius:18px;border:1px solid rgba(255,255,255,0.16);">
+            <div style="text-align:center;background:rgba(9,19,15,0.94);padding:16px 20px;border-radius:18px;border:1px solid rgba(16,185,129,0.3);">
               <p style="font-size:13px;font-weight:800;color:#fff;margin-bottom:10px;">صيغة هذا الملف تتطلب مشغلاً خارجياً</p>
               <div style="display:flex;gap:8px;justify-content:center;">
                 <button class="cta-primary" style="padding:9px 16px;font-size:12px;" onclick="copyValue('${item.raw_url || item.stream_url}', 'رابط الفيلم')">نسخ الرابط</button>
@@ -1455,13 +1667,16 @@
       const tgUser = (store.telegram_user || "").replace(/^@/, "");
       const tgChan = (store.telegram_channel || "").replace(/^@/, "");
 
-      let html = `<p style="color:var(--muted);font-size:13px;text-align:center;margin-bottom:14px;">تواصل معنا للحصول على كود التفعيل وفتح جميع الأفلام والمسلسلات.</p>`;
+      let html = `
+        <p style="color:var(--muted);font-size:12px;text-align:center;margin-bottom:10px;">اختر الباقة المناسبة أو تواصل معنا مباشرة:</p>
+        <div class="plans-mini-grid">${renderPricingHtml()}</div>
+      `;
       if (waLink) html += `<a class="btn-block-primary" style="text-decoration:none;" href="https://wa.me/${waLink}?text=${waMsg}" target="_blank">تواصل عبر واتساب</a>`;
       if (tgUser) html += `<a class="btn-block-secondary" style="text-decoration:none;" href="https://t.me/${tgUser}" target="_blank">تواصل عبر تليجرام</a>`;
-      if (tgChan) html += `<a class="btn-block-secondary" style="text-decoration:none;" href="https://t.me/${tgChan}" target="_blank">قناة التحديثات</a>`;
-      if (!waLink && !tgUser && !tgChan) html += `<p style="color:var(--muted);text-align:center;">أضف بيانات التواصل من لوحة الأدمن.</p>`;
+      if (tgChan) html += `<a class="btn-block-secondary" style="text-decoration:none;" href="https://t.me/${tgChan}" target="_blank">قناة متجر سيرف</a>`;
+      if (!waLink && !tgUser && !tgChan) html += `<p style="color:var(--muted);font-size:12px;text-align:center;">أضف رقم الواتساب ويوزر التليجرام من لوحة الأدمن.</p>`;
 
-      document.getElementById("modalTitle").textContent = forCode ? "طلب كود اشتراك VIP" : "تواصل معنا";
+      document.getElementById("modalTitle").textContent = forCode ? "باقات وطلب كود VIP" : "تواصل معنا";
       document.getElementById("modalBody").innerHTML = html;
       document.getElementById("modalBox").classList.add("open");
     }
