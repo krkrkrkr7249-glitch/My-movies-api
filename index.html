@@ -106,7 +106,6 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* شاشة التفعيل VIP + باقات الأسعار */
     .lock-screen {
       position: fixed; inset: 0; z-index: 600;
       background: radial-gradient(circle at 50% 0%, rgba(6, 95, 70, 0.35), transparent 55%), var(--bg);
@@ -129,7 +128,6 @@
     }
     .lock-emblem img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* بطاقات الأسعار الصغيرة */
     .plans-mini-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
       margin: 12px 0 14px; text-align: right;
@@ -138,7 +136,6 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: 12px; padding: 8px 10px; cursor: pointer;
       display: flex; flex-direction: column; justify-content: space-between;
-      transition: border-color 0.2s ease;
     }
     .plan-mini-card.featured-plan {
       border-color: rgba(229, 185, 76, 0.45);
@@ -149,7 +146,6 @@
     .plan-price { font-size: 12px; font-weight: 900; color: var(--gold); }
     .plan-tag { font-size: 9px; font-weight: 800; color: #34d399; background: rgba(16, 185, 129, 0.14); padding: 1px 6px; border-radius: 6px; }
 
-    /* الشريط العلوي */
     .top-bar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 90;
       display: flex; justify-content: space-between; align-items: center;
@@ -194,7 +190,6 @@
     }
     .notice-strip span { display: inline-block; animation: marquee 16s linear infinite; }
 
-    /* واجهة العرض الرئيسية */
     .cinema-hero {
       position: relative; width: 100%; height: calc(415px + var(--safe-top));
       background-size: cover; background-position: center top; background-color: var(--bg-elevated);
@@ -204,8 +199,7 @@
     }
     .cinema-hero::before {
       content: ""; position: absolute; inset: 0;
-      background:
-        linear-gradient(to top, var(--bg) 5%, rgba(4, 9, 7, 0.52) 50%, rgba(4, 9, 7, 0.78) 100%);
+      background: linear-gradient(to top, var(--bg) 5%, rgba(4, 9, 7, 0.52) 50%, rgba(4, 9, 7, 0.78) 100%);
       z-index: 1;
     }
     .hero-inner { position: relative; z-index: 2; text-align: right; }
@@ -229,7 +223,6 @@
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
     }
 
-    /* شريط الفلاتر السريعة */
     .quick-tabs {
       display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 12px; scrollbar-width: none;
     }
@@ -241,7 +234,6 @@
     }
     .q-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* الصفوف الأفقية وبطاقات البوستر */
     .page { display: none; }
     .page.active { display: block; animation: fadeIn 0.22s ease; }
     .sub-wrap { padding: calc(var(--safe-top) + 58px) 16px 16px; }
@@ -278,7 +270,6 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right;
     }
 
-    /* بطاقات البث المباشر */
     .live-tile {
       min-width: 150px; background: var(--card); border: 1px solid var(--border);
       border-radius: 15px; padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
@@ -286,7 +277,6 @@
     .live-dot-tag { font-size: 10px; font-weight: 900; color: #34d399; display: inline-flex; align-items: center; gap: 4px; }
     .live-title-txt { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* زر عرض كل الأفلام / كل المسلسلات + شبكة التصنيفات الذكية */
     .all-catalog-btn {
       width: 100%; background: linear-gradient(135deg, var(--primary-dark), #047857);
       border: 1px solid rgba(229, 185, 76, 0.35); border-radius: 16px;
@@ -314,7 +304,6 @@
     .genre-card h4 { font-size: 12.5px; font-weight: 800; line-height: 1.35; padding-right: 6px; word-break: break-word; }
     .genre-arrow { color: var(--muted); flex-shrink: 0; }
 
-    /* نافذة تصفح محتوى التصنيف (طبقة 200) */
     .cat-sheet {
       position: fixed; inset: 0; z-index: 200; background: var(--bg);
       display: none; flex-direction: column;
@@ -331,7 +320,6 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .grid-3 .m-card { width: 100%; min-width: 0; }
 
-    /* صفحة تفاصيل الفيلم أو المسلسل (طبقة 300) */
     .details-screen {
       position: fixed; inset: 0; z-index: 300; background: var(--bg);
       overflow-y: auto; display: none; padding-bottom: calc(var(--safe-bottom) + 40px);
@@ -372,7 +360,6 @@
       display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; margin-bottom: 14px;
     }
 
-    /* المواسم والحلقات */
     .season-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .season-pills::-webkit-scrollbar { display: none; }
     .s-pill {
@@ -386,7 +373,6 @@
       padding: 11px 6px; text-align: center; font-size: 12px; font-weight: 800; cursor: pointer;
     }
 
-    /* مشغل ملء الشاشة (طبقة 500) */
     .player-overlay { position: fixed; inset: 0; z-index: 500; background: #000; display: none; flex-direction: column; justify-content: space-between; user-select: none; }
     .player-overlay.open { display: flex; }
     .player-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; z-index: 1; }
@@ -417,7 +403,6 @@
     .p-seek input { flex: 1; accent-color: var(--primary); height: 4px; }
     .p-time { font-size: 11px; color: #e2e8f0; font-weight: 700; min-width: 42px; }
 
-    /* حسابي والإعدادات */
     .acc-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
     .menu-list { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
     .menu-row { padding: 13px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); font-size: 13.5px; font-weight: 700; cursor: pointer; }
@@ -426,7 +411,6 @@
     .seg-opt { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 11px; padding: 9px 4px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .seg-opt.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* الشريط السفلي العائم */
     .bottom-dock {
       position: fixed; bottom: calc(var(--safe-bottom) + 6px); left: 14px; right: 14px; z-index: 100;
       background: rgba(9, 19, 15, 0.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
@@ -440,7 +424,6 @@
     }
     .dock-item.active { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; }
 
-    /* النافذة المنبثقة (طبقة 400) */
     .modal {
       position: fixed; inset: 0; z-index: 400; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(10px);
       display: none; align-items: flex-end; justify-content: center;
@@ -469,7 +452,6 @@
       <input id="actCodeInput" class="search-field" style="text-align:center;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;" placeholder="SERV-XXXX" dir="ltr" />
       <button class="btn-block-primary" style="margin-bottom:8px;" onclick="verifyActivationCode()">تفعيل الكود الآن</button>
 
-      <!-- باقات الأسعار بخط صغير -->
       <div style="text-align:right;margin-top:12px;">
         <span style="font-size:11px;font-weight:800;color:var(--gold);">باقات الاشتراك المتاحة (اضغط لطلب الباقة):</span>
         <div class="plans-mini-grid" id="lockPlansGrid"></div>
@@ -571,7 +553,6 @@
       <span class="badge-emerald" id="movieCatBadge">0</span>
     </div>
 
-    <!-- زر عرض كل الأفلام -->
     <div class="all-catalog-btn" onclick="openAllCatalog('vod')">
       <div>
         <h3>عرض كل الأفلام</h3>
@@ -600,7 +581,6 @@
       <span class="badge-emerald" id="seriesCatBadge">0</span>
     </div>
 
-    <!-- زر عرض كل المسلسلات -->
     <div class="all-catalog-btn" onclick="openAllCatalog('series')">
       <div>
         <h3>عرض كل المسلسلات</h3>
@@ -645,7 +625,6 @@
       </div>
     </div>
 
-    <!-- باقات الأسعار في حسابي -->
     <div class="acc-card">
       <div style="font-size:13px;font-weight:900;color:var(--gold);margin-bottom:4px;">أسعار الاشتراك في متجر سيرف</div>
       <p style="font-size:11px;color:var(--muted);margin-bottom:6px;">اختر الباقة المناسبة لطلبها أو تجديد اشتراكك مباشرة:</p>
@@ -654,7 +633,7 @@
 
     <div class="menu-list">
       <div class="menu-row" onclick="openActivationPrompt()"><span>إدخال أو تغيير كود VIP</span><span style="color:#34d399;">تفعيل ›</span></div>
-      <div class="menu-row" onclick="openXtreamManualModal()"><span>بيانات سيرفر Xtream</span><span id="xtreamStatusBadge" style="color:#10b981;">متصل ›</span></div>
+      <div class="menu-row" onclick="openXtreamManualModal()"><span>بيانات سيرفر Xtream (لتشغيلها في Var Player)</span><span id="xtreamStatusBadge" style="color:#10b981;">عرض ›</span></div>
       <div class="menu-row" onclick="openListModal('قائمتي المفضلة', prefs.favorites)"><span>قائمتي المفضلة</span><span id="favCountLabel">0 ›</span></div>
       <div class="menu-row" onclick="openListModal('سجل المشاهدة', prefs.history)"><span>سجل المشاهدة</span><span id="histCountBadge">0 ›</span></div>
       <div class="menu-row" onclick="openSupportModal(true)"><span>تواصل معنا عبر واتساب وتليجرام</span><span>›</span></div>
@@ -741,14 +720,14 @@
     </div>
   </div>
 
-  <!-- مشغل ملء الشاشة (طبقة 500) -->
+  <!-- مشغل ملء الشاشة المدمج (طبقة 500) -->
   <div class="player-overlay" id="fullscreenPlayer">
     <div class="player-stage" id="playerStage" onclick="toggleNativeHud()"></div>
 
     <div class="player-hud" id="nativePlayerHud">
       <div class="p-top">
         <div style="display:flex;gap:8px;align-items:center;">
-          <button class="p-tag-btn" onclick="copyValue(activePlayerItem?.raw_url || activePlayerItem?.stream_url, 'رابط البث')">نسخ الرابط</button>
+          <button class="p-tag-btn" onclick="copyValue(activePlayerItem?.raw_url || activePlayerItem?.stream_url, 'رابط البث لـ Var Player')">نسخ لـ Var Player</button>
           <button class="p-tag-btn" onclick="openInVLC(activePlayerItem?.raw_url || activePlayerItem?.stream_url)">VLC</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px;max-width:60%;">
@@ -867,7 +846,7 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2500);
+      setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function escHtml(str) {
@@ -993,16 +972,19 @@
       const base = normalizeHost(xt.url);
       const ext = v.container_extension || "mp4";
       const rawUrl = `${base}/movie/${xt.user}/${xt.pass}/${v.stream_id}.${ext}`;
+      const mp4Alt = `${base}/movie/${xt.user}/${xt.pass}/${v.stream_id}.mp4`;
       const hlsAlt = `${base}/movie/${xt.user}/${xt.pass}/${v.stream_id}.m3u8`;
       return {
         title: v.name || "فيلم",
         type: "فيلم",
+        ext: ext.toUpperCase(),
         rating: v.rating && Number(v.rating) > 0 ? String(v.rating) : "",
         poster_url: v.stream_icon || "",
         backdrop_url: v.stream_icon || "",
         raw_url: rawUrl,
         stream_url: proxyStreamUrl(rawUrl),
-        alt_url: proxyStreamUrl(hlsAlt)
+        alt_url: proxyStreamUrl(mp4Alt),
+        hls_url: proxyStreamUrl(hlsAlt)
       };
     }
 
@@ -1294,7 +1276,6 @@
       `).join("");
     }
 
-    /* فتح جميع الأفلام أو جميع المسلسلات دفعة واحدة */
     async function openAllCatalog(kind) {
       const title = kind === "vod" ? "جميع الأفلام" : "جميع المسلسلات";
       document.getElementById("catSheetTitle").textContent = title;
@@ -1316,7 +1297,6 @@
       }
     }
 
-    /* فتح تصنيف محدد */
     async function openCategorySheet(kind, catId, catName) {
       document.getElementById("catSheetTitle").textContent = catName;
       document.getElementById("catSheetCount").textContent = "";
@@ -1373,7 +1353,6 @@
       document.getElementById("categorySheet").classList.remove("open");
     }
 
-    /* صفحة تفاصيل الفيلم أو المسلسل (طبقة 300) */
     async function openDetailsView(item, catName = "") {
       if (!item) return;
       activeDetailItem = item;
@@ -1447,6 +1426,7 @@
       document.getElementById("detEpisodesGrid").innerHTML = eps.map(ep => {
         const ext = ep.container_extension || "mp4";
         const rawUrl = `${base}/series/${xt.user}/${xt.pass}/${ep.id}.${ext}`;
+        const mp4Alt = `${base}/series/${xt.user}/${xt.pass}/${ep.id}.mp4`;
         const hlsAlt = `${base}/series/${xt.user}/${xt.pass}/${ep.id}.m3u8`;
         const epObj = {
           title: `${activeDetailItem.title} - م${sKey} ح${ep.episode_num}`,
@@ -1454,7 +1434,8 @@
           poster_url: activeDetailItem.poster_url,
           raw_url: rawUrl,
           stream_url: proxyStreamUrl(rawUrl),
-          alt_url: proxyStreamUrl(hlsAlt)
+          alt_url: proxyStreamUrl(mp4Alt),
+          hls_url: proxyStreamUrl(hlsAlt)
         };
         const eIdx = registerItem(epObj);
         return `<div class="ep-card" onclick="startFullscreenPlayer(window._itemBank[${eIdx}])">الحلقة ${ep.episode_num}</div>`;
@@ -1471,7 +1452,6 @@
         : `<svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>إضافة إلى قائمتي</span>`;
     }
 
-    /* مشغل ملء الشاشة المدمج */
     function startFullscreenPlayer(item) {
       if (!item || !item.stream_url) return showToast("لا يوجد رابط بث متاح");
       activePlayerItem = item;
@@ -1491,7 +1471,7 @@
       stage.innerHTML = `<video id="nativeVideoPlayer" playsinline webkit-playsinline autoplay controls></video>`;
       const vid = document.getElementById("nativeVideoPlayer");
 
-      const candidates = [item.stream_url, item.alt_url, item.raw_url].filter(Boolean);
+      const candidates = [...new Set([item.stream_url, item.alt_url, item.hls_url, item.raw_url].filter(Boolean))];
       let attemptIdx = 0;
 
       function tryLoadSource(srcUrl) {
@@ -1519,10 +1499,11 @@
           tryLoadSource(candidates[attemptIdx]);
         } else {
           playWrap.innerHTML = `
-            <div style="text-align:center;background:rgba(9,19,15,0.94);padding:16px 20px;border-radius:18px;border:1px solid rgba(16,185,129,0.3);">
-              <p style="font-size:13px;font-weight:800;color:#fff;margin-bottom:10px;">صيغة هذا الملف تتطلب مشغلاً خارجياً</p>
-              <div style="display:flex;gap:8px;justify-content:center;">
-                <button class="cta-primary" style="padding:9px 16px;font-size:12px;" onclick="copyValue('${item.raw_url || item.stream_url}', 'رابط الفيلم')">نسخ الرابط</button>
+            <div style="text-align:center;background:rgba(9,19,15,0.95);padding:16px 18px;border-radius:18px;border:1px solid rgba(16,185,129,0.35);max-width:320px;">
+              <p style="font-size:13px;font-weight:900;color:#fff;margin-bottom:6px;">هذا الفيلم بصيغة MKV يتطلب مشغل خارجي</p>
+              <p style="font-size:11px;color:#a7f3d0;margin-bottom:12px;">انسخ الرابط وشغّله في Var Player أو اضغط فتح في VLC:</p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button class="cta-primary" style="padding:9px 14px;font-size:12px;" onclick="copyValue('${item.raw_url || item.stream_url}', 'الرابط — الصقه في Var Player')">نسخ لـ Var Player</button>
                 <button class="p-tag-btn" onclick="openInVLC('${item.raw_url || item.stream_url}')">فتح في VLC</button>
               </div>
             </div>
@@ -1640,12 +1621,14 @@
 
     function openXtreamManualModal() {
       const xt = prefs.xtream || { url: "", user: "", pass: "" };
-      document.getElementById("modalTitle").textContent = "بيانات سيرفر Xtream";
+      document.getElementById("modalTitle").textContent = "بيانات سيرفر Xtream / Var Player";
       document.getElementById("modalBody").innerHTML = `
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">يمكنك استخدام هذه البيانات داخل تطبيقنا أو نسخها لتطبيق Var Player:</p>
         <input id="xtHostIn" class="search-field" dir="ltr" placeholder="Host URL (http://...)" value="${xt.url}" />
         <input id="xtUserIn" class="search-field" dir="ltr" placeholder="Username" value="${xt.user}" />
         <input id="xtPassIn" class="search-field" dir="ltr" placeholder="Password" value="${xt.pass}" />
         <button class="btn-block-primary" onclick="saveManualXtream()">حفظ وتحديث المكتبة</button>
+        ${xt.url ? `<button class="btn-block-secondary" onclick="copyValue('Host: ${xt.url}\\nUser: ${xt.user}\\nPass: ${xt.pass}', 'بيانات Var Player')">نسخ البيانات لتطبيق Var Player</button>` : ""}
       `;
       document.getElementById("modalBox").classList.add("open");
     }
@@ -1684,7 +1667,7 @@
     function renderAccountInfo() {
       document.getElementById("favCountLabel").textContent = `${prefs.favorites.length} ›`;
       document.getElementById("histCountBadge").textContent = `${prefs.history.length} ›`;
-      document.getElementById("xtreamStatusBadge").textContent = xtState.connected ? "متصل ✓" : "إعادة اتصال ›";
+      document.getElementById("xtreamStatusBadge").textContent = xtState.connected ? "متصل ✓" : "عرض ›";
     }
 
     function clearData(type) {
