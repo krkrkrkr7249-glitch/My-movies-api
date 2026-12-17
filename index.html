@@ -9597,5 +9597,218 @@
   })();
 </script>
 <!-- ==================== END SECTION 5 ==================== -->
+<!-- ==================== SECTION 6: الأداء والتخزين الفوري ووضع عدم الاتصال (46 - 48) ==================== -->
+<style id="serv-sec6-styles">
+  /* (48) شريط وضع عدم الاتصال بالإنترنت */
+  .offline-pill-bar {
+    position: fixed;
+    top: calc(var(--safe-top) + 54px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-18px);
+    z-index: 940;
+    background: rgba(127, 29, 29, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    color: #fef2f2;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s var(--spring);
+    white-space: nowrap;
+  }
+  .offline-pill-bar.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .offline-retry-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 10.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* (47) تحسين شكل الصور البديلة الأنيقة عند تعذر تحميل البوستر */
+  .m-poster-box .m-fallback {
+    background: radial-gradient(circle at 30% 20%, rgba(16, 185, 129, 0.22), transparent 62%),
+                linear-gradient(155deg, #0d1a15 0%, #152620 100%);
+    flex-direction: column;
+    gap: 6px;
+    color: #cbd5e1;
+    line-height: 1.35;
+  }
+  .m-poster-box .m-fallback::before {
+    content: "🎬";
+    font-size: 22px;
+    opacity: 0.72;
+  }
+  html[data-theme="light"] .m-poster-box .m-fallback {
+    background: radial-gradient(circle at 30% 20%, rgba(4, 120, 87, 0.14), transparent 62%),
+                linear-gradient(155deg, #e7f2ec 0%, #d7e8df 100%);
+    color: #1b4332;
+  }
+</style>
+
+<script id="serv-sec6-script">
+  (function () {
+    if (window._servSec6Loaded) return;
+    window._servSec6Loaded = true;
+
+    const SNAPSHOT_KEY = "servtv_instant_snapshot_v1";
+    const SNAPSHOT_MAX_AGE = 12 * 60 * 60 * 1000; // 12 ساعة
+
+    /* ================= (46) التخزين المؤقت الفوري لفتح التطبيق في 0 ثانية ================= */
+    function saveInstantSnapshot() {
+      try {
+        const payload = {
+          ts: Date.now(),
+          store: {
+            app_name: store.app_name,
+            app_badge: store.app_badge,
+            logo_url: store.logo_url,
+            site_icon_url: store.site_icon_url,
+            whatsapp_number: store.whatsapp_number,
+            telegram_user: store.telegram_user,
+            telegram_channel: store.telegram_channel,
+            top_notice: store.top_notice,
+            pricing_plans: store.pricing_plans,
+            featured: (store.featured || []).slice(0, 12),
+            matches_schedule: (store.matches_schedule || []).slice(0, 12)
+          },
+          xt: {
+            vodCats: (xtState.vodCats || []).slice(0, 120),
+            seriesCats: (xtState.seriesCats || []).slice(0, 120),
+            liveCats: (xtState.liveCats || []).slice(0, 120),
+            sampleMovies: (xtState.sampleMovies || []).slice(0, 24),
+            sampleSeries: (xtState.sampleSeries || []).slice(0, 24),
+            sampleLive: (xtState.sampleLive || []).slice(0, 24),
+            sportsChannels: (xtState.sportsChannels || []).slice(0, 30),
+            userInfo: xtState.userInfo || null
+          }
+        };
+        localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(payload));
+      } catch {}
+    }
+
+    function restoreInstantSnapshot() {
+      try {
+        const raw = localStorage.getItem(SNAPSHOT_KEY);
+        if (!raw) return false;
+        const snap = JSON.parse(raw);
+        if (!snap || !snap.ts || (Date.now() - snap.ts > SNAPSHOT_MAX_AGE)) return false;
+
+        if (snap.store && !store.featured?.length) {
+          store = { ...store, ...snap.store };
+        }
+        if (snap.xt && !xtState.sampleMovies?.length && prefs.xtream) {
+          xtState.vodCats = snap.xt.vodCats || [];
+          xtState.seriesCats = snap.xt.seriesCats || [];
+          xtState.liveCats = snap.xt.liveCats || [];
+          xtState.sampleMovies = snap.xt.sampleMovies || [];
+          xtState.sampleSeries = snap.xt.sampleSeries || [];
+          xtState.sampleLive = snap.xt.sampleLive || [];
+          xtState.sportsChannels = snap.xt.sportsChannels || [];
+          if (snap.xt.userInfo && !xtState.userInfo) xtState.userInfo = snap.xt.userInfo;
+          renderHome();
+          renderAccountInfo();
+          return true;
+        }
+      } catch {}
+      return false;
+    }
+
+    const _prevLoadXtream6 = window.loadXtreamLibrary;
+    if (typeof _prevLoadXtream6 === "function") {
+      window.loadXtreamLibrary = async function (silent = false) {
+        const res = await _prevLoadXtream6.apply(this, arguments);
+        if (xtState.connected) saveInstantSnapshot();
+        return res;
+      };
+    }
+
+    /* ================= تحسين استهلاك الذاكرة (_itemBank Deduplication) ================= */
+    const _itemKeyIndexMap = new Map();
+    window.registerItem = function (item) {
+      if (!item) return -1;
+      const key = `${item.type || ""}|${item.ep_id || item.stream_id || item.series_id || ""}|${item.title || ""}`;
+      if (_itemKeyIndexMap.has(key)) {
+        const existingIdx = _itemKeyIndexMap.get(key);
+        window._itemBank[existingIdx] = item;
+        return existingIdx;
+      }
+      const idx = window._itemBank.length;
+      window._itemBank.push(item);
+      _itemKeyIndexMap.set(key, idx);
+      return idx;
+    };
+
+    /* ================= (47) معالجة الصور المكسورة تلقائياً ================= */
+    document.addEventListener("error", function (e) {
+      const el = e.target;
+      if (el && el.tagName === "IMG") {
+        if (el.closest(".m-poster-box, .wide-thumb-box, .ep-thumb-box")) {
+          el.style.display = "none";
+        }
+      }
+    }, true);
+
+    /* ================= (48) وضع عدم الاتصال بالإنترنت ================= */
+    function ensureOfflineBanner() {
+      if (document.getElementById("offlinePillBar")) return;
+      const bar = document.createElement("div");
+      bar.id = "offlinePillBar";
+      bar.className = "offline-pill-bar";
+      bar.innerHTML = `
+        <span>📡 لا يوجد اتصال بالإنترنت — وضع التصفح المؤقت</span>
+        <button class="offline-retry-btn" onclick="retryOnlineConnection()">إعادة المحاولة</button>
+      `;
+      document.body.appendChild(bar);
+    }
+
+    function updateOfflineState() {
+      ensureOfflineBanner();
+      const bar = document.getElementById("offlinePillBar");
+      if (!bar) return;
+      const isOff = typeof navigator !== "undefined" && navigator.onLine === false;
+      bar.classList.toggle("show", isOff);
+    }
+
+    window.retryOnlineConnection = function () {
+      if (navigator.onLine === false) {
+        showToast("ما زال الاتصال بالإنترنت منقطعاً");
+        return;
+      }
+      updateOfflineState();
+      syncContent(true);
+    };
+
+    window.addEventListener("offline", () => {
+      updateOfflineState();
+      showToast("انقطع الاتصال بالإنترنت");
+    });
+
+    window.addEventListener("online", () => {
+      updateOfflineState();
+      showToast("عاد الاتصال بالإنترنت، جاري التحديث...");
+      syncContent(true);
+    });
+
+    // تشغيل فوري
+    restoreInstantSnapshot();
+    updateOfflineState();
+  })();
+</script>
+<!-- ==================== END SECTION 6 ==================== -->
 </body>
 </html>
