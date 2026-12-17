@@ -8803,5 +8803,799 @@
   })();
 </script>
 <!-- ==================== END SECTION 3 ==================== -->
+<!-- ==================== SECTION 5: عداد التجربة والتنبيهات وتفاصيل العضوية (39 - 45) ==================== -->
+<style id="serv-sec5-styles">
+  /* ضبط المساحة في الشريط العلوي مع إضافة زر جرس الأخبار */
+  @media (max-width: 420px) {
+    #mainTopBar .top-btns { gap: 6px; }
+    #mainTopBar .circle-icon-btn { width: 34px; height: 34px; border-radius: 11px; }
+    #mainTopBar .brand-title { font-size: 16.5px; }
+    #mainTopBar .status-pill { padding: 2px 7px; font-size: 9.5px; }
+  }
+  .news-bell-btn {
+    position: relative;
+  }
+  .news-unread-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    border: 1.5px solid var(--bg);
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+    display: none;
+  }
+  .news-bell-btn.has-unread .news-unread-dot { display: block; }
+
+  /* (39) شريط العداد التنازلي للتجربة المجانية 3 ساعات */
+  .trial-countdown-bar {
+    margin: 4px 16px 12px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(6, 78, 59, 0.85) 60%, rgba(9, 15, 13, 0.96) 100%);
+    border: 1px solid rgba(240, 196, 85, 0.55);
+    border-radius: 17px;
+    padding: 11px 13px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    position: relative;
+    overflow: hidden;
+  }
+  .trial-countdown-bar.expired {
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.35), rgba(15, 10, 10, 0.96));
+    border-color: rgba(248, 113, 113, 0.55);
+  }
+  .trial-timer-digits {
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 1px;
+    direction: ltr;
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid rgba(240, 196, 85, 0.35);
+    padding: 3px 9px;
+    border-radius: 9px;
+    margin-top: 3px;
+  }
+  .trial-cta-mini {
+    background: linear-gradient(135deg, #f59e0b, #fde047);
+    color: #1a1002;
+    border: none;
+    border-radius: 11px;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .trial-cta-mini:active { transform: scale(0.95); }
+
+  /* (40) تنبيه قرب انتهاء الاشتراك */
+  .expiry-alert-bar {
+    margin: 4px 16px 12px;
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.24), rgba(20, 16, 8, 0.96));
+    border: 1px solid rgba(245, 158, 11, 0.52);
+    border-radius: 16px;
+    padding: 11px 13px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+  }
+  .expiry-alert-bar.urgent {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(20, 8, 8, 0.96));
+    border-color: rgba(248, 113, 113, 0.58);
+  }
+  .expiry-close-x {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* (41 & 44) شبكة تفاصيل العضوية وعدد الأجهزة المتصلة */
+  .member-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .m-stat-box {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 13px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .m-stat-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    color: #94a3b8;
+  }
+  .m-stat-val {
+    font-size: 13px;
+    font-weight: 900;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .m-stat-val.ok { color: #34d399; }
+  .m-stat-val.warn { color: var(--gold); }
+  .m-stat-val.full { color: #f87171; }
+  .conn-dots {
+    display: inline-flex;
+    gap: 3px;
+    margin-right: auto;
+  }
+  .conn-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .conn-dot.used {
+    background: #10b981;
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.75);
+  }
+  .conn-dot.used.at-max {
+    background: #f59e0b;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.75);
+  }
+
+  /* (42) بطاقات أخبار السيرفر */
+  .news-card-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px 13px;
+    margin-bottom: 9px;
+  }
+  .news-card-item.important {
+    border-color: rgba(240, 196, 85, 0.55);
+    background: linear-gradient(145deg, rgba(6, 78, 59, 0.35), var(--card));
+  }
+  .news-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .news-tag-pill {
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    border-radius: 7px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 900;
+  }
+  .news-card-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .news-card-body {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* (45) أكورديون الأسئلة الشائعة FAQ */
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .faq-q-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 12px 13px;
+    font-size: 13px;
+    font-weight: 900;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .faq-chevron {
+    transition: transform 0.25s var(--spring);
+    color: var(--primary-bright);
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-chevron {
+    transform: rotate(180deg);
+  }
+  .faq-a-body {
+    display: none;
+    padding: 0 13px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+    border-top: 1px solid var(--border);
+    padding-top: 9px;
+  }
+  .faq-item.open .faq-a-body {
+    display: block;
+  }
+
+  /* توافق الوضع الفاتح */
+  html[data-theme="light"] .news-card-item,
+  html[data-theme="light"] .faq-item {
+    background: #ffffff;
+    border-color: rgba(6, 78, 59, 0.16);
+  }
+  html[data-theme="light"] .news-card-item.important {
+    background: linear-gradient(145deg, #ecfdf5, #ffffff);
+    border-color: rgba(4, 120, 87, 0.35);
+  }
+  html[data-theme="light"] .news-tag-pill {
+    background: rgba(4, 120, 87, 0.12);
+    color: #065f46;
+  }
+  html[data-theme="light"] .expiry-alert-bar {
+    background: linear-gradient(135deg, #fef3c7, #fffbeb);
+    border-color: #d97706;
+    color: #78350f;
+  }
+  html[data-theme="light"] .expiry-alert-bar.urgent {
+    background: linear-gradient(135deg, #fee2e2, #fff5f5);
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+</style>
+
+<script id="serv-sec5-script">
+  (function () {
+    if (window._servSec5Loaded) return;
+    window._servSec5Loaded = true;
+
+    if (typeof prefs.lastSeenNewsId !== "string") prefs.lastSeenNewsId = "";
+    let trialTickTimer = null;
+    let expiryBannerDismissed = false;
+    let autoNewsChecked = false;
+
+    /* ================= أدوات قراءة حالة الاشتراك من Xtream ================= */
+    function getSubMetrics() {
+      const ui = xtState.userInfo;
+      if (!ui) return null;
+      const nowMs = Date.now();
+      const expSec = Number(ui.exp_date || 0);
+      const createdSec = Number(ui.created_at || 0);
+      const hasExp = ui.exp_date && ui.exp_date !== "null" && isFinite(expSec) && expSec > 0;
+      const expMs = hasExp ? expSec * 1000 : 0;
+      const remainingMs = hasExp ? (expMs - nowMs) : null;
+      const isTrialFlag = String(ui.is_trial || "0") === "1";
+      const durationHours = (hasExp && createdSec > 0) ? ((expSec - createdSec) / 3600) : null;
+      const isShortTrial = isTrialFlag || (durationHours !== null && durationHours > 0 && durationHours <= 12) || (remainingMs !== null && remainingMs > 0 && remainingMs <= 6 * 3600 * 1000);
+      const isExpired = (hasExp && remainingMs <= 0) || String(ui.status || "").toLowerCase() === "expired";
+      const daysLeft = remainingMs !== null ? Math.max(0, Math.ceil(remainingMs / 86400000)) : null;
+
+      return {
+        status: ui.status || "Active",
+        username: ui.username || prefs.xtream?.user || "",
+        activeCons: Number(ui.active_cons || 0),
+        maxCons: Number(ui.max_connections || 1),
+        hasExp,
+        expMs,
+        createdMs: createdSec > 0 ? createdSec * 1000 : 0,
+        remainingMs,
+        daysLeft,
+        isTrial: isShortTrial,
+        isExpired
+      };
+    }
+
+    function fmtCountdownHMS(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      const pad = n => String(n).padStart(2, "0");
+      return `${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function fmtArabicDate(ms) {
+      if (!ms || !isFinite(ms)) return "غير محدد";
+      try {
+        return new Intl.DateTimeFormat("ar-SA", { day: "numeric", month: "short", year: "numeric" }).format(new Date(ms));
+      } catch {
+        return new Date(ms).toLocaleDateString("ar-SA");
+      }
+    }
+
+    /* ================= (39 & 40) عداد التجربة الـ 3 ساعات + تنبيه انتهاء الاشتراك ================= */
+    function ensureHomeStatusBanners() {
+      const nextWrap = document.getElementById("nextUpBannerWrap");
+      if (!nextWrap) return;
+
+      if (!document.getElementById("trialCountdownBar")) {
+        const bar = document.createElement("div");
+        bar.id = "trialCountdownBar";
+        bar.className = "trial-countdown-bar";
+        nextWrap.parentNode.insertBefore(bar, nextWrap);
+      }
+
+      if (!document.getElementById("expiryAlertBar")) {
+        const bar = document.createElement("div");
+        bar.id = "expiryAlertBar";
+        bar.className = "expiry-alert-bar";
+        nextWrap.parentNode.insertBefore(bar, nextWrap);
+      }
+    }
+
+    window.dismissExpiryAlert = function () {
+      expiryBannerDismissed = true;
+      const el = document.getElementById("expiryAlertBar");
+      if (el) el.style.display = "none";
+    };
+
+    window.openQuickRenewAction = function () {
+      triggerHaptic("medium");
+      switchPage("account");
+      setTimeout(() => {
+        document.getElementById("accountPlansGrid")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 150);
+    };
+
+    function updateTrialAndExpiryBanners() {
+      ensureHomeStatusBanners();
+      const trialBar = document.getElementById("trialCountdownBar");
+      const expBar = document.getElementById("expiryAlertBar");
+      const m = getSubMetrics();
+
+      if (trialTickTimer) {
+        clearInterval(trialTickTimer);
+        trialTickTimer = null;
+      }
+
+      if (!m || !m.hasExp) {
+        if (trialBar) trialBar.style.display = "none";
+        if (expBar) expBar.style.display = "none";
+        return;
+      }
+
+      // (39) حالة التجربة المجانية القصيرة (3 ساعات)
+      if (m.isTrial && trialBar) {
+        if (expBar) expBar.style.display = "none";
+        trialBar.style.display = "flex";
+
+        const renderTick = () => {
+          const left = m.expMs - Date.now();
+          if (left <= 0) {
+            trialBar.classList.add("expired");
+            trialBar.innerHTML = `
+              <div>
+                <div style="font-size:12.5px;font-weight:900;color:#fecaca;">⏳ انتهت فترة التجربة المجانية</div>
+                <div style="font-size:11px;color:#fca5a5;margin-top:2px;">اختر باقتك الآن لمواصلة المشاهدة بدون انقطاع</div>
+              </div>
+              <button class="trial-cta-mini" onclick="openQuickRenewAction()">اشترك الآن</button>
+            `;
+            const accTimer = document.getElementById("accTrialTimerVal");
+            if (accTimer) accTimer.textContent = "منتهية";
+            if (trialTickTimer) { clearInterval(trialTickTimer); trialTickTimer = null; }
+            return;
+          }
+          trialBar.classList.remove("expired");
+          const hms = fmtCountdownHMS(left);
+          let digitsEl = document.getElementById("homeTrialDigits");
+          if (!digitsEl) {
+            trialBar.innerHTML = `
+              <div>
+                <div style="font-size:11.5px;font-weight:900;color:#fef3c7;">🎁 الوقت المتبقي في التجربة المجانية</div>
+                <span class="trial-timer-digits" id="homeTrialDigits">${hms}</span>
+              </div>
+              <button class="trial-cta-mini" onclick="openQuickRenewAction()">ترقية لـ VIP</button>
+            `;
+          } else {
+            digitsEl.textContent = hms;
+          }
+          const accTimer = document.getElementById("accTrialTimerVal");
+          if (accTimer) accTimer.textContent = hms;
+        };
+
+        renderTick();
+        trialTickTimer = setInterval(renderTick, 1000);
+        return;
+      }
+
+      if (trialBar) trialBar.style.display = "none";
+
+      // (40) تنبيه انتهاء الاشتراك العادي (آخر 7 أيام أو منتهي)
+      if (expBar && !expiryBannerDismissed && (m.isExpired || (m.daysLeft !== null && m.daysLeft <= 7))) {
+        const urgent = m.isExpired || m.daysLeft <= 2;
+        expBar.classList.toggle("urgent", urgent);
+        expBar.style.display = "flex";
+        const headline = m.isExpired
+          ? "⚠️ انتهى اشتراكك الحالي"
+          : (m.daysLeft === 1 ? "⏳ متبقي يوم واحد على انتهاء اشتراكك" : `⏳ متبقي ${m.daysLeft} أيام على انتهاء اشتراكك`);
+        const subline = m.isExpired
+          ? "جدّد اشتراكك الآن لاستعادة البث المباشر والمكتبة فوراً"
+          : `ينتهي بتاريخ ${fmtArabicDate(m.expMs)} — جدّد مبكراً لتجنب الانقطاع`;
+
+        expBar.innerHTML = `
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:12.5px;font-weight:900;">${escHtml(headline)}</div>
+            <div style="font-size:11px;opacity:0.86;margin-top:2px;">${escHtml(subline)}</div>
+          </div>
+          <button class="trial-cta-mini" onclick="openQuickRenewAction()">تجديد الآن</button>
+          <button class="expiry-close-x" onclick="dismissExpiryAlert()" title="إخفاء">✕</button>
+        `;
+      } else if (expBar) {
+        expBar.style.display = "none";
+      }
+    }
+
+    /* ================= (41 & 44) تفاصيل العضوية الشاملة + عدد الأجهزة المتصلة ================= */
+    function renderDetailedMembershipCard() {
+      const vipCard = document.querySelector("#page-account .vip-member-card");
+      if (!vipCard) return;
+
+      let grid = document.getElementById("memberStatsGrid");
+      if (!grid) {
+        grid = document.createElement("div");
+        grid.id = "memberStatsGrid";
+        grid.className = "member-stats-grid";
+        vipCard.appendChild(grid);
+      }
+
+      const m = getSubMetrics();
+      if (!m) {
+        grid.innerHTML = `
+          <div class="m-stat-box">
+            <span class="m-stat-lbl">حالة العضوية</span>
+            <span class="m-stat-val warn">${isVipActive() ? "بانتظار الاتصال" : "معاينة مجانية"}</span>
+          </div>
+          <div class="m-stat-box">
+            <span class="m-stat-lbl">الأجهزة المتصلة</span>
+            <span class="m-stat-val">—</span>
+          </div>
+        `;
+        return;
+      }
+
+      const isAtMax = m.maxCons > 0 && m.activeCons >= m.maxCons;
+      const dotsCount = Math.min(Math.max(m.maxCons, 1), 5);
+      let dotsHtml = `<span class="conn-dots">`;
+      for (let i = 0; i < dotsCount; i++) {
+        const used = i < m.activeCons;
+        dotsHtml += `<span class="conn-dot ${used ? `used ${isAtMax ? "at-max" : ""}` : ""}"></span>`;
+      }
+      dotsHtml += `</span>`;
+
+      const statusLabel = m.isExpired ? "منتهي ✕" : (m.isTrial ? "تجربة 3 ساعات 🎁" : "VIP نشط ✓");
+      const statusCls = m.isExpired ? "full" : (m.isTrial ? "warn" : "ok");
+
+      const remainingLabel = m.isExpired
+        ? "انتهت الصلاحية"
+        : (m.isTrial
+            ? `<span id="accTrialTimerVal" dir="ltr" style="font-family:monospace;">${fmtCountdownHMS(Math.max(0, m.expMs - Date.now()))}</span>`
+            : (m.hasExp ? `${m.daysLeft} يوم (${fmtArabicDate(m.expMs)})` : "مفتوح"));
+
+      grid.innerHTML = `
+        <div class="m-stat-box">
+          <span class="m-stat-lbl">حالة الاشتراك</span>
+          <span class="m-stat-val ${statusCls}">${statusLabel}</span>
+        </div>
+        <div class="m-stat-box">
+          <span class="m-stat-lbl">الأجهزة المتصلة الآن</span>
+          <span class="m-stat-val ${isAtMax ? "warn" : "ok"}">
+            <span>${m.activeCons} / ${m.maxCons}</span>
+            ${dotsHtml}
+          </span>
+        </div>
+        <div class="m-stat-box">
+          <span class="m-stat-lbl">${m.isTrial ? "المتبقي في التجربة" : "تاريخ الانتهاء"}</span>
+          <span class="m-stat-val ${m.daysLeft !== null && m.daysLeft <= 7 ? "warn" : ""}" style="font-size:11.5px;">${remainingLabel}</span>
+        </div>
+        <div class="m-stat-box">
+          <span class="m-stat-lbl">تاريخ التفعيل</span>
+          <span class="m-stat-val" style="font-size:11.5px;">${m.createdMs ? fmtArabicDate(m.createdMs) : (m.username || "VIP")}</span>
+        </div>
+      `;
+    }
+
+    /* ================= (42) نافذة أخبار وتحديثات السيرفر ================= */
+    function getServerNewsList() {
+      const list = [];
+      if (Array.isArray(store.server_news) && store.server_news.length) {
+        store.server_news.forEach((n, idx) => {
+          list.push({
+            id: String(n.id || `sn_${idx}_${n.title || ""}`),
+            title: n.title || "تحديث من المتجر",
+            body: n.body || n.text || "",
+            date: n.date || "جديد",
+            tag: n.tag || "إعلان",
+            important: Boolean(n.important)
+          });
+        });
+      }
+      if (store.top_notice && !list.some(n => n.body === store.top_notice)) {
+        list.unshift({
+          id: "notice_" + store.top_notice.slice(0, 24),
+          title: "تنبيه هام للمشتركين",
+          body: store.top_notice,
+          date: "مباشر",
+          tag: "تنبيه",
+          important: true
+        });
+      }
+      if (!list.length) {
+        list.push({
+          id: "welcome_v2",
+          title: `مرحباً بك في ${store.app_name || "ServTV"}`,
+          body: "تم تحديث الواجهة بالبحث الشامل في كامل السيرفر، جدول المباريات ودمج الجودات، الرقابة الأبوية، ودليل البرامج EPG. نتمنى لك مشاهدة ممتعة!",
+          date: "تحديث جديد",
+          tag: "تطوير",
+          important: false
+        });
+      }
+      return list;
+    }
+
+    function ensureNewsBellButton() {
+      const topBtns = document.querySelector("#mainTopBar .top-btns");
+      if (!topBtns || document.getElementById("topNewsBellBtn")) return;
+      const btn = document.createElement("button");
+      btn.id = "topNewsBellBtn";
+      btn.className = "circle-icon-btn news-bell-btn";
+      btn.title = "أخبار وتحديثات السيرفر";
+      btn.setAttribute("onclick", "openServerNewsModal()");
+      btn.innerHTML = `
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span class="news-unread-dot"></span>
+      `;
+      topBtns.insertBefore(btn, topBtns.firstChild);
+    }
+
+    function updateNewsUnreadState(allowAutoPopup = false) {
+      ensureNewsBellButton();
+      const news = getServerNewsList();
+      const latest = news[0];
+      const hasUnread = Boolean(latest && latest.id !== prefs.lastSeenNewsId);
+      const bell = document.getElementById("topNewsBellBtn");
+      if (bell) bell.classList.toggle("has-unread", hasUnread);
+
+      const accBadge = document.getElementById("accNewsBadge");
+      if (accBadge) {
+        accBadge.textContent = hasUnread ? "جديد ●" : "عرض ›";
+        accBadge.style.color = hasUnread ? "#f87171" : "var(--gold)";
+      }
+
+      if (allowAutoPopup && !autoNewsChecked && hasUnread && latest.important && !isAnyOverlayOpen()) {
+        autoNewsChecked = true;
+        setTimeout(() => {
+          if (!isAnyOverlayOpen()) window.openServerNewsModal();
+        }, 1600);
+      }
+    }
+
+    window.openServerNewsModal = function () {
+      triggerHaptic("light");
+      const news = getServerNewsList();
+      if (news[0]) {
+        prefs.lastSeenNewsId = news[0].id;
+        savePrefs();
+        updateNewsUnreadState(false);
+      }
+      const html = news.map(n => `
+        <div class="news-card-item ${n.important ? "important" : ""}">
+          <div class="news-meta-row">
+            <span class="news-tag-pill">${escHtml(n.tag)}</span>
+            <span style="font-size:10.5px;color:var(--muted);font-weight:800;">${escHtml(n.date)}</span>
+          </div>
+          <div class="news-card-title">${escHtml(n.title)}</div>
+          <div class="news-card-body">${escHtml(n.body)}</div>
+        </div>
+      `).join("");
+      openModal("🔔 أخبار وتحديثات السيرفر", html + `
+        <button class="btn-block-secondary" onclick="closeModal()">إغلاق</button>
+      `);
+    };
+
+    /* ================= (43) مشاركة التطبيق مع الأصدقاء ================= */
+    function getSharePayload() {
+      const appName = store.app_name || "ServTV";
+      const badge = store.app_badge || "متجر سيرف";
+      const link = (store.share_url || (window.location.href.startsWith("http") ? window.location.href.split("#")[0] : "")).trim();
+      const text = `🎬 أنصحك بتطبيق ${appName} (${badge}) — أفلام، مسلسلات، ومباريات مباشرة بأعلى جودة 4K مع تجربة مجانية 3 ساعات!${link ? `\n🔗 ${link}` : ""}`;
+      return { appName, link, text };
+    }
+
+    window.openShareAppModal = function () {
+      triggerHaptic("light");
+      const { appName, text } = getSharePayload();
+      openModal(`📤 شارك ${appName} مع أصدقائك`, `
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:15px;padding:12px 13px;font-size:12.5px;color:var(--text);line-height:1.7;margin-bottom:12px;white-space:pre-line;">${escHtml(text)}</div>
+        <button class="btn-block-primary" onclick="nativeShareAppNow()">مشاركة فورية (واتساب / تليجرام / غيرها)</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-block-secondary" style="flex:1;" onclick="shareAppViaWhatsapp()">إرسال عبر واتساب</button>
+          <button class="btn-block-secondary" style="flex:1;" onclick="copyAppShareText()">نسخ الرسالة</button>
+        </div>
+      `);
+    };
+
+    window.nativeShareAppNow = function () {
+      const { appName, link, text } = getSharePayload();
+      if (navigator.share) {
+        navigator.share({ title: appName, text, url: link || undefined }).catch(() => {});
+      } else {
+        copyValue(text, "رسالة مشاركة التطبيق");
+      }
+    };
+
+    window.shareAppViaWhatsapp = function () {
+      const { text } = getSharePayload();
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    };
+
+    window.copyAppShareText = function () {
+      const { text } = getSharePayload();
+      copyValue(text, "رسالة المشاركة");
+    };
+
+    /* ================= (45) صفحة الأسئلة الشائعة وحلول المشاكل FAQ ================= */
+    const DEFAULT_FAQS = [
+      {
+        q: "كيف أحصل على التجربة المجانية لمدة 3 ساعات وأشغلها؟",
+        a: "اضغط على بطاقة «🎁 تجربة مجانية لمدة 3 ساعات» في شاشة الدخول أو في تبويب حسابي ليتم تحويلك مباشرة لواتساب المتجر. بمجرد استلام الهوست واليوزر والباسورد، اضغط على «🔑 إدخال بيانات التجربة» والصقها لتفتح المكتبة فوراً."
+      },
+      {
+        q: "كيف أفعّل كود الاشتراك VIP؟",
+        a: "من تبويب «حسابي» اختر «إدخال أو تغيير كود VIP»، اكتب الكود الذي وصلك بعد الشراء واضغط «تفعيل الكود الآن» وسيتم ربط السيرفر وتحميل جميع الأقسام تلقائياً."
+      },
+      {
+        q: "قناة معينة متوقفة أو فيها تقطيع، ماذا أفعل؟",
+        a: "جرّب أولاً اختيار جودة بديلة (FHD أو HD أو SD) من الأزرار أسفل اسم القناة في حال تفعيل «دمج الجودات». إذا استمرت المشكلة، اضغط زر «⚠️» بجانب القناة أو داخل المشغل لإرسال بلاغ فوري للدعم الفني."
+      },
+      {
+        q: "ما هو خيار «الأداء وتقليل الحركة» ومتى أستخدمه؟",
+        a: "موجود في تبويب «حسابي» أسفل اختيار المظهر؛ عند تفعيله يقلل التأثيرات البصرية لتوفير البطارية وجعل التصفح أسرع على الأجهزة القديمة."
+      },
+      {
+        q: "كيف أحتفظ بالمفضلة والقنوات المثبتة قبل تغيير جوالي؟",
+        a: "من تبويب «حسابي» افتح «💾 تصدير واستيراد المفضلة»، وانسخ كود النسخة الاحتياطية (أو نزّل ملف JSON). وعند تثبيت التطبيق على الجهاز الجديد الصق نفس الكود في خانة الاستيراد لتعود جميع مفضلاتك فوراً."
+      },
+      {
+        q: "كم جهازاً يمكنني تشغيل الاشتراك عليه في نفس الوقت؟",
+        a: "يمكنك معرفة الحد المسموح به وعدد الأجهزة النشطة حالياً في أي لحظة من مربع «الأجهزة المتصلة الآن» أعلى تبويب «حسابي»."
+      }
+    ];
+
+    window.toggleFaqItem = function (el) {
+      triggerHaptic("light");
+      el?.parentElement?.classList.toggle("open");
+    };
+
+    window.openFaqModal = function () {
+      triggerHaptic("light");
+      const list = (Array.isArray(store.faq_items) && store.faq_items.length) ? store.faq_items : DEFAULT_FAQS;
+      const html = list.map((item, idx) => `
+        <div class="faq-item ${idx === 0 ? "open" : ""}">
+          <button class="faq-q-btn" onclick="toggleFaqItem(this)">
+            <span>${escHtml(item.q)}</span>
+            <svg class="ic ic-sm faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a-body">${escHtml(item.a)}</div>
+        </div>
+      `).join("");
+
+      openModal("❓ الأسئلة الشائعة وحل المشاكل", `
+        ${html}
+        <button class="btn-block-primary" style="margin-top:10px;margin-bottom:0;" onclick="closeModal(); openSupportModal(true);">لم تجد حلاً؟ تواصل مع الدعم الفني</button>
+      `);
+    };
+
+    /* ================= إضافة صفوف القسم الخامس في تبويب حسابي ================= */
+    function renderSec5AccountRows() {
+      const firstMenu = document.querySelector("#page-account .menu-list");
+      if (!firstMenu) return;
+
+      if (!document.getElementById("accServerNewsRow")) {
+        const row = document.createElement("div");
+        row.id = "accServerNewsRow";
+        row.className = "menu-row";
+        row.setAttribute("onclick", "openServerNewsModal()");
+        row.innerHTML = `
+          <span>🔔 أخبار وتحديثات السيرفر</span>
+          <span id="accNewsBadge" style="color:var(--gold);">عرض ›</span>
+        `;
+        firstMenu.appendChild(row);
+      }
+
+      if (!document.getElementById("accShareAppRow")) {
+        const row = document.createElement("div");
+        row.id = "accShareAppRow";
+        row.className = "menu-row";
+        row.setAttribute("onclick", "openShareAppModal()");
+        row.innerHTML = `
+          <span>📤 مشاركة التطبيق مع الأصدقاء</span>
+          <span style="color:#34d399;">مشاركة ›</span>
+        `;
+        firstMenu.appendChild(row);
+      }
+
+      if (!document.getElementById("accFaqRow")) {
+        const row = document.createElement("div");
+        row.id = "accFaqRow";
+        row.className = "menu-row";
+        row.setAttribute("onclick", "openFaqModal()");
+        row.innerHTML = `
+          <span>❓ الأسئلة الشائعة وحل المشاكل</span>
+          <span>›</span>
+        `;
+        firstMenu.appendChild(row);
+      }
+    }
+
+    /* ================= الربط مع دوال التطبيق الحالية ================= */
+    const _prevRenderAccount5 = window.renderAccountInfo;
+    if (typeof _prevRenderAccount5 === "function") {
+      window.renderAccountInfo = function () {
+        _prevRenderAccount5.apply(this, arguments);
+        renderDetailedMembershipCard();
+        renderSec5AccountRows();
+        updateTrialAndExpiryBanners();
+        updateNewsUnreadState(false);
+      };
+    }
+
+    const _prevRenderHome5 = window.renderHome;
+    if (typeof _prevRenderHome5 === "function") {
+      window.renderHome = function () {
+        _prevRenderHome5.apply(this, arguments);
+        updateTrialAndExpiryBanners();
+        updateNewsUnreadState(true);
+      };
+    }
+
+    const _prevSyncContent5 = window.syncContent;
+    if (typeof _prevSyncContent5 === "function") {
+      window.syncContent = async function () {
+        const res = await _prevSyncContent5.apply(this, arguments);
+        renderDetailedMembershipCard();
+        updateTrialAndExpiryBanners();
+        updateNewsUnreadState(true);
+        return res;
+      };
+    }
+
+    // التشغيل الفوري للقسم الخامس
+    ensureNewsBellButton();
+    renderSec5AccountRows();
+    renderDetailedMembershipCard();
+    updateTrialAndExpiryBanners();
+    updateNewsUnreadState(false);
+  })();
+</script>
+<!-- ==================== END SECTION 5 ==================== -->
 </body>
 </html>
