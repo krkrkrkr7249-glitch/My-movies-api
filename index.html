@@ -5994,6 +5994,56 @@
     renderHome();
     renderAccountInfo();
     syncContent(false);
+ </script>
+   <script>
+    function openItemByIdx(idx, catName = "") {
+      const it = window._itemBank[idx];
+      if (!it) return;
+      triggerHaptic("light");
+      const hydrated = hydrateItem(it);
+      if ((hydrated.type === "بث مباشر" || hydrated.ep_id) && (hydrated.raw_url || hydrated.stream_url)) {
+        closeModal();
+        startFullscreenPlayer(hydrated);
+        return;
+      }
+      openDetailsView(hydrated, catName);
+    }
+
+    function renderPricingHtml() {
+      const plans = (Array.isArray(store.pricing_plans) && store.pricing_plans.length)
+        ? store.pricing_plans
+        : DEFAULT_PLANS;
+      return plans.map(p => `
+        <div class="plan-mini-card ${p.featured ? "featured-plan" : ""}" onclick="orderPlan('${jsStr(p.title)} - ${jsStr(p.price)}')">
+          <div class="plan-dur">${escHtml(p.title)}</div>
+          <div class="plan-price-row">
+            <span class="plan-price">${escHtml(p.price)}</span>
+            ${p.note ? `<span class="plan-tag">${escHtml(p.note)}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterHomeRail(mode, btn) {
+      triggerHaptic("light");
+      document.querySelectorAll("#page-home .quick-tabs .q-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const showIf = (secId, rowId, allowed) => {
+        const sec = document.getElementById(secId);
+        const row = document.getElementById(rowId);
+        if (!sec) return;
+        const hasContent = !row || row.children.length > 0;
+        sec.style.display = (allowed && hasContent) ? "block" : "none";
+      };
+      showIf("matchesHomeSection", "homeMatchesRow", mode === "all");
+      showIf("top10Section", "homeTop10", mode === "all" || mode === "movies");
+      showIf("wideFeaturedSection", "homeWideFeatured", mode === "all" || mode === "movies" || mode === "series");
+      showIf("moviesHomeSection", "homeRecent", mode === "all" || mode === "movies");
+      showIf("seriesHomeSection", "homeSeries", mode === "all" || mode === "series");
+      showIf("liveHomeSection", "homeLiveStrip", mode === "all" || mode === "live");
+    }
+
+    checkActivation();
   </script>
 </body>
 </html>
