@@ -6045,5 +6045,1548 @@
 
     checkActivation();
   </script>
+<!-- ==================== SECTION 2: التصفح والبحث الذكي والمكتبة (11 - 20) ==================== -->
+<style id="serv-sec2-styles">
+  /* (11 & 19) مربع البحث الشامل + زر البحث الصوتي */
+  .search-bar-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .search-bar-wrap .search-field {
+    margin-bottom: 0;
+    flex: 1;
+    padding-left: 42px;
+  }
+  .voice-mic-btn {
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: var(--primary-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s var(--bounce), background 0.2s ease;
+  }
+  .voice-mic-btn:active { transform: translateY(-50%) scale(0.9); }
+  .voice-mic-btn.listening {
+    background: #ef4444;
+    border-color: #fca5a5;
+    color: #fff;
+    animation: pulseRadar 1.2s infinite;
+  }
+  .catalog-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+  }
+  .catalog-sync-mini {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--primary-bright);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* (12) سجل عمليات البحث الأخيرة */
+  .recent-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 9px;
+  }
+  .recent-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .recent-clear-btn {
+    background: transparent;
+    border: none;
+    color: #f87171;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-right: auto;
+    padding: 4px 6px;
+  }
+
+  /* (13 & 14) أزرار الفرز والفلاتر الذكية داخل نافذة التصنيف */
+  .cat-tools-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .cat-tools-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .cat-tools-row::-webkit-scrollbar { display: none; }
+  .tool-lbl {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: var(--gold);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .f-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.2s ease;
+  }
+  .f-chip.active {
+    background: var(--primary);
+    border-color: var(--primary-bright);
+    color: #fff;
+  }
+  .f-select {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    outline: none;
+    flex-shrink: 0;
+  }
+
+  /* (15) شعار العمل الشفاف من TMDB في صفحة التفاصيل */
+  .det-tmdb-logo {
+    max-width: 210px;
+    max-height: 62px;
+    object-fit: contain;
+    margin-bottom: 8px;
+    display: none;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
+  }
+
+  /* (17) أزرار أعجبني / غير مهتم */
+  .det-taste-row {
+    display: flex;
+    gap: 8px;
+    margin-top: -8px;
+    margin-bottom: 16px;
+  }
+  .taste-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 9px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: 0.2s var(--bounce);
+  }
+  .taste-btn:active { transform: scale(0.95); }
+  .taste-btn.liked {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--primary-bright);
+    color: #6ee7b7;
+  }
+  .taste-btn.disliked {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.55);
+    color: #fca5a5;
+  }
+
+  /* (18) الرقابة الأبوية */
+  .pin-lock-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 7px;
+    padding: 1px 6px;
+    font-size: 9.5px;
+    font-weight: 900;
+    margin-right: 4px;
+  }
+  .parental-cat-list {
+    max-height: 210px;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 8px 0 12px;
+  }
+  .parental-cat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: var(--card-2);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* (20) شارة عدد المواسم والحلقات */
+  .m-seasons-pill {
+    position: absolute;
+    bottom: 7px;
+    left: 6px;
+    z-index: 2;
+    background: rgba(6, 78, 59, 0.9);
+    color: #fde68a;
+    border: 1px solid rgba(240, 196, 85, 0.45);
+    font-size: 8.5px;
+    font-weight: 900;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* توافق الوضع الفاتح */
+  html[data-theme="light"] .recent-chip,
+  html[data-theme="light"] .f-chip,
+  html[data-theme="light"] .f-select,
+  html[data-theme="light"] .catalog-status-bar {
+    background: #ffffff;
+    border-color: rgba(6, 78, 59, 0.16);
+    color: #063123;
+  }
+  html[data-theme="light"] .f-chip.active {
+    background: #047857;
+    color: #fff;
+  }
+  html[data-theme="light"] .taste-btn {
+    background: #ffffff;
+    border-color: rgba(6, 78, 59, 0.18);
+    color: #3f5d52;
+  }
+  html[data-theme="light"] .taste-btn.liked {
+    background: rgba(4, 120, 87, 0.14);
+    color: #065f46;
+  }
+  html[data-theme="light"] .taste-btn.disliked {
+    background: rgba(220, 38, 38, 0.12);
+    color: #991b1b;
+  }
+</style>
+
+<script id="serv-sec2-script">
+  (function () {
+    if (window._servSec2Loaded) return;
+    window._servSec2Loaded = true;
+
+    // تهيئة تفضيلات القسم الثاني
+    if (!Array.isArray(prefs.recentSearches)) prefs.recentSearches = [];
+    if (!Array.isArray(prefs.likedItems)) prefs.likedItems = [];
+    if (!Array.isArray(prefs.dislikedKeys)) prefs.dislikedKeys = [];
+    if (!prefs.parental || typeof prefs.parental !== "object") {
+      prefs.parental = { enabled: false, pin: "", autoAdult: true, hideLocked: false, lockedCats: [] };
+    }
+    if (!Array.isArray(prefs.parental.lockedCats)) prefs.parental.lockedCats = [];
+    if (!prefs.seriesStats || typeof prefs.seriesStats !== "object") prefs.seriesStats = {};
+    if (typeof prefs.tmdbKey !== "string") prefs.tmdbKey = "";
+
+    const CATALOG_TTL_MS = 6 * 60 * 60 * 1000;
+    const tmdbCache = {};
+    const unlockedSessionCats = new Set();
+    let voiceRec = null;
+    let isListeningVoice = false;
+    let searchDebounceTimer = null;
+
+    window._fullCatalog = {
+      movies: [],
+      series: [],
+      live: [],
+      loaded: false,
+      loading: false,
+      serverKey: ""
+    };
+
+    window._catSort = "default";
+    window._catFilterQual = "all";
+    window._catFilterYear = "all";
+    window._catFilterGenre = "all";
+
+    /* ================= تحسين الربط بحقول added و category_id ================= */
+    const _origMapVod = window.mapXtreamVod;
+    if (typeof _origMapVod === "function") {
+      window.mapXtreamVod = function (v) {
+        const obj = _origMapVod(v);
+        obj.added = Number(v?.added || 0);
+        obj.category_id = String(v?.category_id || "");
+        if (!obj.year) {
+          const ym = String(obj.title || "").match(/\b(19\d{2}|20[0-2]\d)\b/);
+          if (ym) obj.year = ym[1];
+        }
+        return obj;
+      };
+    }
+
+    const _origMapSeries = window.mapXtreamSeries;
+    if (typeof _origMapSeries === "function") {
+      window.mapXtreamSeries = function (s) {
+        const obj = _origMapSeries(s);
+        obj.added = Number(s?.last_modified || s?.added || 0);
+        obj.category_id = String(s?.category_id || "");
+        if (!obj.year) {
+          const ym = String(obj.title || "").match(/\b(19\d{2}|20[0-2]\d)\b/);
+          if (ym) obj.year = ym[1];
+        }
+        return obj;
+      };
+    }
+
+    const _origMapLive = window.mapXtreamLive;
+    if (typeof _origMapLive === "function") {
+      window.mapXtreamLive = function (c) {
+        const obj = _origMapLive(c);
+        obj.category_id = String(c?.category_id || "");
+        return obj;
+      };
+    }
+
+    /* ================= (11) التخزين المؤقت وفهرس البحث الشامل في كامل السيرفر ================= */
+    function openCatalogDB() {
+      return new Promise((resolve) => {
+        try {
+          const req = indexedDB.open("servtv_catalog_v1", 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains("store")) {
+              req.result.createObjectStore("store");
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function readCatalogCache(key) {
+      const db = await openCatalogDB();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction("store", "readonly");
+          const req = tx.objectStore("store").get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function writeCatalogCache(key, value) {
+      const db = await openCatalogDB();
+      if (!db) return;
+      try {
+        const tx = db.transaction("store", "readwrite");
+        tx.objectStore("store").put(value, key);
+      } catch {}
+    }
+
+    function getServerCacheKey() {
+      const xt = prefs.xtream;
+      if (!xt || !xt.url || !xt.user) return "";
+      return `${normalizeHost(xt.url)}|${xt.user.trim()}`;
+    }
+
+    function compactItem(it) {
+      return {
+        s: it.stream_id || it.series_id || "",
+        n: it.title || "",
+        i: it.poster_url || "",
+        t: it.type === "مسلسل" ? "s" : (it.type === "بث مباشر" ? "l" : "m"),
+        r: it.rating || "",
+        e: it.ext || "",
+        a: it.added || 0,
+        c: it.category_id || "",
+        y: it.year || ""
+      };
+    }
+
+    function expandCompactItem(c) {
+      if (c.t === "s") {
+        return {
+          series_id: c.s,
+          title: c.n,
+          type: "مسلسل",
+          rating: c.r,
+          poster_url: c.i,
+          backdrop_url: c.i,
+          added: c.a || 0,
+          category_id: c.c || "",
+          year: c.y || "",
+          is_xtream_series: true
+        };
+      }
+      if (c.t === "l") {
+        return {
+          stream_id: c.s,
+          title: c.n,
+          type: "بث مباشر",
+          poster_url: c.i,
+          backdrop_url: c.i,
+          category_id: c.c || ""
+        };
+      }
+      return {
+        stream_id: c.s,
+        title: c.n,
+        type: "فيلم",
+        ext: c.e || "MP4",
+        rating: c.r,
+        poster_url: c.i,
+        backdrop_url: c.i,
+        added: c.a || 0,
+        category_id: c.c || "",
+        year: c.y || ""
+      };
+    }
+
+    function updateCatalogStatusUI() {
+      const el = document.getElementById("fullCatalogStatusTxt");
+      if (!el) return;
+      const fc = window._fullCatalog;
+      if (!prefs.xtream) {
+        el.textContent = "البحث في المعروض محلياً";
+        return;
+      }
+      if (fc.loading) {
+        el.textContent = "جاري فهرسة كامل مكتبة السيرفر...";
+        return;
+      }
+      if (fc.loaded) {
+        const total = fc.movies.length + fc.series.length + fc.live.length;
+        el.textContent = `البحث الشامل جاهز (${total.toLocaleString("en-US")} عمل وقناة)`;
+      } else {
+        el.textContent = "جاهز لفهرسة كامل السيرفر";
+      }
+    }
+
+    window.ensureFullCatalogLoaded = async function (forceRefresh = false) {
+      const sKey = getServerCacheKey();
+      if (!sKey) return;
+      const fc = window._fullCatalog;
+      if (fc.loading) return;
+      if (!forceRefresh && fc.loaded && fc.serverKey === sKey) {
+        updateCatalogStatusUI();
+        return;
+      }
+
+      fc.loading = true;
+      fc.serverKey = sKey;
+      updateCatalogStatusUI();
+
+      try {
+        if (!forceRefresh) {
+          const cached = await readCatalogCache(sKey);
+          if (cached && cached.ts && (Date.now() - cached.ts < CATALOG_TTL_MS)) {
+            fc.movies = (cached.m || []).map(expandCompactItem);
+            fc.series = (cached.s || []).map(expandCompactItem);
+            fc.live = (cached.l || []).map(expandCompactItem);
+            fc.loaded = true;
+            fc.loading = false;
+            updateCatalogStatusUI();
+            if (document.getElementById("globalSearchInput")) {
+              window.runGlobalSearch(document.getElementById("globalSearchInput").value);
+            }
+            renderRecommendedRail();
+            return;
+          }
+        }
+
+        const [vodAll, serAll, liveAll] = await Promise.all([
+          xtreamFetch("get_vod_streams").catch(() => []),
+          xtreamFetch("get_series").catch(() => []),
+          xtreamFetch("get_live_streams").catch(() => [])
+        ]);
+
+        fc.movies = (Array.isArray(vodAll) ? vodAll : []).map(window.mapXtreamVod);
+        fc.series = (Array.isArray(serAll) ? serAll : []).map(window.mapXtreamSeries);
+        fc.live = (Array.isArray(liveAll) ? liveAll : []).map(window.mapXtreamLive);
+        fc.loaded = true;
+        fc.loading = false;
+
+        writeCatalogCache(sKey, {
+          ts: Date.now(),
+          m: fc.movies.map(compactItem),
+          s: fc.series.map(compactItem),
+          l: fc.live.map(compactItem)
+        });
+
+        updateCatalogStatusUI();
+        if (document.getElementById("globalSearchInput")) {
+          window.runGlobalSearch(document.getElementById("globalSearchInput").value);
+        }
+        renderRecommendedRail();
+      } catch {
+        fc.loading = false;
+        updateCatalogStatusUI();
+      }
+    };
+
+    /* ================= (12) سجل عمليات البحث الأخيرة + (19) البحث الصوتي ================= */
+    function saveSearchTerm(raw) {
+      const term = String(raw || "").trim();
+      if (term.length < 2) return;
+      prefs.recentSearches = [term, ...(prefs.recentSearches || []).filter(x => x !== term)].slice(0, 5);
+      savePrefs();
+      renderRecentSearchesUI();
+    }
+
+    window.clearRecentSearches = function () {
+      prefs.recentSearches = [];
+      savePrefs();
+      renderRecentSearchesUI();
+      showToast("تم مسح سجل البحث");
+    };
+
+    window.applyRecentSearch = function (term) {
+      const inp = document.getElementById("globalSearchInput");
+      if (!inp) return;
+      inp.value = term;
+      window.runGlobalSearch(term);
+    };
+
+    function renderRecentSearchesUI() {
+      const box = document.getElementById("recentSearchRow");
+      if (!box) return;
+      const list = prefs.recentSearches || [];
+      if (!list.length) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      box.style.display = "flex";
+      box.innerHTML =
+        list.map(term => `<button class="recent-chip" onclick="applyRecentSearch('${jsStr(term)}')">🕒 ${escHtml(term)}</button>`).join("") +
+        `<button class="recent-clear-btn" onclick="clearRecentSearches()">مسح</button>`;
+    }
+
+    window.toggleVoiceSearch = function () {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById("voiceSearchBtn");
+      if (!SpeechRec) {
+        showToast("البحث الصوتي غير مدعوم في هذا المتصفح");
+        return;
+      }
+      if (isListeningVoice && voiceRec) {
+        try { voiceRec.stop(); } catch {}
+        isListeningVoice = false;
+        btn?.classList.remove("listening");
+        return;
+      }
+      try {
+        voiceRec = new SpeechRec();
+        voiceRec.lang = "ar-SA";
+        voiceRec.interimResults = false;
+        voiceRec.maxAlternatives = 1;
+        isListeningVoice = true;
+        btn?.classList.add("listening");
+        showToast("تحدّث الآن... أسمعك 🎙️");
+
+        voiceRec.onresult = (ev) => {
+          const spoken = ev?.results?.[0]?.[0]?.transcript || "";
+          if (spoken) {
+            const inp = document.getElementById("globalSearchInput");
+            if (inp) {
+              inp.value = spoken;
+              saveSearchTerm(spoken);
+              window.runGlobalSearch(spoken);
+            }
+          }
+        };
+        voiceRec.onerror = (ev) => {
+          if (ev?.error === "not-allowed") showToast("يرجى السماح بصلاحية المايكروفون");
+          else showToast("لم يتم التقاط الصوت، جرّب مجدداً");
+        };
+        voiceRec.onend = () => {
+          isListeningVoice = false;
+          document.getElementById("voiceSearchBtn")?.classList.remove("listening");
+        };
+        voiceRec.start();
+      } catch {
+        isListeningVoice = false;
+        btn?.classList.remove("listening");
+        showToast("تعذر تشغيل البحث الصوتي");
+      }
+    };
+
+    window.openGlobalSearch = function () {
+      window._searchFilterType = "all";
+      openModal("البحث الشامل", `
+        <div class="search-bar-wrap">
+          <input class="search-field" id="globalSearchInput" type="text" placeholder="ابحث في كامل السيرفر عن فيلم، مسلسل، أو قناة..." oninput="onGlobalSearchInput(this.value)" onkeydown="if(event.key==='Enter'){saveSearchTermNow();}" />
+          <button class="voice-mic-btn" id="voiceSearchBtn" onclick="toggleVoiceSearch()" title="بحث صوتي">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
+        </div>
+        <div class="recent-search-wrap" id="recentSearchRow" style="display:none;"></div>
+        <div class="catalog-status-bar">
+          <span id="fullCatalogStatusTxt">جاري تجهيز الفهرس...</span>
+          <button class="catalog-sync-mini" onclick="ensureFullCatalogLoaded(true)">تحديث الفهرس</button>
+        </div>
+        <div class="quick-tabs" style="padding:0 0 10px;">
+          <button class="q-tab active" onclick="setGlobalSearchType('all', this)">الكل</button>
+          <button class="q-tab" onclick="setGlobalSearchType('فيلم', this)">الأفلام</button>
+          <button class="q-tab" onclick="setGlobalSearchType('مسلسل', this)">المسلسلات</button>
+          <button class="q-tab" onclick="setGlobalSearchType('بث مباشر', this)">القنوات</button>
+        </div>
+        <div id="globalSearchResults" class="grid-3"></div>
+      `);
+      renderRecentSearchesUI();
+      updateCatalogStatusUI();
+      window.runGlobalSearch("");
+      window.ensureFullCatalogLoaded(false);
+      setTimeout(() => document.getElementById("globalSearchInput")?.focus(), 120);
+    };
+
+    window.saveSearchTermNow = function () {
+      const val = document.getElementById("globalSearchInput")?.value || "";
+      saveSearchTerm(val);
+    };
+
+    window.onGlobalSearchInput = function (val) {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        window.runGlobalSearch(val);
+      }, 170);
+    };
+
+    window.runGlobalSearch = function (query) {
+      const box = document.getElementById("globalSearchResults");
+      if (!box) return;
+      const q = normalizeArabic(query);
+      const fc = window._fullCatalog;
+      const pool = fc.loaded
+        ? [...fc.movies, ...fc.series, ...fc.live]
+        : [
+            ...(xtState.sampleMovies || []),
+            ...(xtState.sampleSeries || []),
+            ...(xtState.sportsChannels || []),
+            ...(xtState.sampleLive || []),
+            ...(store.featured || [])
+          ];
+
+      const results = [];
+      const seen = new Set();
+      const limit = q ? 45 : 24;
+
+      for (let i = 0; i < pool.length; i++) {
+        const it = pool[i];
+        if (!it || !it.title) continue;
+        if (window._searchFilterType !== "all" && it.type !== window._searchFilterType) continue;
+        if (isItemParentalBlocked(it)) continue;
+        if (q && !normalizeArabic(it.title).includes(q)) continue;
+        const uniq = `${it.type}|${it.title}`;
+        if (seen.has(uniq)) continue;
+        seen.add(uniq);
+        results.push(it);
+        if (results.length >= limit) break;
+      }
+
+      if (!results.length) {
+        box.className = "";
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:22px 0;">${fc.loading ? "جاري فهرسة كامل السيرفر، انتظر لحظة..." : "لا توجد نتائج مطابقة لبحثك."}</div>`;
+        return;
+      }
+
+      box.className = "grid-3";
+      box.innerHTML = results.map((it, i) => {
+        const html = cardHtml(it, "نتائج البحث", { delay: Math.min(i * 0.015, 0.25) });
+        return q ? html.replace("openItemByIdx(", "saveSearchTermNow(); openItemByIdx(") : html;
+      }).join("");
+    };
+
+    /* ================= (13 & 14) الفرز والفلاتر الذكية داخل أي قسم ================= */
+    const GENRE_KEYWORDS = {
+      action: ["اكشن", "action", "قتال", "حرب", "war", "جريمه", "crime"],
+      horror: ["رعب", "horror", "زومبي", "zombie", "اشباح", "thriller"],
+      comedy: ["كوميدي", "كوميديا", "comedy", "مضحك", "فكاه"],
+      drama: ["دراما", "drama", "رومانسي", "romance", "تاريخي", "history"],
+      anime: ["انمي", "anime", "كرتون", "animation", "انميشن", "cartoon", "ديزني"],
+      scifi: ["خيال", "sci-fi", "scifi", "fantasy", "فانتازيا", "مغامر", "adventure"]
+    };
+
+    function ensureCategoryToolsUI() {
+      const searchInp = document.getElementById("catSheetSearch");
+      if (!searchInp || document.getElementById("catToolsBar")) return;
+      const bar = document.createElement("div");
+      bar.id = "catToolsBar";
+      bar.className = "cat-tools-bar";
+      bar.innerHTML = `
+        <div class="cat-tools-row" id="catSortRow">
+          <span class="tool-lbl">فرز:</span>
+          <button class="f-chip active" data-sort="default" onclick="setCatSort('default', this)">الافتراضي</button>
+          <button class="f-chip" data-sort="newest" onclick="setCatSort('newest', this)">الأحدث إضافة</button>
+          <button class="f-chip" data-sort="rating" onclick="setCatSort('rating', this)">الأعلى تقييماً</button>
+          <button class="f-chip" data-sort="year" onclick="setCatSort('year', this)">سنة الإصدار</button>
+          <button class="f-chip" data-sort="alpha" onclick="setCatSort('alpha', this)">أبجدي أ-ي</button>
+        </div>
+        <div class="cat-tools-row" id="catFilterRow">
+          <span class="tool-lbl">تصفية:</span>
+          <select class="f-select" id="catYearSel" onchange="setCatYearFilter(this.value)">
+            <option value="all">كل السنوات</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="older">أقدم من 2023</option>
+          </select>
+          <select class="f-select" id="catQualSel" onchange="setCatQualFilter(this.value)">
+            <option value="all">كل الجودات</option>
+            <option value="4k">4K UHD</option>
+            <option value="fhd">1080p FHD</option>
+            <option value="hd">720p HD</option>
+          </select>
+          <select class="f-select" id="catGenreSel" onchange="setCatGenreFilter(this.value)">
+            <option value="all">كل الأنواع</option>
+            <option value="action">أكشن وحرب</option>
+            <option value="horror">رعب وإثارة</option>
+            <option value="comedy">كوميديا</option>
+            <option value="drama">دراما ورومانسي</option>
+            <option value="anime">أنمي وكرتون</option>
+            <option value="scifi">خيال ومغامرة</option>
+          </select>
+        </div>
+      `;
+      searchInp.parentNode.insertBefore(bar, searchInp.nextSibling);
+    }
+
+    function resetCatTools() {
+      window._catSort = "default";
+      window._catFilterQual = "all";
+      window._catFilterYear = "all";
+      window._catFilterGenre = "all";
+      document.querySelectorAll("#catSortRow .f-chip").forEach(b => {
+        b.classList.toggle("active", b.dataset.sort === "default");
+      });
+      const y = document.getElementById("catYearSel");
+      const q = document.getElementById("catQualSel");
+      const g = document.getElementById("catGenreSel");
+      if (y) y.value = "all";
+      if (q) q.value = "all";
+      if (g) g.value = "all";
+    }
+
+    function extractYearNum(it) {
+      if (it?.year && /^\d{4}$/.test(String(it.year))) return Number(it.year);
+      const m = String(it?.title || "").match(/\b(19\d{2}|20[0-2]\d)\b/);
+      return m ? Number(m[1]) : 0;
+    }
+
+    window.setCatSort = function (mode, btn) {
+      triggerHaptic("light");
+      window._catSort = mode;
+      document.querySelectorAll("#catSortRow .f-chip").forEach(b => b.classList.remove("active"));
+      btn?.classList.add("active");
+      applyCategoryFiltersAndSort();
+    };
+    window.setCatYearFilter = function (v) { window._catFilterYear = v; applyCategoryFiltersAndSort(); };
+    window.setCatQualFilter = function (v) { window._catFilterQual = v; applyCategoryFiltersAndSort(); };
+    window.setCatGenreFilter = function (v) { window._catFilterGenre = v; applyCategoryFiltersAndSort(); };
+
+    function applyCategoryFiltersAndSort() {
+      const q = normalizeArabic(document.getElementById("catSheetSearch")?.value || "");
+      let list = [...(window._catSheetAll || [])];
+
+      list = list.filter(it => {
+        if (!it) return false;
+        if (isItemParentalBlocked(it)) return false;
+        if (q && !normalizeArabic(it.title || "").includes(q)) return false;
+
+        if (window._catFilterQual !== "all") {
+          const qi = detectQualityInfo(it).qual.toLowerCase();
+          if (window._catFilterQual === "4k" && !qi.includes("4k") && !qi.includes("hdr")) return false;
+          if (window._catFilterQual === "fhd" && !qi.includes("fhd") && !qi.includes("1080")) return false;
+          if (window._catFilterQual === "hd" && !qi.includes("hd")) return false;
+        }
+
+        if (window._catFilterYear !== "all") {
+          const yr = extractYearNum(it);
+          if (window._catFilterYear === "older") {
+            if (!yr || yr >= 2023) return false;
+          } else if (String(yr) !== window._catFilterYear) {
+            return false;
+          }
+        }
+
+        if (window._catFilterGenre !== "all") {
+          const kws = GENRE_KEYWORDS[window._catFilterGenre] || [];
+          const hay = normalizeArabic(`${it.title || ""} ${it.genre || ""} ${it.plot || ""}`);
+          if (!kws.some(kw => hay.includes(kw))) return false;
+        }
+
+        return true;
+      });
+
+      if (window._catSort === "newest") {
+        list.sort((a, b) => (Number(b.added || b.stream_id || b.series_id || 0)) - (Number(a.added || a.stream_id || a.series_id || 0)));
+      } else if (window._catSort === "rating") {
+        list.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+      } else if (window._catSort === "year") {
+        list.sort((a, b) => extractYearNum(b) - extractYearNum(a));
+      } else if (window._catSort === "alpha") {
+        list.sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), "ar"));
+      }
+
+      window._catSheetFiltered = list;
+      window._catSheetRenderCount = 60;
+      const cntEl = document.getElementById("catSheetCount");
+      if (cntEl) cntEl.textContent = `${list.length} عنصر`;
+      renderCategorySheetItems();
+    }
+
+    const _origPopulateSheet = window.populateCategorySheet;
+    if (typeof _origPopulateSheet === "function") {
+      window.populateCategorySheet = function (title, items) {
+        ensureCategoryToolsUI();
+        resetCatTools();
+        const isLive = Array.isArray(items) && items[0]?.type === "بث مباشر";
+        const tools = document.getElementById("catToolsBar");
+        if (tools) tools.style.display = isLive ? "none" : "flex";
+        window._catSheetAll = Array.isArray(items) ? items : [];
+        document.getElementById("catSheetTitle").textContent = title || "القائمة";
+        applyCategoryFiltersAndSort();
+      };
+    }
+
+    window.filterCategorySheet = function () {
+      applyCategoryFiltersAndSort();
+    };
+
+    /* ================= (15) الربط الاختياري مع TMDB API بالعربية ================= */
+    function getTmdbKey() {
+      return (prefs.tmdbKey || store.tmdb_api_key || "").trim();
+    }
+
+    function cleanTitleForTmdb(rawTitle) {
+      return String(rawTitle || "")
+        .replace(/\(?\b(19\d{2}|20[0-2]\d)\b\)?/g, "")
+        .replace(/\[.*?\]|\(.*?\)/g, "")
+        .replace(/4K|UHD|1080p|720p|FHD|HD|HDR|WEB-DL|BluRay|HEVC|مترجم|مدبلج|حصري|فيلم|مسلسل|الموسم\s*\d+|S\d{1,2}/gi, "")
+        .replace(/[-_:|•]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    async function enrichDetailsWithTmdb(item) {
+      const apiKey = getTmdbKey();
+      const logoImg = document.getElementById("detTmdbLogo");
+      if (logoImg) {
+        logoImg.style.display = "none";
+        logoImg.src = "";
+      }
+      if (!apiKey || !item || item.type === "بث مباشر") return;
+
+      const isSeries = item.type === "مسلسل";
+      const cleanName = cleanTitleForTmdb(item.title);
+      if (!cleanName || cleanName.length < 2) return;
+
+      const cacheKey = `${isSeries ? "tv" : "movie"}|${cleanName}`;
+      let data = tmdbCache[cacheKey];
+
+      if (!data) {
+        try {
+          const endpoint = isSeries ? "tv" : "movie";
+          const yearParam = item.year && /^\d{4}$/.test(String(item.year))
+            ? `&${isSeries ? "first_air_date_year" : "year"}=${item.year}`
+            : "";
+          const searchUrl = `https://api.themoviedb.org/3/search/${endpoint}?api_key=${encodeURIComponent(apiKey)}&language=ar-SA&query=${encodeURIComponent(cleanName)}${yearParam}`;
+          const sRes = await fetch(searchUrl);
+          if (!sRes.ok) return;
+          const sJson = await sRes.json();
+          const hit = sJson?.results?.[0];
+          if (!hit || !hit.id) return;
+
+          const detUrl = `https://api.themoviedb.org/3/${endpoint}/${hit.id}?api_key=${encodeURIComponent(apiKey)}&language=ar-SA&append_to_response=credits,images&include_image_language=ar,en,null`;
+          const dRes = await fetch(detUrl);
+          if (!dRes.ok) return;
+          data = await dRes.json();
+          tmdbCache[cacheKey] = data;
+        } catch {
+          return;
+        }
+      }
+
+      if (!activeDetailItem || activeDetailItem.title !== item.title) return;
+
+      // القصة العربية الدقيقة
+      if (data.overview && data.overview.length > 20) {
+        document.getElementById("detPlotTxt").textContent = data.overview;
+      }
+
+      // خلفية عريضة عالية الدقة
+      if (data.backdrop_path) {
+        const bdUrl = `https://image.tmdb.org/t/p/w1280${data.backdrop_path}`;
+        document.getElementById("detBackdrop").style.backgroundImage = `url('${bdUrl}')`;
+        if (typeof applyAdaptiveDetailsColor === "function") {
+          applyAdaptiveDetailsColor(bdUrl, item.title);
+        }
+      }
+
+      // شعار العمل الشفاف Logo PNG
+      const logos = data.images?.logos || [];
+      const bestLogo = logos.find(l => l.iso_639_1 === "ar") || logos.find(l => l.iso_639_1 === "en") || logos[0];
+      if (bestLogo?.file_path && logoImg) {
+        logoImg.src = `https://image.tmdb.org/t/p/w500${bestLogo.file_path}`;
+        logoImg.style.display = "block";
+      }
+
+      // طاقم الممثلين والتصنيفات
+      const cBox = document.getElementById("detCreditsBox");
+      if (cBox) {
+        const lines = [];
+        if (Array.isArray(data.genres) && data.genres.length) {
+          lines.push(`<div><strong>التصنيف:</strong> ${escHtml(data.genres.map(g => g.name).join(" • "))}</div>`);
+        }
+        const director = (data.credits?.crew || []).find(p => p.job === "Director")?.name;
+        if (director) lines.push(`<div><strong>الإخراج:</strong> ${escHtml(director)}</div>`);
+        const castNames = (data.credits?.cast || []).slice(0, 6).map(c => c.name);
+        if (castNames.length) lines.push(`<div><strong>البطولة:</strong> ${escHtml(castNames.join("، "))}</div>`);
+        if (lines.length) {
+          cBox.style.display = "flex";
+          cBox.innerHTML = lines.join("");
+        }
+      }
+
+      // حفظ عدد المواسم والحلقات للمسلسل من TMDB
+      if (isSeries && data.number_of_seasons) {
+        const statusAr = data.status === "Ended" ? "مكتمل" : (data.status === "Returning Series" ? "مستمر" : "");
+        saveSeriesStats(item.series_id, data.number_of_seasons, data.number_of_episodes || 0, statusAr);
+        updateDetailsSeriesBadge(data.number_of_seasons, data.number_of_episodes || 0, statusAr);
+      }
+    }
+
+    window.openTmdbConfigModal = function () {
+      openModal("🎬 ربط TMDB باللغة العربية (اختياري)", `
+        <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px;">
+          أضف مفتاح <strong>TMDB API Key (v3)</strong> المجاني لجلب قصص عربية أدق، بوسترات عريضة عالية الدقة، شعار العمل الشفاف، وأسماء الممثلين تلقائياً.
+        </p>
+        <input class="search-field" id="tmdbKeyInp" dir="ltr" placeholder="أدخل مفتاح TMDB API Key هنا..." value="${escHtml(prefs.tmdbKey || "")}" />
+        <button class="btn-block-primary" onclick="saveTmdbKey()">حفظ المفتاح</button>
+        ${prefs.tmdbKey ? `<button class="btn-block-secondary" onclick="clearTmdbKey()">إزالة المفتاح</button>` : ""}
+      `);
+    };
+
+    window.saveTmdbKey = function () {
+      prefs.tmdbKey = (document.getElementById("tmdbKeyInp")?.value || "").trim();
+      savePrefs();
+      closeModal();
+      renderSec2AccountRows();
+      showToast(prefs.tmdbKey ? "تم تفعيل ربط TMDB بالعربية بنجاح" : "تم مسح مفتاح TMDB");
+    };
+
+    window.clearTmdbKey = function () {
+      prefs.tmdbKey = "";
+      savePrefs();
+      closeModal();
+      renderSec2AccountRows();
+      showToast("تم تعطيل ربط TMDB");
+    };
+
+    /* ================= (16 & 17) مقترحة لك لأنك شاهدت + أعجبني / غير مهتم ================= */
+    function isLiked(item) {
+      const k = getFavKey(item);
+      return Boolean(k && (prefs.likedItems || []).some(x => x.key === k));
+    }
+
+    function isDisliked(item) {
+      const k = getFavKey(item);
+      return Boolean(k && (prefs.dislikedKeys || []).includes(k));
+    }
+
+    function ensureDetailsSec2UI() {
+      const titleEl = document.getElementById("detTitle");
+      if (titleEl && !document.getElementById("detTmdbLogo")) {
+        const img = document.createElement("img");
+        img.id = "detTmdbLogo";
+        img.className = "det-tmdb-logo";
+        img.alt = "";
+        titleEl.parentNode.insertBefore(img, titleEl);
+      }
+
+      const metaBox = document.querySelector("#detailsView .det-meta");
+      if (metaBox && !document.getElementById("detSeriesStatChip")) {
+        const sp = document.createElement("span");
+        sp.id = "detSeriesStatChip";
+        sp.className = "chip";
+        sp.style.display = "none";
+        sp.style.color = "var(--gold)";
+        metaBox.appendChild(sp);
+      }
+
+      const btnRow = document.querySelector("#detailsView .det-btn-row");
+      if (btnRow && !document.getElementById("detTasteRow")) {
+        const row = document.createElement("div");
+        row.id = "detTasteRow";
+        row.className = "det-taste-row";
+        row.innerHTML = `
+          <button class="taste-btn" id="detLikeBtn" onclick="toggleLikeActiveItem()">👍 أعجبني</button>
+          <button class="taste-btn" id="detDislikeBtn" onclick="toggleDislikeActiveItem()">👎 غير مهتم</button>
+        `;
+        btnRow.parentNode.insertBefore(row, btnRow.nextSibling);
+      }
+    }
+
+    function updateTasteButtonsUI() {
+      const lBtn = document.getElementById("detLikeBtn");
+      const dBtn = document.getElementById("detDislikeBtn");
+      if (!lBtn || !dBtn || !activeDetailItem) return;
+      const liked = isLiked(activeDetailItem);
+      const disliked = isDisliked(activeDetailItem);
+      lBtn.classList.toggle("liked", liked);
+      lBtn.textContent = liked ? "👍 أعجبك هذا العمل" : "👍 أعجبني";
+      dBtn.classList.toggle("disliked", disliked);
+      dBtn.textContent = disliked ? "👎 مستبعد من المقترحات" : "👎 غير مهتم";
+    }
+
+    window.toggleLikeActiveItem = function () {
+      if (!activeDetailItem) return;
+      triggerHaptic("success");
+      const k = getFavKey(activeDetailItem);
+      if (!k) return;
+      prefs.dislikedKeys = (prefs.dislikedKeys || []).filter(x => x !== k);
+      const idx = (prefs.likedItems || []).findIndex(x => x.key === k);
+      if (idx >= 0) {
+        prefs.likedItems.splice(idx, 1);
+        showToast("تمت إزالة الإعجاب");
+      } else {
+        prefs.likedItems.unshift({
+          key: k,
+          title: activeDetailItem.title,
+          type: activeDetailItem.type || "فيلم",
+          genre: activeDetailItem.genre || "",
+          cat: activeDetailCategory || ""
+        });
+        prefs.likedItems = prefs.likedItems.slice(0, 30);
+        showToast("سنقترح لك أعمالاً مشابهة لهذا الذوق ✨");
+      }
+      savePrefs();
+      updateTasteButtonsUI();
+      renderRecommendedRail();
+    };
+
+    window.toggleDislikeActiveItem = function () {
+      if (!activeDetailItem) return;
+      triggerHaptic("light");
+      const k = getFavKey(activeDetailItem);
+      if (!k) return;
+      prefs.likedItems = (prefs.likedItems || []).filter(x => x.key !== k);
+      const idx = (prefs.dislikedKeys || []).indexOf(k);
+      if (idx >= 0) {
+        prefs.dislikedKeys.splice(idx, 1);
+        showToast("تمت إعادة العمل للمقترحات");
+      } else {
+        prefs.dislikedKeys.unshift(k);
+        prefs.dislikedKeys = prefs.dislikedKeys.slice(0, 100);
+        showToast("تم استبعاده من مقترحاتك");
+      }
+      savePrefs();
+      updateTasteButtonsUI();
+      renderRecommendedRail();
+    };
+
+    function tokenizeTitle(str) {
+      return normalizeArabic(str)
+        .replace(/[^a-z0-9\u0600-\u06ff\s]/g, " ")
+        .split(/\s+/)
+        .filter(w => w.length >= 3 && !["فيلم", "مسلسل", "مترجم", "مدبلج", "the", "and", "part"].includes(w));
+    }
+
+    function renderRecommendedRail() {
+      const top10Sec = document.getElementById("top10Section");
+      if (!top10Sec) return;
+
+      let sec = document.getElementById("recommendedHomeSection");
+      if (!sec) {
+        sec = document.createElement("div");
+        sec.className = "rail";
+        sec.id = "recommendedHomeSection";
+        sec.innerHTML = `
+          <div class="rail-head">
+            <div class="rail-title" id="recRailTitle">مقترحة لك</div>
+          </div>
+          <div class="h-scroll" id="homeRecommendedRow"></div>
+        `;
+        top10Sec.parentNode.insertBefore(sec, top10Sec);
+      }
+
+      const seed = prefs.lastViewed || (prefs.likedItems && prefs.likedItems[0]) || (prefs.history && prefs.history[0]);
+      if (!seed || !seed.title) {
+        sec.style.display = "none";
+        return;
+      }
+
+      const fc = window._fullCatalog;
+      const rawPool = [
+        ...(fc.loaded ? (seed.type === "مسلسل" ? fc.series.slice(0, 400) : fc.movies.slice(0, 400)) : []),
+        ...(xtState.sampleMovies || []),
+        ...(xtState.sampleSeries || []),
+        ...(store.featured || [])
+      ];
+
+      const watchedTitles = new Set((prefs.history || []).map(h => h.title));
+      const seedTokens = tokenizeTitle(`${seed.title} ${seed.genre || ""} ${seed.cat || ""}`);
+      const likedTokens = (prefs.likedItems || []).flatMap(x => tokenizeTitle(`${x.title} ${x.genre || ""}`));
+
+      const scored = [];
+      const seen = new Set();
+
+      for (const it of rawPool) {
+        if (!it || !it.title || it.type === "بث مباشر") continue;
+        if (it.title === seed.title || watchedTitles.has(it.title)) continue;
+        if (isDisliked(it) || isItemParentalBlocked(it)) continue;
+        if (seen.has(it.title)) continue;
+        seen.add(it.title);
+
+        let score = 0;
+        if (it.type === seed.type) score += 3;
+        if (seed.category_id && it.category_id && String(it.category_id) === String(seed.category_id)) score += 4;
+        const hay = normalizeArabic(`${it.title} ${it.genre || ""}`);
+        for (const tk of seedTokens) {
+          if (hay.includes(tk)) score += 3;
+        }
+        for (const lk of likedTokens.slice(0, 20)) {
+          if (hay.includes(lk)) score += 1.5;
+        }
+        if (parseFloat(it.rating) >= 7.5) score += 1;
+
+        scored.push({ it, score });
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+      const picks = scored.slice(0, 14).map(x => x.it);
+
+      if (!picks.length) {
+        sec.style.display = "none";
+        return;
+      }
+
+      const shortSeed = seed.title.length > 24 ? seed.title.slice(0, 24) + "…" : seed.title;
+      document.getElementById("recRailTitle").textContent = `مقترحة لك لأنك شاهدت «${shortSeed}»`;
+      document.getElementById("homeRecommendedRow").innerHTML = picks
+        .map((it, i) => cardHtml(it, "مقترحة لك", { delay: i * 0.03 }))
+        .join("");
+      sec.style.display = "block";
+    }
+
+    /* ================= (18) الرقابة الأبوية برقم سري PIN ================= */
+    function isSensitiveName(name) {
+      const s = normalizeArabic(name);
+      return (
+        s.includes("18+") || s.includes("+18") || s.includes("adult") ||
+        s.includes("xxx") || s.includes("للكبار") || s.includes("for adults") || s.includes("رعب")
+      );
+    }
+
+    function isCategoryLocked(kind, catId, catName) {
+      if (!prefs.parental?.enabled || !prefs.parental?.pin) return false;
+      const key = `${kind}:${catId}`;
+      if (unlockedSessionCats.has(key)) return false;
+      if (prefs.parental.lockedCats.includes(key)) return true;
+      if (prefs.parental.autoAdult && isSensitiveName(catName)) return true;
+      return false;
+    }
+
+    function isItemParentalBlocked(item) {
+      if (!prefs.parental?.enabled || !prefs.parental?.pin) return false;
+      const kind = item.type === "مسلسل" ? "series" : (item.type === "بث مباشر" ? "live" : "vod");
+      if (item.category_id && prefs.parental.lockedCats.includes(`${kind}:${item.category_id}`) && !unlockedSessionCats.has(`${kind}:${item.category_id}`)) {
+        return true;
+      }
+      if (prefs.parental.autoAdult && isSensitiveName(item.title || "")) return true;
+      return false;
+    }
+
+    function promptParentalPin(titleTxt, onSuccess) {
+      window._pendingPinCb = onSuccess;
+      openModal("🔒 الرقابة الأبوية", `
+        <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:12px;">
+          ${escHtml(titleTxt || "أدخل الرقم السري المكون من 4 أرقام للمتابعة")}
+        </p>
+        <input class="search-field" id="pinVerifyInput" type="password" inputmode="numeric" maxlength="4" dir="ltr" style="text-align:center;font-size:22px;letter-spacing:10px;font-weight:900;" placeholder="••••" onkeydown="if(event.key==='Enter') submitPinVerify();" />
+        <button class="btn-block-primary" onclick="submitPinVerify()">فتح القفل</button>
+      `);
+      setTimeout(() => document.getElementById("pinVerifyInput")?.focus(), 120);
+    }
+
+    window.submitPinVerify = function () {
+      const val = (document.getElementById("pinVerifyInput")?.value || "").trim();
+      if (val === String(prefs.parental.pin)) {
+        triggerHaptic("success");
+        const cb = window._pendingPinCb;
+        window._pendingPinCb = null;
+        closeModal();
+        if (typeof cb === "function") cb();
+      } else {
+        showToast("الرقم السري غير صحيح");
+      }
+    };
+
+    window.openParentalSettings = function () {
+      if (prefs.parental.enabled && prefs.parental.pin) {
+        promptParentalPin("أدخل الرقم السري الحالي لتعديل إعدادات الرقابة الأبوية:", renderParentalSettingsModal);
+      } else {
+        renderParentalSettingsModal();
+      }
+    };
+
+    function renderParentalSettingsModal() {
+      const allCats = [
+        ...(xtState.vodCats || []).map(c => ({ key: `vod:${c.category_id}`, label: `أفلام: ${c.category_name}` })),
+        ...(xtState.seriesCats || []).map(c => ({ key: `series:${c.category_id}`, label: `مسلسلات: ${c.category_name}` })),
+        ...(xtState.liveCats || []).map(c => ({ key: `live:${c.category_id}`, label: `مباشر: ${c.category_name}` }))
+      ];
+
+      openModal("🔒 إعدادات الرقابة الأبوية", `
+        <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px;">
+          احمِ العائلة بقفل تصنيفات محددة برقم سري من 4 أرقام.
+        </p>
+        <input class="search-field" id="parentalPinInp" type="password" inputmode="numeric" maxlength="4" dir="ltr" style="text-align:center;font-size:18px;letter-spacing:8px;font-weight:900;" placeholder="الرقم السري (4 أرقام)" value="${escHtml(prefs.parental.pin || "")}" />
+
+        <label class="parental-cat-item" style="margin-bottom:6px;">
+          <span>قفل التصنيفات الحساسة (+18 / رعب) تلقائياً</span>
+          <input type="checkbox" id="parentalAutoChk" ${prefs.parental.autoAdult ? "checked" : ""} />
+        </label>
+        <label class="parental-cat-item" style="margin-bottom:8px;">
+          <span>إخفاء التصنيفات المقفلة تماماً من القوائم</span>
+          <input type="checkbox" id="parentalHideChk" ${prefs.parental.hideLocked ? "checked" : ""} />
+        </label>
+
+        ${allCats.length ? `
+          <div style="font-size:11.5px;font-weight:900;color:var(--gold);margin-bottom:4px;">اختر تصنيفات إضافية لقفلها:</div>
+          <div class="parental-cat-list">
+            ${allCats.slice(0, 120).map(c => `
+              <label class="parental-cat-item">
+                <span>${escHtml(c.label)}</span>
+                <input type="checkbox" class="parental-cat-chk" value="${escHtml(c.key)}" ${prefs.parental.lockedCats.includes(c.key) ? "checked" : ""} />
+              </label>
+            `).join("")}
+          </div>
+        ` : `<div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">سيتم عرض جميع تصنيفات السيرفر هنا فور الاتصال بالسيرفر.</div>`}
+
+        <button class="btn-block-primary" onclick="saveParentalSettings(true)">حفظ وتفعيل الرقابة الأبوية</button>
+        ${prefs.parental.enabled ? `<button class="btn-block-secondary" style="color:#f87171;" onclick="saveParentalSettings(false)">إيقاف الرقابة الأبوية</button>` : ""}
+      `);
+    }
+
+    window.saveParentalSettings = function (enable) {
+      if (!enable) {
+        prefs.parental.enabled = false;
+        unlockedSessionCats.clear();
+        savePrefs();
+        closeModal();
+        refreshAllCategoryViews();
+        renderSec2AccountRows();
+        showToast("تم إيقاف الرقابة الأبوية");
+        return;
+      }
+      const pin = (document.getElementById("parentalPinInp")?.value || "").trim();
+      if (!/^\d{4}$/.test(pin)) {
+        showToast("أدخل رقماً سرياً صحيحاً من 4 أرقام");
+        return;
+      }
+      const checked = Array.from(document.querySelectorAll(".parental-cat-chk:checked")).map(el => el.value);
+      prefs.parental = {
+        enabled: true,
+        pin,
+        autoAdult: Boolean(document.getElementById("parentalAutoChk")?.checked),
+        hideLocked: Boolean(document.getElementById("parentalHideChk")?.checked),
+        lockedCats: checked
+      };
+      unlockedSessionCats.clear();
+      savePrefs();
+      closeModal();
+      refreshAllCategoryViews();
+      renderSec2AccountRows();
+      showToast("تم تفعيل الرقابة الأبوية 🔒");
+    };
+
+    function refreshAllCategoryViews() {
+      if (typeof renderMovieCategories === "function") renderMovieCategories(document.getElementById("movieCatSearchInput")?.value || "");
+      if (typeof renderSeriesCategories === "function") renderSeriesCategories(document.getElementById("seriesCatSearchInput")?.value || "");
+      if (typeof renderLiveCategories === "function") renderLiveCategories("");
+      renderRecommendedRail();
+    }
+
+    // حماية فتح أي تصنيف مقفل برقم سري
+    const _origOpenXtreamCategory = window.openXtreamCategory;
+    if (typeof _origOpenXtreamCategory === "function") {
+      window.openXtreamCategory = async function (kind, catId, catName) {
+        if (isCategoryLocked(kind, catId, catName)) {
+          promptParentalPin(`التصنيف «${catName}» محمي بالرقابة الأبوية:`, () => {
+            unlockedSessionCats.add(`${kind}:${catId}`);
+            _origOpenXtreamCategory(kind, catId, catName);
+          });
+          return;
+        }
+        return _origOpenXtreamCategory(kind, catId, catName);
+      };
+    }
+
+    // إظهار شارة القفل أو إخفاء التصنيفات المقفلة
+    function wrapCategoryRenderer(fnName, kind, gridId, getCats) {
+      const orig = window[fnName];
+      if (typeof orig !== "function") return;
+      window[fnName] = function (query = "") {
+        orig(query);
+        if (!prefs.parental?.enabled) return;
+        const q = normalizeArabic(query);
+        const cats = (getCats() || []).filter(c => {
+          const name = c.category_name || c.name || "";
+          if (q && !normalizeArabic(name).includes(q)) return false;
+          const locked = isCategoryLocked(kind, c.category_id || c.id || "", name);
+          return !(locked && prefs.parental.hideLocked);
+        });
+        const grid = document.getElementById(gridId);
+        if (!grid || !cats.length) return;
+        grid.innerHTML = cats.map((c, i) => {
+          const name = c.category_name || c.name || "تصنيف";
+          const cid = c.category_id || c.id || "";
+          const locked = isCategoryLocked(kind, cid, name);
+          return `
+            <div class="genre-card" style="animation-delay:${Math.min(i * 0.025, 0.35)}s" onclick="openXtreamCategory('${kind}', '${jsStr(cid)}', '${jsStr(name)}')">
+              <h4>${locked ? `<span class="pin-lock-tag">🔒 مقفل</span>` : ""}${escHtml(name)}</h4>
+              <svg class="ic ic-sm genre-arrow" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </div>
+          `;
+        }).join("");
+      };
+    }
+
+    wrapCategoryRenderer("renderMovieCategories", "vod", "movieCategoriesGrid", () => xtState.vodCats);
+    wrapCategoryRenderer("renderSeriesCategories", "series", "seriesCategoriesGrid", () => xtState.seriesCats);
+    wrapCategoryRenderer("renderLiveCategories", "live", "liveCategoriesGrid", () => xtState.liveCats.length ? xtState.liveCats : store.live_categories);
+
+    /* ================= (20) تجميع المواسم وشارة عدد الحلقات ================= */
+    function saveSeriesStats(seriesId, seasons, episodes, status = "") {
+      if (!seriesId || !seasons) return;
+      const key = String(seriesId);
+      prefs.seriesStats[key] = { s: Number(seasons), e: Number(episodes || 0), st: status || prefs.seriesStats[key]?.st || "" };
+      const keys = Object.keys(prefs.seriesStats);
+      if (keys.length > 250) {
+        delete prefs.seriesStats[keys[0]];
+      }
+      savePrefs();
+    }
+
+    function updateDetailsSeriesBadge(seasons, episodes, status = "") {
+      const chip = document.getElementById("detSeriesStatChip");
+      if (!chip) return;
+      if (!seasons) {
+        chip.style.display = "none";
+        return;
+      }
+      const sTxt = seasons === 1 ? "موسم واحد" : (seasons === 2 ? "موسمان" : `${seasons} مواسم`);
+      const parts = [sTxt];
+      if (episodes) parts.push(`${episodes} حلقة`);
+      if (status) parts.push(status);
+      chip.textContent = parts.join(" • ");
+      chip.style.display = "inline-block";
+    }
+
+    // إضافة شارة المواسم على بطاقات المسلسلات تلقائياً
+    const _origCardHtml = window.cardHtml;
+    if (typeof _origCardHtml === "function") {
+      window.cardHtml = function (item, catLabel = "", opts = {}) {
+        let html = _origCardHtml(item, catLabel, opts);
+        if (item && item.type === "مسلسل") {
+          const st = item.series_id ? prefs.seriesStats[String(item.series_id)] : null;
+          let badgeTxt = "";
+          if (st && st.s) {
+            badgeTxt = st.e ? `${st.s}م • ${st.e}ح` : `${st.s} مواسم`;
+          } else {
+            const m = String(item.title || "").match(/(?:الموسم|موسم|S)\s*0?(\d{1,2})/i);
+            if (m) badgeTxt = `الموسم ${m[1]}`;
+          }
+          if (badgeTxt) {
+            html = html.replace(
+              `<div class="m-fallback">`,
+              `<span class="m-seasons-pill">${escHtml(badgeTxt)}</span><div class="m-fallback">`
+            );
+          }
+        }
+        return html;
+      };
+    }
+
+    // ربط فتح التفاصيل بالمقترحات وTMDB وأزرار التذوق وشارة المواسم
+    const _origOpenDetails = window.openDetailsView;
+    if (typeof _origOpenDetails === "function") {
+      window.openDetailsView = async function (rawItem, catName = "") {
+        ensureDetailsSec2UI();
+        if (rawItem && rawItem.type !== "بث مباشر") {
+          prefs.lastViewed = {
+            key: getFavKey(rawItem),
+            title: rawItem.title,
+            type: rawItem.type || "فيلم",
+            genre: rawItem.genre || "",
+            category_id: rawItem.category_id || "",
+            cat: catName || ""
+          };
+          savePrefs();
+        }
+        const chip = document.getElementById("detSeriesStatChip");
+        if (chip) chip.style.display = "none";
+
+        const out = await _origOpenDetails(rawItem, catName);
+        updateTasteButtonsUI();
+        if (activeDetailItem?.type === "مسلسل" && activeDetailItem.series_id) {
+          const cachedSt = prefs.seriesStats[String(activeDetailItem.series_id)];
+          if (cachedSt) updateDetailsSeriesBadge(cachedSt.s, cachedSt.e, cachedSt.st);
+        }
+        enrichDetailsWithTmdb(activeDetailItem);
+        renderRecommendedRail();
+        return out;
+      };
+    }
+
+    // تحديث أزرار المواسم بعدد الحلقات في كل موسم + حفظ الإحصائية
+    const _origLoadSeriesDetails = window.loadSeriesDetails;
+    if (typeof _origLoadSeriesDetails === "function") {
+      window.loadSeriesDetails = async function (item) {
+        await _origLoadSeriesDetails(item);
+        const sMap = window._seasonsMap || {};
+        const sKeys = Object.keys(sMap).sort((a, b) => Number(a) - Number(b));
+        if (!sKeys.length) return;
+        let totalEps = 0;
+        sKeys.forEach(k => {
+          const cnt = (sMap[k] || []).length;
+          totalEps += cnt;
+          const btn = document.getElementById("sp-" + k);
+          if (btn) btn.textContent = `الموسم ${k} (${cnt})`;
+        });
+        if (item?.series_id) {
+          saveSeriesStats(item.series_id, sKeys.length, totalEps);
+          updateDetailsSeriesBadge(sKeys.length, totalEps);
+        }
+      };
+    }
+
+    /* ================= إضافة خيارات القسم الثاني في تبويب حسابي ================= */
+    function renderSec2AccountRows() {
+      const firstMenu = document.querySelector("#page-account .menu-list");
+      if (!firstMenu) return;
+
+      let parentalRow = document.getElementById("accParentalRow");
+      if (!parentalRow) {
+        parentalRow = document.createElement("div");
+        parentalRow.id = "accParentalRow";
+        parentalRow.className = "menu-row";
+        parentalRow.setAttribute("onclick", "openParentalSettings()");
+        firstMenu.appendChild(parentalRow);
+      }
+      parentalRow.innerHTML = `
+        <span>🔒 الرقابة الأبوية (قفل برقم سري)</span>
+        <span style="color:${prefs.parental?.enabled ? "#34d399" : "var(--muted)"};">${prefs.parental?.enabled ? "مفعّلة ✓" : "معطّلة ›"}</span>
+      `;
+
+      let tmdbRow = document.getElementById("accTmdbRow");
+      if (!tmdbRow) {
+        tmdbRow = document.createElement("div");
+        tmdbRow.id = "accTmdbRow";
+        tmdbRow.className = "menu-row";
+        tmdbRow.setAttribute("onclick", "openTmdbConfigModal()");
+        firstMenu.appendChild(tmdbRow);
+      }
+      const hasTmdb = Boolean(getTmdbKey());
+      tmdbRow.innerHTML = `
+        <span>🎬 ربط TMDB بالعربية (القصص والشعارات)</span>
+        <span style="color:${hasTmdb ? "#34d399" : "var(--gold)"};">${hasTmdb ? "متصل ✓" : "إعداد ›"}</span>
+      `;
+    }
+
+    const _origRenderHome = window.renderHome;
+    if (typeof _origRenderHome === "function") {
+      window.renderHome = function () {
+        _origRenderHome.apply(this, arguments);
+        renderRecommendedRail();
+      };
+    }
+
+    const _origFilterHomeRail = window.filterHomeRail;
+    if (typeof _origFilterHomeRail === "function") {
+      window.filterHomeRail = function (mode, btn) {
+        _origFilterHomeRail.apply(this, arguments);
+        const recSec = document.getElementById("recommendedHomeSection");
+        const recRow = document.getElementById("homeRecommendedRow");
+        if (recSec) {
+          const ok = (mode === "all" || mode === "movies" || mode === "series") && recRow && recRow.children.length > 0;
+          recSec.style.display = ok ? "block" : "none";
+        }
+      };
+    }
+
+    const _origRenderAccount = window.renderAccountInfo;
+    if (typeof _origRenderAccount === "function") {
+      window.renderAccountInfo = function () {
+        _origRenderAccount.apply(this, arguments);
+        renderSec2AccountRows();
+      };
+    }
+
+    // التشغيل الفوري للقسم الثاني
+    ensureDetailsSec2UI();
+    renderSec2AccountRows();
+    renderRecommendedRail();
+  })();
+</script>
+<!-- ==================== END SECTION 2 ==================== -->
 </body>
 </html>
