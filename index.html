@@ -9976,5 +9976,63 @@
   })();
 </script>
 <!-- ==================== END SECTION 7 ==================== -->
+<!-- Fix iOS Stuck Loader & Blocked Touch -->
+<script>
+(function () {
+  const LOADER_SEL = '[id*="load" i],[id*="spin" i],[id*="buf" i],[class*="load" i],[class*="spin" i],[class*="buf" i]';
+
+  function getPlayerLoaders(video) {
+    const found = new Set();
+    let box = video.parentElement;
+    for (let i = 0; i < 4 && box && box !== document.body; i++) {
+      box.querySelectorAll(LOADER_SEL).forEach(el => found.add(el));
+      box = box.parentElement;
+    }
+    document.querySelectorAll('body > ' + LOADER_SEL).forEach(el => found.add(el));
+    return Array.from(found).filter(el =>
+      el !== video && !el.contains(video) && el.tagName !== 'BUTTON' && el.tagName !== 'VIDEO'
+    );
+  }
+
+  function unlockAndHide(video) {
+    getPlayerLoaders(video).forEach(el => {
+      el.style.pointerEvents = 'none';
+      el.style.display = 'none';
+      el.style.opacity = '0';
+      el.classList.remove('active', 'show', 'visible');
+    });
+  }
+
+  function attachFix(video) {
+    if (video.dataset.iosFixBound) return;
+    video.dataset.iosFixBound = '1';
+
+    let lastTime = -1;
+    const hideIfPlaying = () => {
+      if (!video.paused && video.currentTime > 0) unlockAndHide(video);
+    };
+
+    // امنع أي طبقة تحميل من حجب اللمس حتى لو ظهرت
+    getPlayerLoaders(video).forEach(el => { el.style.pointerEvents = 'none'; });
+
+    ['playing', 'timeupdate', 'loadeddata', 'canplay'].forEach(ev => {
+      video.addEventListener(ev, hideIfPlaying, { passive: true });
+    });
+
+    // فحص احتياطي كل 350ms لنظام iOS إذا تحرك الوقت الفعلي للفيديو
+    setInterval(() => {
+      if (!document.contains(video)) return;
+      if (!video.paused && video.currentTime > 0 && video.currentTime !== lastTime) {
+        lastTime = video.currentTime;
+        unlockAndHide(video);
+      }
+    }, 350);
+  }
+
+  const scan = () => document.querySelectorAll('video').forEach(attachFix);
+  scan();
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
