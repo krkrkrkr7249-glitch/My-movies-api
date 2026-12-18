@@ -9976,63 +9976,791 @@
   })();
 </script>
 <!-- ==================== END SECTION 7 ==================== -->
-<!-- Fix iOS Stuck Loader & Blocked Touch -->
-<script>
-(function () {
-  const LOADER_SEL = '[id*="load" i],[id*="spin" i],[id*="buf" i],[class*="load" i],[class*="spin" i],[class*="buf" i]';
+<!-- ==================== SECTION 4: مشغّل ServTV المطوّر وإصلاح اللمس والتحميل للآيفون ==================== -->
+<style id="serv-sec4-player-styles">
+  #fullscreenPlayer {
+    z-index: 650;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
 
-  function getPlayerLoaders(video) {
-    const found = new Set();
-    let box = video.parentElement;
-    for (let i = 0; i < 4 && box && box !== document.body; i++) {
-      box.querySelectorAll(LOADER_SEL).forEach(el => found.add(el));
-      box = box.parentElement;
+  /* منع عنصر الفيديو من ابتلاع اللمس في iOS Safari و WKWebView */
+  #fullscreenPlayer .player-stage,
+  #fullscreenPlayer .player-stage video {
+    pointer-events: none !important;
+  }
+
+  /* طبقة اللمس المخصصة فوق الفيديو مباشرة وتحت الأزرار */
+  .player-tap-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    cursor: pointer;
+    background: transparent;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* مؤشر تحميل منفصل لا يحجب اللمس ولا يعلق */
+  .player-buffering-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    pointer-events: none;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: rgba(3, 6, 5, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(16, 185, 129, 0.38);
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+
+  .player-buffering-badge.show {
+    display: flex;
+  }
+
+  .player-buffering-badge span {
+    font-size: 11px;
+    font-weight: 800;
+    color: #d1fae5;
+  }
+
+  /* المساحات الفارغة في HUD تمرر اللمس للطبقة السفلية لإظهار/إخفاء الشريط */
+  #fullscreenPlayer .player-hud {
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  #fullscreenPlayer .player-hud .p-top,
+  #fullscreenPlayer .player-hud .p-center,
+  #fullscreenPlayer .player-hud .p-bottom-bar {
+    pointer-events: auto;
+  }
+
+  #fullscreenPlayer .player-hud.hidden-hud,
+  #fullscreenPlayer .player-hud.hidden-hud * {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* إشعار التقديم والترجيع بالضغط المزدوج */
+  .p-seek-feedback {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 7;
+    pointer-events: none;
+    background: rgba(5, 150, 105, 0.9);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .p-seek-feedback.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* شريط الأزرار السفلي */
+  .p-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .p-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .p-tag-btn.active-opt {
+    background: var(--primary);
+    border-color: var(--primary-bright);
+    color: #fff;
+  }
+
+  /* زر فك قفل الشاشة عند تفعيل القفل */
+  .p-unlock-pill {
+    position: absolute;
+    bottom: max(26px, calc(var(--safe-bottom) + 14px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+    display: none;
+    background: rgba(6, 78, 59, 0.92);
+    border: 1.5px solid var(--gold);
+    color: #fff;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+  }
+
+  .p-unlock-pill.show {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* قائمة الجودة والمصدر والسرعة داخل المشغّل */
+  .p-settings-sheet {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 14px 12px max(18px, calc(var(--safe-bottom) + 10px));
+  }
+
+  .p-settings-sheet.open {
+    display: flex;
+  }
+
+  .p-settings-card {
+    width: 100%;
+    max-width: 480px;
+    max-height: 78vh;
+    overflow-y: auto;
+    background: #0a1410;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    border-radius: 22px;
+    padding: 15px;
+    color: #fff;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.85);
+  }
+
+  .p-set-sec-title {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--gold);
+    margin: 10px 0 7px;
+  }
+
+  .p-set-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .p-set-chip {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    border-radius: 11px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .p-set-chip.active {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    border-color: var(--primary-bright);
+    color: #fff;
+  }
+</style>
+
+<script id="serv-sec4-player-script">
+  (function () {
+    if (window._servSec4Loaded) return;
+    window._servSec4Loaded = true;
+
+    let playerWatchdog = null;
+    let seekFeedbackTimer = null;
+    let unlockHideTimer = null;
+    let isScreenLocked = false;
+    let currentPlaybackRate = 1;
+    let currentSourceKey = "main";
+    let activeSourcesList = [];
+
+    const PAUSE_ICON = `<svg class="ic" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+    const PLAY_ICON = `<svg class="ic ic-fill" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
+
+    function ensureEnhancedPlayerDOM() {
+      const overlay = document.getElementById("fullscreenPlayer");
+      const stage = document.getElementById("playerStage");
+      const hud = document.getElementById("nativePlayerHud");
+      if (!overlay || !stage || !hud) return;
+
+      // إزالة onclick القديم من #playerStage لمنع التكرار
+      stage.removeAttribute("onclick");
+
+      // إضافة طبقة اللمس المخصصة للآيفون
+      if (!document.getElementById("playerTapLayer")) {
+        const tapLayer = document.createElement("div");
+        tapLayer.id = "playerTapLayer";
+        tapLayer.className = "player-tap-layer";
+        overlay.insertBefore(tapLayer, hud);
+        bindReliableTapLayer(tapLayer);
+      }
+
+      // مؤشر تحميل منفصل غير حاجب للمس
+      if (!document.getElementById("playerBufferingBadge")) {
+        const buf = document.createElement("div");
+        buf.id = "playerBufferingBadge";
+        buf.className = "player-buffering-badge";
+        buf.innerHTML = `<div class="p-spinner"></div><span>جاري التحميل...</span>`;
+        overlay.insertBefore(buf, hud);
+      }
+
+      // إشعار التقديم والترجيع
+      if (!document.getElementById("pSeekFeedback")) {
+        const fb = document.createElement("div");
+        fb.id = "pSeekFeedback";
+        fb.className = "p-seek-feedback";
+        overlay.appendChild(fb);
+      }
+
+      // زر فك القفل
+      if (!document.getElementById("pUnlockPill")) {
+        const unl = document.createElement("button");
+        unl.id = "pUnlockPill";
+        unl.className = "p-unlock-pill";
+        unl.textContent = "🔓 فك قفل الشاشة";
+        unl.onclick = function () {
+          setPlayerScreenLock(false);
+        };
+        overlay.appendChild(unl);
+      }
+
+      // قائمة الجودة والسرعة
+      if (!document.getElementById("pSettingsSheet")) {
+        const sheet = document.createElement("div");
+        sheet.id = "pSettingsSheet";
+        sheet.className = "p-settings-sheet";
+        sheet.onclick = function (e) {
+          if (e.target === sheet) closePlayerSettingsSheet();
+        };
+        sheet.innerHTML = `<div class="p-settings-card" id="pSettingsCard"></div>`;
+        overlay.appendChild(sheet);
+      }
+
+      // ترقية الشريط السفلي في HUD
+      const bottomDiv = hud.children[2];
+      if (bottomDiv && !bottomDiv.classList.contains("p-bottom-bar")) {
+        bottomDiv.classList.add("p-bottom-bar");
+        const oldRow = bottomDiv.querySelector("div:last-child");
+        if (oldRow) {
+          oldRow.className = "p-actions-row";
+          oldRow.innerHTML = `
+            <div class="p-actions-group">
+              <button class="p-tag-btn" onclick="openPlayerSettingsSheet()">⚙️ الجودة والسرعة</button>
+              <button class="p-tag-btn" onclick="enterNativeIOSFullscreen()">مشغّل آيفون</button>
+              <button class="p-tag-btn" id="pFillBtn" onclick="toggleFillScreen()">ملء الشاشة</button>
+              <button class="p-tag-btn" onclick="setPlayerScreenLock(true)">🔒 قفل</button>
+            </div>
+            <button class="p-tag-btn" style="border-color:rgba(248,113,113,0.45);color:#fecaca;" onclick="closeFullscreenPlayer()">✕ خروج</button>
+          `;
+        }
+      }
     }
-    document.querySelectorAll('body > ' + LOADER_SEL).forEach(el => found.add(el));
-    return Array.from(found).filter(el =>
-      el !== video && !el.contains(video) && el.tagName !== 'BUTTON' && el.tagName !== 'VIDEO'
-    );
-  }
 
-  function unlockAndHide(video) {
-    getPlayerLoaders(video).forEach(el => {
-      el.style.pointerEvents = 'none';
-      el.style.display = 'none';
-      el.style.opacity = '0';
-      el.classList.remove('active', 'show', 'visible');
-    });
-  }
+    function bindReliableTapLayer(el) {
+      let startX = 0, startY = 0, moved = false;
+      let lastTouchHandledAt = 0;
+      let singleTapTimer = null;
+      let lastTapTime = 0;
+      let lastTapSide = "";
 
-  function attachFix(video) {
-    if (video.dataset.iosFixBound) return;
-    video.dataset.iosFixBound = '1';
+      function handleTapPoint(clientX) {
+        if (isScreenLocked) {
+          showUnlockPillBriefly();
+          return;
+        }
+        const now = Date.now();
+        const w = window.innerWidth || 360;
+        const side = clientX < w * 0.3 ? "left" : (clientX > w * 0.7 ? "right" : "center");
 
-    let lastTime = -1;
-    const hideIfPlaying = () => {
-      if (!video.paused && video.currentTime > 0) unlockAndHide(video);
+        if (side !== "center" && now - lastTapTime < 300 && side === lastTapSide) {
+          clearTimeout(singleTapTimer);
+          lastTapTime = 0;
+          const delta = side === "right" ? 15 : -15;
+          window.seekRelative(delta);
+          showSeekFeedback(delta > 0 ? "+15 ثانية ⏩" : "⏪ -15 ثانية");
+          return;
+        }
+
+        lastTapTime = now;
+        lastTapSide = side;
+        clearTimeout(singleTapTimer);
+        singleTapTimer = setTimeout(() => {
+          window.toggleNativeHud();
+        }, side === "center" ? 10 : 220);
+      }
+
+      el.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        moved = false;
+      }, { passive: true });
+
+      el.addEventListener("touchmove", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        if (Math.abs(e.touches[0].clientX - startX) > 14 || Math.abs(e.touches[0].clientY - startY) > 14) {
+          moved = true;
+        }
+      }, { passive: true });
+
+      el.addEventListener("touchend", (e) => {
+        if (moved) return;
+        if (e.cancelable) e.preventDefault();
+        lastTouchHandledAt = Date.now();
+        const x = e.changedTouches?.[0]?.clientX ?? (window.innerWidth / 2);
+        handleTapPoint(x);
+      }, { passive: false });
+
+      el.addEventListener("click", (e) => {
+        if (Date.now() - lastTouchHandledAt < 500) return;
+        handleTapPoint(e.clientX ?? (window.innerWidth / 2));
+      });
+    }
+
+    function setBufferingVisible(show) {
+      const badge = document.getElementById("playerBufferingBadge");
+      if (!badge) return;
+      badge.classList.toggle("show", Boolean(show));
+    }
+
+    function updatePlayPauseButton(isPlaying) {
+      const wrap = document.getElementById("pPlayPauseWrap");
+      if (!wrap) return;
+      wrap.innerHTML = `<button class="p-btn" style="width:58px;height:58px;background:var(--primary);box-shadow:0 8px 24px rgba(16,185,129,0.45);" onclick="togglePlayPauseNative()">${isPlaying ? PAUSE_ICON : PLAY_ICON}</button>`;
+    }
+
+    function showSeekFeedback(text) {
+      const fb = document.getElementById("pSeekFeedback");
+      if (!fb) return;
+      fb.textContent = text;
+      fb.classList.add("show");
+      clearTimeout(seekFeedbackTimer);
+      seekFeedbackTimer = setTimeout(() => fb.classList.remove("show"), 750);
+    }
+
+    function showUnlockPillBriefly() {
+      const pill = document.getElementById("pUnlockPill");
+      if (!pill) return;
+      pill.classList.add("show");
+      clearTimeout(unlockHideTimer);
+      unlockHideTimer = setTimeout(() => pill.classList.remove("show"), 3200);
+    }
+
+    window.setPlayerScreenLock = function (locked) {
+      isScreenLocked = Boolean(locked);
+      const hud = document.getElementById("nativePlayerHud");
+      const pill = document.getElementById("pUnlockPill");
+      if (isScreenLocked) {
+        if (barTimer) clearTimeout(barTimer);
+        hud?.classList.add("hidden-hud");
+        showUnlockPillBriefly();
+        showToast("تم قفل الشاشة — المس لإظهار زر فك القفل");
+      } else {
+        pill?.classList.remove("show");
+        hud?.classList.remove("hidden-hud");
+        window.resetHudTimer();
+        showToast("تم فك قفل الشاشة");
+      }
     };
 
-    // امنع أي طبقة تحميل من حجب اللمس حتى لو ظهرت
-    getPlayerLoaders(video).forEach(el => { el.style.pointerEvents = 'none'; });
+    window.resetHudTimer = function () {
+      if (barTimer) clearTimeout(barTimer);
+      const vid = document.getElementById("nativeVideoPlayer");
+      const settingsOpen = document.getElementById("pSettingsSheet")?.classList.contains("open");
+      if (settingsOpen || isScreenLocked) return;
+      if (vid && vid.paused) return; // لا تُخفِ الشريط والفيلم متوقف مؤقتاً
+      barTimer = setTimeout(() => {
+        const v = document.getElementById("nativeVideoPlayer");
+        const sOpen = document.getElementById("pSettingsSheet")?.classList.contains("open");
+        if (!sOpen && v && !v.paused) {
+          document.getElementById("nativePlayerHud")?.classList.add("hidden-hud");
+        }
+      }, 4500);
+    };
 
-    ['playing', 'timeupdate', 'loadeddata', 'canplay'].forEach(ev => {
-      video.addEventListener(ev, hideIfPlaying, { passive: true });
-    });
-
-    // فحص احتياطي كل 350ms لنظام iOS إذا تحرك الوقت الفعلي للفيديو
-    setInterval(() => {
-      if (!document.contains(video)) return;
-      if (!video.paused && video.currentTime > 0 && video.currentTime !== lastTime) {
-        lastTime = video.currentTime;
-        unlockAndHide(video);
+    window.toggleNativeHud = function () {
+      if (isScreenLocked) {
+        showUnlockPillBriefly();
+        return;
       }
-    }, 350);
-  }
+      const hud = document.getElementById("nativePlayerHud");
+      if (!hud) return;
+      const willShow = hud.classList.contains("hidden-hud");
+      hud.classList.toggle("hidden-hud", !willShow);
+      if (willShow) window.resetHudTimer();
+      else if (barTimer) clearTimeout(barTimer);
+    };
 
-  const scan = () => document.querySelectorAll('video').forEach(attachFix);
-  scan();
-  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
-})();
+    window.togglePlayPauseNative = function () {
+      const vid = document.getElementById("nativeVideoPlayer");
+      if (!vid) return;
+      if (vid.paused) {
+        vid.play().catch(() => {});
+        updatePlayPauseButton(true);
+      } else {
+        vid.pause();
+        updatePlayPauseButton(false);
+        setBufferingVisible(false);
+      }
+      window.resetHudTimer();
+    };
+
+    window.seekRelative = function (sec) {
+      const vid = document.getElementById("nativeVideoPlayer");
+      if (!vid || !isFinite(vid.duration) || vid.duration <= 0) return;
+      vid.currentTime = Math.max(0, Math.min(vid.duration, (vid.currentTime || 0) + sec));
+      window.resetHudTimer();
+    };
+
+    window.onSeekSlider = function (val) {
+      const vid = document.getElementById("nativeVideoPlayer");
+      if (!vid || !isFinite(vid.duration) || vid.duration <= 0) return;
+      vid.currentTime = (Number(val) / 100) * vid.duration;
+      window.resetHudTimer();
+    };
+
+    window.enterNativeIOSFullscreen = function () {
+      const vid = document.getElementById("nativeVideoPlayer");
+      const overlay = document.getElementById("fullscreenPlayer");
+      if (!vid) return;
+      try {
+        if (typeof vid.webkitEnterFullscreen === "function") {
+          vid.webkitEnterFullscreen();
+          return;
+        }
+        if (overlay && typeof overlay.requestFullscreen === "function") {
+          overlay.requestFullscreen().catch(() => {});
+          return;
+        }
+      } catch {}
+      showToast("تم تفعيل وضع ملء الشاشة");
+      window.toggleFillScreen();
+    };
+
+    function buildSourcesForItem(item) {
+      const list = [];
+      const addSrc = (key, label, url) => {
+        if (url && !list.some(x => x.url === url)) list.push({ key, label, url });
+      };
+      addSrc("main", "المصدر الرئيسي (تلقائي)", item.stream_url || item.raw_url);
+      if (item.hls_url) addSrc("hls", "بث HLS متكيّف (للسرعة)", item.hls_url);
+      if (item.alt_url) addSrc("alt", "المصدر البديل (MP4 / TS)", item.alt_url);
+      if (item.raw_url && item.raw_url.startsWith("https://")) {
+        addSrc("direct", "رابط مباشر", item.raw_url);
+      }
+      return list;
+    }
+
+    function loadStreamIntoVideo(url, resumeSec = 0) {
+      const vid = document.getElementById("nativeVideoPlayer");
+      if (!vid || !url) return;
+
+      if (hlsInstance) {
+        try { hlsInstance.destroy(); } catch {}
+        hlsInstance = null;
+      }
+
+      setBufferingVisible(true);
+
+      const isHls = url.includes(".m3u8");
+      if (isHls && window.Hls && window.Hls.isSupported()) {
+        hlsInstance = new window.Hls({ enableWorker: true, lowLatencyMode: true });
+        hlsInstance.loadSource(url);
+        hlsInstance.attachMedia(vid);
+        hlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => {
+          if (resumeSec > 2) {
+            try { vid.currentTime = resumeSec; } catch {}
+          }
+          vid.playbackRate = currentPlaybackRate;
+          vid.play().catch(() => {});
+        });
+      } else {
+        vid.src = url;
+        vid.load();
+        if (resumeSec > 2) {
+          const onMeta = () => {
+            try { vid.currentTime = resumeSec; } catch {}
+            vid.removeEventListener("loadedmetadata", onMeta);
+          };
+          vid.addEventListener("loadedmetadata", onMeta);
+        }
+        vid.playbackRate = currentPlaybackRate;
+        vid.play().catch(() => {});
+      }
+    }
+
+    window.openPlayerSettingsSheet = function () {
+      const sheet = document.getElementById("pSettingsSheet");
+      const card = document.getElementById("pSettingsCard");
+      if (!sheet || !card) return;
+      if (barTimer) clearTimeout(barTimer);
+
+      // جودات HLS إن وجدت
+      let hlsQualHtml = "";
+      if (hlsInstance && Array.isArray(hlsInstance.levels) && hlsInstance.levels.length > 1) {
+        const curLvl = hlsInstance.currentLevel;
+        hlsQualHtml = `
+          <div class="p-set-sec-title">📺 دقة الفيديو (HLS)</div>
+          <div class="p-set-chips">
+            <button class="p-set-chip ${curLvl === -1 ? "active" : ""}" onclick="setHlsQualityLevel(-1)">تلقائي (Auto)</button>
+            ${hlsInstance.levels.map((lv, idx) => {
+              const lbl = lv.height ? `${lv.height}p` : `جودة ${idx + 1}`;
+              return `<button class="p-set-chip ${curLvl === idx ? "active" : ""}" onclick="setHlsQualityLevel(${idx})">${escHtml(lbl)}</button>`;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      const sourcesHtml = activeSourcesList.length > 1 ? `
+        <div class="p-set-sec-title">📡 مصدر التشغيل</div>
+        <div class="p-set-chips">
+          ${activeSourcesList.map(s => `
+            <button class="p-set-chip ${currentSourceKey === s.key ? "active" : ""}" onclick="switchPlayerSource('${s.key}')">${escHtml(s.label)}</button>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const speeds = [0.75, 1, 1.25, 1.5, 2];
+      const speedsHtml = `
+        <div class="p-set-sec-title">⚡ سرعة التشغيل</div>
+        <div class="p-set-chips">
+          ${speeds.map(sp => `
+            <button class="p-set-chip ${currentPlaybackRate === sp ? "active" : ""}" onclick="setPlayerSpeed(${sp})">${sp === 1 ? "طبيعي (1x)" : `${sp}x`}</button>
+          `).join("")}
+        </div>
+      `;
+
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <h4 style="font-size:15px;font-weight:900;">⚙️ إعدادات التشغيل والجودة</h4>
+          <button class="p-btn" style="width:34px;height:34px;" onclick="closePlayerSettingsSheet()">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        ${hlsQualHtml}
+        ${sourcesHtml}
+        ${speedsHtml}
+        <div class="p-set-sec-title">📱 خيارات إضافية</div>
+        <div class="p-set-chips">
+          <button class="p-set-chip" onclick="closePlayerSettingsSheet(); enterNativeIOSFullscreen();">مشغّل آيفون الأصلي (AirPlay / PiP)</button>
+          <button class="p-set-chip" onclick="closePlayerSettingsSheet(); openInVLC(activePlayerItem?.raw_url || activePlayerItem?.stream_url);">فتح في VLC</button>
+        </div>
+      `;
+
+      sheet.classList.add("open");
+    };
+
+    window.closePlayerSettingsSheet = function () {
+      document.getElementById("pSettingsSheet")?.classList.remove("open");
+      window.resetHudTimer();
+    };
+
+    window.setHlsQualityLevel = function (lvlIdx) {
+      if (!hlsInstance) return;
+      hlsInstance.currentLevel = lvlIdx;
+      showToast(lvlIdx === -1 ? "الجودة: تلقائي" : `تم التغيير إلى ${hlsInstance.levels[lvlIdx]?.height || ""}p`);
+      window.closePlayerSettingsSheet();
+    };
+
+    window.switchPlayerSource = function (key) {
+      const target = activeSourcesList.find(s => s.key === key);
+      if (!target) return;
+      const vid = document.getElementById("nativeVideoPlayer");
+      const resumeAt = (vid && isFinite(vid.currentTime)) ? vid.currentTime : 0;
+      currentSourceKey = key;
+      loadStreamIntoVideo(target.url, resumeAt);
+      showToast(`تم التبديل إلى: ${target.label}`);
+      window.closePlayerSettingsSheet();
+    };
+
+    window.setPlayerSpeed = function (rate) {
+      currentPlaybackRate = rate;
+      const vid = document.getElementById("nativeVideoPlayer");
+      if (vid) vid.playbackRate = rate;
+      showToast(`سرعة التشغيل: ${rate}x`);
+      window.closePlayerSettingsSheet();
+    };
+
+    window.startFullscreenPlayer = function (rawItem) {
+      ensureEnhancedPlayerDOM();
+      const item = hydrateItem(rawItem);
+      if (!item || (!item.stream_url && !item.raw_url)) {
+        showToast("رابط البث غير متوفر — تأكد من التفعيل");
+        return;
+      }
+
+      addToHistory(item);
+      if (item.type === "بث مباشر" && Array.isArray(prefs.recentLive)) {
+        prefs.recentLive = prefs.recentLive.filter(c =>
+          (item.stream_id && c.stream_id) ? String(c.stream_id) !== String(item.stream_id) : c.title !== item.title
+        );
+        prefs.recentLive.unshift({
+          stream_id: item.stream_id || null,
+          title: item.title,
+          type: "بث مباشر",
+          poster_url: item.poster_url || "",
+          backdrop_url: item.backdrop_url || "",
+          raw_url: item.raw_url || "",
+          stream_url: item.stream_url || "",
+          alt_url: item.alt_url || ""
+        });
+        if (prefs.recentLive.length > 12) prefs.recentLive = prefs.recentLive.slice(0, 12);
+        savePrefs();
+      }
+
+      activePlayerItem = item;
+      isScreenLocked = false;
+      currentPlaybackRate = 1;
+      activeSourcesList = buildSourcesForItem(item);
+      currentSourceKey = activeSourcesList[0]?.key || "main";
+
+      const overlay = document.getElementById("fullscreenPlayer");
+      const stage = document.getElementById("playerStage");
+      const hud = document.getElementById("nativePlayerHud");
+
+      document.getElementById("nativeTitleTxt").textContent = item.title || "تشغيل";
+      document.getElementById("nativeSubTxt").textContent = item.type === "بث مباشر" ? "بث مباشر" : "سيرفر سيرف";
+      document.getElementById("pCurTime").textContent = "00:00";
+      document.getElementById("pDurTime").textContent = item.type === "بث مباشر" ? "LIVE" : "00:00";
+      document.getElementById("pSeekSlider").value = "0";
+      document.getElementById("pUnlockPill")?.classList.remove("show");
+      document.getElementById("pSettingsSheet")?.classList.remove("open");
+
+      hud?.classList.remove("hidden-hud");
+      overlay?.classList.add("open");
+
+      if (playerWatchdog) clearInterval(playerWatchdog);
+      stage.innerHTML = `<video id="nativeVideoPlayer" playsinline webkit-playsinline preload="auto" autoplay></video>`;
+      const vid = document.getElementById("nativeVideoPlayer");
+
+      updatePlayPauseButton(true);
+      setBufferingVisible(true);
+
+      let lastSavedAt = 0;
+      let lastObservedTime = -1;
+      let triedFallback = false;
+
+      const clearLoaderNow = () => {
+        setBufferingVisible(false);
+        updatePlayPauseButton(!vid.paused);
+      };
+
+      ["playing", "canplay", "canplaythrough", "loadeddata"].forEach(ev => {
+        vid.addEventListener(ev, clearLoaderNow, { passive: true });
+      });
+
+      vid.addEventListener("waiting", () => {
+        if (!vid.paused && vid.readyState < 3) setBufferingVisible(true);
+      }, { passive: true });
+
+      vid.addEventListener("pause", () => {
+        setBufferingVisible(false);
+        updatePlayPauseButton(false);
+        hud?.classList.remove("hidden-hud");
+        if (barTimer) clearTimeout(barTimer);
+      }, { passive: true });
+
+      vid.addEventListener("timeupdate", () => {
+        const cur = vid.currentTime || 0;
+        const dur = vid.duration;
+        if (cur > 0) setBufferingVisible(false);
+        document.getElementById("pCurTime").textContent = formatSec(cur);
+        if (dur && isFinite(dur) && dur > 0) {
+          document.getElementById("pDurTime").textContent = formatSec(dur);
+          document.getElementById("pSeekSlider").value = String(Math.round((cur / dur) * 100));
+          const now = Date.now();
+          if (dur > 30 && now - lastSavedAt > 4000) {
+            lastSavedAt = now;
+            setServEpisodeProgress(item.title, (cur / dur) * 100);
+          }
+        }
+      }, { passive: true });
+
+      vid.addEventListener("ended", () => {
+        setBufferingVisible(false);
+        updatePlayPauseButton(false);
+        hud?.classList.remove("hidden-hud");
+        setServEpisodeProgress(item.title, 100);
+      });
+
+      vid.addEventListener("error", () => {
+        if (!triedFallback && activeSourcesList.length > 1) {
+          triedFallback = true;
+          const nextSrc = activeSourcesList[1];
+          currentSourceKey = nextSrc.key;
+          loadStreamIntoVideo(nextSrc.url, 0);
+        } else {
+          setBufferingVisible(false);
+          updatePlayPauseButton(false);
+          hud?.classList.remove("hidden-hud");
+          showToast("تعذر التشغيل — جرّب مصدر آخر من «الجودة والسرعة» أو VLC");
+        }
+      });
+
+      // مراقب أمان للآيفون: يخفي علامة التحميل فوراً بمجرد تحرّك الفيديو فعلياً
+      playerWatchdog = setInterval(() => {
+        if (!document.contains(vid)) {
+          clearInterval(playerWatchdog);
+          playerWatchdog = null;
+          return;
+        }
+        if (!vid.paused && vid.currentTime > 0 && vid.currentTime !== lastObservedTime) {
+          lastObservedTime = vid.currentTime;
+          setBufferingVisible(false);
+        }
+      }, 250);
+
+      loadStreamIntoVideo(activeSourcesList[0].url, 0);
+      window.resetHudTimer();
+    };
+
+    window.closeFullscreenPlayer = function () {
+      if (barTimer) clearTimeout(barTimer);
+      if (playerWatchdog) {
+        clearInterval(playerWatchdog);
+        playerWatchdog = null;
+      }
+      if (hlsInstance) {
+        try { hlsInstance.destroy(); } catch {}
+        hlsInstance = null;
+      }
+      isScreenLocked = false;
+      setBufferingVisible(false);
+      document.getElementById("pUnlockPill")?.classList.remove("show");
+      document.getElementById("pSettingsSheet")?.classList.remove("open");
+      const stage = document.getElementById("playerStage");
+      if (stage) stage.innerHTML = "";
+      document.getElementById("fullscreenPlayer")?.classList.remove("open");
+      if (window._activeSeasonKey && document.getElementById("detailsView")?.classList.contains("open")) {
+        renderSeasonEpisodes(window._activeSeasonKey);
+      }
+      renderHome();
+    };
+
+    ensureEnhancedPlayerDOM();
+  })();
 </script>
+<!-- ==================== END SECTION 4 ==================== -->
 </body>
 </html>
