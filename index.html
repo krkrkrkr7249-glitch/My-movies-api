@@ -9810,5 +9810,171 @@
   })();
 </script>
 <!-- ==================== END SECTION 6 ==================== -->
+<!-- ==================== SECTION 7: تثبيت الهوست المخفي وتسجيل الدخول (يوزر + باسورد فقط) ==================== -->
+<style id="serv-sec7-styles">
+  /* ضمان ظهور نافذة تسجيل الدخول فوق شاشة التفعيل والمشغل */
+  #modalBox.open {
+    z-index: 850;
+  }
+</style>
+
+<script id="serv-sec7-hidden-host">
+  (function () {
+    if (window._servSec7Loaded) return;
+    window._servSec7Loaded = true;
+
+    // الهوست المثبّت والمخفي (http://servtv.xyz)
+    const SERV_FIXED_HOST = atob("aHR0cDovL3NlcnZ0di54eXo=");
+
+    function enforceFixedHost() {
+      if (prefs.xtream && prefs.xtream.user && prefs.xtream.pass) {
+        if (prefs.xtream.url !== SERV_FIXED_HOST) {
+          prefs.xtream.url = SERV_FIXED_HOST;
+          savePrefs();
+          try { localStorage.removeItem("servtv_instant_snapshot_v1"); } catch {}
+        }
+      }
+    }
+
+    // تحديث أي جلسة محفوظة مسبقاً لتعمل على الهوست الجديد تلقائياً
+    enforceFixedHost();
+
+    // ضمان استخدام الهوست المخفي في جميع طلبات السيرفر وتجهيز روابط البث
+    const _origXtreamFetch7 = window.xtreamFetch;
+    if (typeof _origXtreamFetch7 === "function") {
+      window.xtreamFetch = function () {
+        enforceFixedHost();
+        return _origXtreamFetch7.apply(this, arguments);
+      };
+    }
+
+    const _origHydrateItem7 = window.hydrateItem;
+    if (typeof _origHydrateItem7 === "function") {
+      window.hydrateItem = function () {
+        enforceFixedHost();
+        return _origHydrateItem7.apply(this, arguments);
+      };
+    }
+
+    // نافذة الدخول: اسم المستخدم وكلمة المرور فقط بدون خانة الهوست
+    window.openXtreamManualModal = function () {
+      const xt = prefs.xtream || { user: "", pass: "" };
+      openModal("🔑 تسجيل الدخول", `
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5;">
+          أدخل اسم المستخدم وكلمة المرور الخاصة باشتراكك أو التجربة المجانية (3 ساعات) لفتح جميع الأفلام والمسلسلات والمباريات مباشرة:
+        </p>
+        <input class="search-field" id="xtUserInp" dir="ltr" autocomplete="off" placeholder="اسم المستخدم (Username)" value="${escHtml(xt.user || "")}" />
+        <input class="search-field" id="xtPassInp" dir="ltr" autocomplete="off" placeholder="كلمة المرور (Password)" value="${escHtml(xt.pass || "")}" onkeydown="if(event.key==='Enter') saveXtreamManual();" />
+        <button class="btn-block-primary" onclick="saveXtreamManual()">تسجيل الدخول وتحديث المكتبة</button>
+        ${(xt.user && xt.pass) ? `<button class="btn-block-secondary" style="color:#f87171;" onclick="logoutServAccount()">تسجيل الخروج</button>` : ""}
+      `);
+      setTimeout(() => document.getElementById("xtUserInp")?.focus(), 120);
+    };
+
+    // حفظ اليوزر والباسورد مع تثبيت الهوست تلقائياً بالخلفية
+    window.saveXtreamManual = function () {
+      const user = (document.getElementById("xtUserInp")?.value || "").trim();
+      const pass = (document.getElementById("xtPassInp")?.value || "").trim();
+      if (!user || !pass) return showToast("أدخل اسم المستخدم وكلمة المرور أولاً");
+      prefs.xtream = { url: SERV_FIXED_HOST, user, pass };
+      prefs.freeMode = false;
+      savePrefs();
+      closeModal();
+      checkActivation();
+      loadXtreamLibrary(false);
+    };
+
+    window.logoutServAccount = function () {
+      prefs.xtream = null;
+      prefs.activatedCode = null;
+      prefs.freeMode = false;
+      xtState.connected = false;
+      xtState.userInfo = null;
+      savePrefs();
+      closeModal();
+      updateStatusIndicator();
+      renderAccountInfo();
+      checkActivation();
+      showToast("تم تسجيل الخروج");
+    };
+
+    // تفعيل أكواد VIP باستخدام الهوست المخفي تلقائياً
+    window.verifyActivationCode = async function () {
+      const val = (document.getElementById("actCodeInput")?.value || "").trim().toUpperCase();
+      if (!val) return showToast("أدخل كود التفعيل أولاً");
+      let found = (store.activation_codes || []).find(c => (c.code || "").toUpperCase() === val);
+      if (!found) {
+        try {
+          const fresh = await fetch(`${API_URL}?t=${Date.now()}`).then(r => r.json());
+          store = { ...store, ...fresh };
+          found = (store.activation_codes || []).find(c => (c.code || "").toUpperCase() === val);
+        } catch {}
+      }
+      if (found) {
+        triggerHaptic("success");
+        prefs.activatedCode = val;
+        prefs.freeMode = false;
+        if (found.xtream_user && found.xtream_pass) {
+          prefs.xtream = {
+            url: SERV_FIXED_HOST,
+            user: found.xtream_user.trim(),
+            pass: found.xtream_pass.trim()
+          };
+        }
+        savePrefs();
+        checkActivation();
+        if (prefs.xtream) loadXtreamLibrary(false);
+        else showToast("تم تفعيل الكود بنجاح");
+      } else {
+        showToast("الكود غير صحيح، اطلب تجربة 3 ساعات أو باقة بالأسفل");
+      }
+    };
+
+    // تحديث رسالة طلب التجربة المجانية عبر واتساب بدون ذكر الهوست
+    window.requestFreeTrial = function () {
+      triggerHaptic("medium");
+      const waRaw = (store.whatsapp_number || "").replace(/\D/g, "");
+      const waLink = waRaw ? (waRaw.startsWith("0") ? "966" + waRaw.slice(1) : waRaw) : "";
+      const msg = encodeURIComponent(`السلام عليكم، أرغب في الحصول على تجربة مجانية لمدة 3 ساعات لتطبيق ${store.app_name || "ServTV"} (اسم المستخدم وكلمة المرور)`);
+      if (waLink) {
+        window.open(`https://wa.me/${waLink}?text=${msg}`, "_blank");
+      } else {
+        const tgUser = (store.telegram_user || "").replace(/^@/, "");
+        if (tgUser) window.open(`https://t.me/${tgUser}?text=${msg}`, "_blank");
+        else showToast("أضف رقم الواتساب من لوحة الأدمن لاستقبال طلبات التجربة");
+      }
+    };
+
+    // تحديث نصوص الأزرار داخل شاشة التفعيل وتبويب حسابي
+    function cleanHostLabels() {
+      const actBtn = document.querySelector("#activationScreen .trial-enter-link span");
+      if (actBtn) actBtn.textContent = "🔑 عندك اسم مستخدم وكلمة مرور؟ اضغط لتسجيل الدخول";
+
+      const accBtn = document.querySelector("#page-account .trial-enter-link span");
+      if (accBtn) accBtn.textContent = "🔑 تسجيل الدخول (اسم المستخدم وكلمة المرور)";
+
+      const accBannerSub = document.querySelector("#page-account .free-trial-banner div > div:nth-child(2)");
+      if (accBannerSub) accBannerSub.textContent = "تصلنا رسالتك على واتساب ونرسل لك اسم المستخدم وكلمة المرور";
+
+      const accMenuSpan = document.querySelector('#page-account .menu-row[onclick="openXtreamManualModal()"] span:first-child');
+      if (accMenuSpan) accMenuSpan.textContent = "بيانات الدخول (اسم المستخدم وكلمة المرور)";
+    }
+
+    // تحديث نص الهوست داخل نافذة الأسئلة الشائعة
+    const _origOpenFaq7 = window.openFaqModal;
+    if (typeof _origOpenFaq7 === "function") {
+      window.openFaqModal = function () {
+        _origOpenFaq7.apply(this, arguments);
+        const body = document.getElementById("modalBody");
+        if (body) {
+          body.innerHTML = body.innerHTML.replace(/الهوست واليوزر والباسورد/g, "اسم المستخدم وكلمة المرور");
+        }
+      };
+    }
+
+    cleanHostLabels();
+  })();
+</script>
+<!-- ==================== END SECTION 7 ==================== -->
 </body>
 </html>
