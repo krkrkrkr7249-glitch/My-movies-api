@@ -13701,5 +13701,1984 @@ html[data-theme="light"] .dock-item.active {
 
 </script>
 <!-- ==================== END SECTION 8 ==================== -->
+<!-- ==================== SECTION 9: SERVTV ULTIMATE V3 PACK ==================== -->
+<style id="serv-v3-ultimate-styles">
+/* ============================================================================
+   SECTION 9: ServTV Ultimate V3 Pack
+   (Profiles, Saudi League Table/Scorers/Match Details, Mood+Wheel, Wrapped,
+    Speed Test, Request Content, Coming Soon Calendar, Star Ratings & Hide Watched)
+   ============================================================================ */
+
+/* 1. زر البروفايل في الشريط العلوي + شاشة اختيار البروفايل (Netflix/Shahid) */
+.v3-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 39px;
+  padding: 0 10px 0 7px;
+  border-radius: 13px;
+  background: rgba(12, 24, 19, 0.72);
+  border: 1px solid rgba(232, 197, 104, 0.36);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.2s var(--bounce);
+}
+.v3-profile-btn:active { transform: scale(0.93); }
+.v3-prof-av-mini {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+html[data-theme="light"] .v3-profile-btn {
+  background: #ffffff;
+  color: #063123;
+  border-color: rgba(6, 78, 59, 0.2);
+}
+
+.v3-kids-banner {
+  margin: 8px 16px 4px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(16, 185, 129, 0.26));
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 14px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #e0f2fe;
+}
+.v3-kids-exit-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 10.5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.v3-profiles-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 910;
+  background: radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.25), rgba(232, 197, 104, 0.08) 42%, var(--bg) 76%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--safe-top) + 20px) 18px calc(var(--safe-bottom) + 24px);
+  overflow-y: auto;
+}
+.v3-profiles-screen.open {
+  display: flex;
+  animation: fadeSlideUp 0.28s var(--spring);
+}
+.v3-prof-title {
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 6px;
+  background: linear-gradient(to left, var(--text), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.v3-prof-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+.v3-prof-grid {
+  width: 100%;
+  max-width: 380px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.v3-prof-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 18px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.22s var(--bounce), border-color 0.2s ease;
+}
+.v3-prof-card:active { transform: scale(0.94); }
+.v3-prof-card.active {
+  border-color: var(--gold);
+  box-shadow: 0 12px 30px rgba(232, 197, 104, 0.22);
+}
+.v3-prof-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+.v3-prof-name {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text);
+}
+.v3-prof-tag {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+.v3-prof-tag.kids {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+.v3-prof-del {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.v3-prof-add {
+  border-style: dashed;
+  border-color: rgba(232, 197, 104, 0.45);
+  background: rgba(232, 197, 104, 0.05);
+}
+
+/* 2. تبويبات مركز الكرة: المباريات / جدول الترتيب / الهدافين + تفاصيل المباراة */
+.v3-league-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 3px;
+  margin-bottom: 10px;
+}
+.v3-ls-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 7px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.v3-ls-btn.active {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-bright));
+  color: #fff;
+  box-shadow: 0 5px 14px var(--primary-glow);
+}
+.v3-standings-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.22);
+}
+.v3-st-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  text-align: center;
+}
+.v3-st-table th {
+  padding: 8px 5px;
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 10.5px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+.v3-st-table td {
+  padding: 8px 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.v3-st-table tr:last-child td { border-bottom: none; }
+.v3-st-table tr.is-fav-row {
+  background: rgba(232, 197, 104, 0.14);
+}
+.v3-st-team-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: right;
+  min-width: 118px;
+}
+.v3-st-team-cell img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.v3-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 900;
+  background: rgba(255, 255, 255, 0.06);
+}
+.v3-rank-badge.top3 {
+  background: rgba(16, 185, 129, 0.24);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+.v3-rank-badge.rel {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+.v3-pts-cell {
+  color: var(--gold) !important;
+  font-weight: 900 !important;
+  font-size: 12.5px;
+}
+
+.v3-scorer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.v3-scorer-row:last-child { border-bottom: none; }
+.v3-scorer-goals {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-bright));
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.v3-event-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 11px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.v3-stat-bar-row {
+  margin-bottom: 10px;
+}
+.v3-stat-bar-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.v3-stat-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+}
+.v3-stat-bar-h {
+  background: var(--primary-bright);
+  height: 100%;
+}
+.v3-stat-bar-a {
+  background: var(--gold);
+  height: 100%;
+}
+
+/* 3. مقترح السهرة الذكي + عجلة الحظ السينمائية */
+.v3-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 11px;
+}
+.v3-mood-chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 9px 6px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.2s var(--bounce);
+}
+.v3-mood-chip:active { transform: scale(0.94); }
+.v3-mood-chip.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(232, 197, 104, 0.18));
+  border-color: var(--gold);
+  color: var(--gold-bright, #fde68a);
+}
+.v3-wheel-stage {
+  position: relative;
+  width: 264px;
+  height: 264px;
+  margin: 8px auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v3-wheel-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 20px solid var(--gold);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+  z-index: 5;
+}
+.v3-wheel-canvas {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 3px solid rgba(232, 197, 104, 0.72);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(16, 185, 129, 0.25);
+  transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.18, 1);
+}
+.v3-wheel-hub {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #064e3b, #020604);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+  z-index: 4;
+  cursor: pointer;
+}
+
+/* 4. ملخص مشاهداتك (ServTV Wrapped) */
+.v3-wrapped-card-cta {
+  background: linear-gradient(135deg, rgba(232, 197, 104, 0.18), rgba(6, 78, 59, 0.72) 55%, rgba(11, 23, 18, 0.95));
+  border: 1.2px solid rgba(232, 197, 104, 0.5);
+  border-radius: 20px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+}
+.v3-wrapped-card-cta:active { transform: scale(0.97); }
+.v3-wrap-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #07120d 60%, #241b08 100%);
+  border: 1.2px solid rgba(232, 197, 104, 0.52);
+  border-radius: 22px;
+  padding: 18px 14px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.v3-wrap-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.v3-wrap-stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.v3-wrap-stat strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--gold);
+}
+.v3-wrap-stat span {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 800;
+}
+.v3-badges-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.v3-vip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(232, 197, 104, 0.14);
+  border: 1px solid rgba(232, 197, 104, 0.42);
+  color: var(--gold-bright, #fde68a);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+}
+.v3-vip-badge.locked {
+  opacity: 0.42;
+  filter: grayscale(1);
+}
+
+/* 5. فحص سرعة الإنترنت وحالة السيرفر (Speed Test) */
+.v3-speed-gauge-wrap {
+  width: 210px;
+  height: 132px;
+  margin: 4px auto 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.v3-speed-svg {
+  width: 210px;
+  height: 126px;
+  overflow: visible;
+}
+.v3-speed-readout {
+  position: absolute;
+  bottom: 4px;
+  text-align: center;
+}
+.v3-speed-mbps {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.v3-speed-unit {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--gold);
+}
+.v3-speed-verdict {
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+/* 6. بطاقة طلب فيلم أو مسلسل داخل البحث */
+.v3-req-box {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.42), rgba(14, 23, 20, 0.92));
+  border: 1px dashed rgba(232, 197, 104, 0.5);
+  border-radius: 16px;
+  padding: 13px 12px;
+  text-align: center;
+}
+.v3-req-box p {
+  font-size: 12px;
+  color: #e2e8f0;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+/* 7. تقويم الإصدارات القادمة (قريباً) */
+.v3-soon-card {
+  width: 196px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+.v3-soon-poster {
+  width: 100%;
+  height: 112px;
+  position: relative;
+  background: linear-gradient(135deg, #064e3b, #07120d 65%, #2a200a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.v3-soon-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v3-soon-date-pill {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: rgba(2, 6, 4, 0.85);
+  border: 1px solid rgba(232, 197, 104, 0.52);
+  color: var(--gold);
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 7px;
+}
+.v3-soon-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+.v3-soon-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v3-soon-meta {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.v3-soon-btn {
+  margin-top: auto;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 10.5px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.v3-soon-btn.reminded {
+  background: rgba(232, 197, 104, 0.2);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* 8. تقييم شخصي بالنجوم + فلتر إخفاء المكتمل */
+.v3-star-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 10px 13px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.v3-stars-row {
+  display: inline-flex;
+  gap: 4px;
+  direction: ltr;
+}
+.v3-star-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: transform 0.18s var(--bounce), opacity 0.15s ease;
+  padding: 2px;
+}
+.v3-star-btn.lit {
+  opacity: 1;
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 6px rgba(240, 196, 85, 0.55));
+}
+.v3-star-btn:active { transform: scale(1.25); }
+
+.q-tab.v3-hide-watched-on {
+  background: rgba(232, 197, 104, 0.2) !important;
+  border-color: var(--gold) !important;
+  color: var(--gold-bright, #fde68a) !important;
+}
+
+html[data-theme="light"] .v3-standings-wrap,
+html[data-theme="light"] .v3-soon-card,
+html[data-theme="light"] .v3-star-box,
+html[data-theme="light"] .v3-wrap-stat,
+html[data-theme="light"] .v3-speed-verdict,
+html[data-theme="light"] .v3-mood-chip,
+html[data-theme="light"] .v3-prof-card {
+  background: #ffffff;
+  border-color: rgba(6, 78, 59, 0.16);
+}
+html[data-theme="light"] .v3-league-subtabs {
+  background: #eef5f1;
+}
+
+</style>
+
+<script id="serv-v3-ultimate-script">
+/* ============================================================================
+   SECTION 9: ServTV Ultimate V3 Pack — All 8 Features
+   ============================================================================ */
+(function () {
+  if (window._servV3UltimateLoaded) return;
+  window._servV3UltimateLoaded = true;
+
+  const safePrefs = (typeof prefs !== "undefined" && prefs) ? prefs : (window.prefs = {});
+  const safeStore = (typeof store !== "undefined" && store) ? store : (window.store = {});
+
+  if (!safePrefs.userRatings || typeof safePrefs.userRatings !== "object") safePrefs.userRatings = {};
+  if (!Array.isArray(safePrefs.upcomingReminders)) safePrefs.upcomingReminders = [];
+  if (typeof safePrefs.hideWatched !== "boolean") safePrefs.hideWatched = false;
+
+  function _save() { if (typeof savePrefs === "function") try { savePrefs(); } catch (_) {} }
+  function _toast(m) { if (typeof showToast === "function") try { showToast(m); } catch (_) {} }
+  function _haptic(t) { if (typeof triggerHaptic === "function") try { triggerHaptic(t); } catch (_) {} }
+  function _esc(s) {
+    if (typeof escHtml === "function") return escHtml(String(s == null ? "" : s));
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function _norm(s) {
+    if (typeof normalizeArabic === "function") return normalizeArabic(String(s || ""));
+    return String(s || "").toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
+  }
+
+  /* ================= 1. نظام البروفايلات (Profiles — Netflix / Shahid Style) ================= */
+  const PROF_STORE_KEY = "servtv_profiles_v3";
+  const PROFILE_KEYS = [
+    "favorites", "history", "pinnedSports", "episodeProgress", "nextUp",
+    "favSaudiClub", "userRatings", "likedItems", "dislikedKeys", "recentLive",
+    "matchReminders", "upcomingReminders", "hideWatched", "lastViewed"
+  ];
+
+  const DEFAULT_PROFILES = [
+    { id: "main", name: "الأساسي", emoji: "👑", bg: "linear-gradient(135deg,#064e3b,#e8c568)", kids: false, data: {} },
+    { id: "family", name: "العائلة", emoji: "🍿", bg: "linear-gradient(135deg,#1d4ed8,#38bdf8)", kids: false, data: {} },
+    { id: "kids", name: "الأطفال", emoji: "🧸", bg: "linear-gradient(135deg,#0ea5e9,#10b981)", kids: true, data: {} }
+  ];
+
+  function loadProfilesState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROF_STORE_KEY) || "null");
+      if (raw && Array.isArray(raw.list) && raw.list.length) return raw;
+    } catch (_) {}
+    const init = { activeId: "main", list: JSON.parse(JSON.stringify(DEFAULT_PROFILES)) };
+    PROFILE_KEYS.forEach(k => { if (safePrefs[k] !== undefined) init.list[0].data[k] = safePrefs[k]; });
+    try { localStorage.setItem(PROF_STORE_KEY, JSON.stringify(init)); } catch (_) {}
+    return init;
+  }
+
+  let profState = loadProfilesState();
+
+  function saveProfilesState() {
+    const active = getActiveProfile();
+    if (active) {
+      active.data = active.data || {};
+      PROFILE_KEYS.forEach(k => { active.data[k] = safePrefs[k]; });
+    }
+    try { localStorage.setItem(PROF_STORE_KEY, JSON.stringify(profState)); } catch (_) {}
+  }
+
+  function getActiveProfile() {
+    return profState.list.find(p => p.id === profState.activeId) || profState.list[0];
+  }
+
+  function isKidsProfileActive() {
+    const p = getActiveProfile();
+    return Boolean(p && p.kids);
+  }
+
+  const KIDS_ALLOW_WORDS = [
+    "انمي", "anime", "كرتون", "cartoon", "اطفال", "kids", "family", "عائلي",
+    "انميشن", "animation", "ديزني", "disney", "pixar", "بيكسار", "سبيستون",
+    "spacetoon", "ماجد", "براعم", "mbc3", "mbc 3", "tom", "توم", "دريمووركس", "dreamworks"
+  ];
+  const KIDS_BLOCK_WORDS = [
+    "18+", "+18", "adult", "رعب", "horror", "جريمه", "crime", "دموي", "slasher", "للكبار", "thriller"
+  ];
+
+  function isAllowedForKids(item) {
+    if (!isKidsProfileActive() || !item) return true;
+    const hay = _norm(`${item.title || ""} ${item.genre || ""} ${item.category_name || ""}`);
+    if (KIDS_BLOCK_WORDS.some(w => hay.includes(w))) return false;
+    return KIDS_ALLOW_WORDS.some(w => hay.includes(w));
+  }
+
+  function updateTopProfileButton() {
+    const topBtns = document.querySelector("#mainTopBar .top-btns");
+    if (!topBtns) return;
+    let btn = document.getElementById("v3TopProfileBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "v3TopProfileBtn";
+      btn.className = "v3-profile-btn";
+      btn.title = "تبديل البروفايل";
+      btn.setAttribute("onclick", "openProfilesScreen()");
+      topBtns.insertBefore(btn, topBtns.firstChild);
+    }
+    const p = getActiveProfile();
+    btn.innerHTML = `<span class="v3-prof-av-mini" style="background:${p.bg};">${p.emoji}</span><span>${_esc(p.name)}</span>`;
+
+    const homePage = document.getElementById("page-home");
+    if (homePage) {
+      let kb = document.getElementById("v3KidsModeBanner");
+      if (isKidsProfileActive()) {
+        if (!kb) {
+          kb = document.createElement("div");
+          kb.id = "v3KidsModeBanner";
+          kb.className = "v3-kids-banner";
+          const slot = document.getElementById("v2HomeLiveSlot");
+          if (slot && slot.parentNode === homePage) homePage.insertBefore(kb, slot);
+          else homePage.insertBefore(kb, homePage.firstChild);
+        }
+        kb.innerHTML = `
+          <span>🧸 وضع الأطفال مفعّل — محتوى عائلي وكرتون آمن فقط</span>
+          <button class="v3-kids-exit-btn" onclick="openProfilesScreen()">تبديل</button>
+        `;
+      } else if (kb) {
+        kb.remove();
+      }
+    }
+  }
+
+  function ensureProfilesScreenDOM() {
+    if (document.getElementById("v3ProfilesScreen")) return;
+    const el = document.createElement("div");
+    el.id = "v3ProfilesScreen";
+    el.className = "v3-profiles-screen";
+    document.body.appendChild(el);
+  }
+
+  window.openProfilesScreen = function () {
+    ensureProfilesScreenDOM();
+    saveProfilesState();
+    _haptic("light");
+    renderProfilesScreen();
+    document.getElementById("v3ProfilesScreen")?.classList.add("open");
+  };
+
+  window.closeProfilesScreen = function () {
+    document.getElementById("v3ProfilesScreen")?.classList.remove("open");
+  };
+
+  function renderProfilesScreen() {
+    const scr = document.getElementById("v3ProfilesScreen");
+    if (!scr) return;
+    scr.innerHTML = `
+      <div class="v3-prof-title">مين يشاهد الحين؟</div>
+      <div class="v3-prof-sub">لكل بروفايل قائمته وسجل مشاهدته وناديه السعودي المفضل</div>
+      <div class="v3-prof-grid">
+        ${profState.list.map(p => `
+          <div class="v3-prof-card ${p.id === profState.activeId ? "active" : ""}" onclick="selectServProfile('${p.id}')">
+            ${p.id !== "main" ? `<button class="v3-prof-del" onclick="event.stopPropagation(); deleteServProfile('${p.id}')" title="حذف">✕</button>` : ""}
+            <div class="v3-prof-avatar" style="background:${p.bg};">${p.emoji}</div>
+            <div class="v3-prof-name">${_esc(p.name)}</div>
+            <span class="v3-prof-tag ${p.kids ? "kids" : ""}">${p.kids ? "وضع الأطفال 🧸" : (p.id === profState.activeId ? "نشط الآن ✓" : "VIP")}</span>
+          </div>
+        `).join("")}
+        ${profState.list.length < 6 ? `
+          <div class="v3-prof-card v3-prof-add" onclick="openAddProfileModal()">
+            <div class="v3-prof-avatar" style="background:rgba(232,197,104,0.14);color:var(--gold);border-color:var(--gold);">+</div>
+            <div class="v3-prof-name">إضافة بروفايل</div>
+            <span class="v3-prof-tag">جديد</span>
+          </div>
+        ` : ""}
+      </div>
+      <button class="btn-block-secondary" style="max-width:260px;" onclick="closeProfilesScreen()">إغلاق</button>
+    `;
+  }
+
+  window.selectServProfile = function (id) {
+    const target = profState.list.find(p => p.id === id);
+    if (!target) return;
+    saveProfilesState();
+    profState.activeId = id;
+    const d = target.data || {};
+    safePrefs.favorites = Array.isArray(d.favorites) ? d.favorites : [];
+    safePrefs.history = Array.isArray(d.history) ? d.history : [];
+    safePrefs.pinnedSports = Array.isArray(d.pinnedSports) ? d.pinnedSports : [];
+    safePrefs.episodeProgress = (d.episodeProgress && typeof d.episodeProgress === "object") ? d.episodeProgress : {};
+    safePrefs.nextUp = d.nextUp || null;
+    safePrefs.favSaudiClub = typeof d.favSaudiClub === "string" ? d.favSaudiClub : "all";
+    safePrefs.userRatings = (d.userRatings && typeof d.userRatings === "object") ? d.userRatings : {};
+    safePrefs.likedItems = Array.isArray(d.likedItems) ? d.likedItems : [];
+    safePrefs.dislikedKeys = Array.isArray(d.dislikedKeys) ? d.dislikedKeys : [];
+    safePrefs.recentLive = Array.isArray(d.recentLive) ? d.recentLive : [];
+    safePrefs.matchReminders = Array.isArray(d.matchReminders) ? d.matchReminders : [];
+    safePrefs.upcomingReminders = Array.isArray(d.upcomingReminders) ? d.upcomingReminders : [];
+    safePrefs.hideWatched = Boolean(d.hideWatched);
+    safePrefs.lastViewed = d.lastViewed || null;
+
+    _save();
+    saveProfilesState();
+    closeProfilesScreen();
+    updateTopProfileButton();
+    if (typeof renderHome === "function") renderHome();
+    if (typeof renderAccountInfo === "function") renderAccountInfo();
+    if (typeof renderMatchesPage === "function" && document.getElementById("page-matches")?.classList.contains("active")) {
+      renderMatchesPage("");
+    }
+    _haptic("success");
+    _toast(`مرحباً ${target.name} ${target.emoji}`);
+  };
+
+  window.openAddProfileModal = function () {
+    const emojis = ["🎬", "🦁", "⚽", "🌟", "🎮", "🧸", "👸", "🦅"];
+    const bgs = [
+      "linear-gradient(135deg,#064e3b,#10b981)",
+      "linear-gradient(135deg,#78350f,#f5d061)",
+      "linear-gradient(135deg,#1d4ed8,#38bdf8)",
+      "linear-gradient(135deg,#7e22ce,#ec4899)"
+    ];
+    window._newProfEmoji = emojis[0];
+    window._newProfBg = bgs[0];
+    openModal("➕ إنشاء بروفايل جديد", `
+      <input class="search-field" id="v3NewProfName" placeholder="اسم البروفايل (مثلاً: حمد، الديوانية، الصغار)..." />
+      <div style="font-size:11.5px;font-weight:900;color:var(--gold);margin-bottom:6px;">اختر الرمز:</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;">
+        ${emojis.map((em, i) => `<button class="f-chip ${i === 0 ? "active" : ""}" style="font-size:16px;padding:6px 11px;" onclick="window._newProfEmoji='${em}'; this.parentElement.querySelectorAll('.f-chip').forEach(b=>b.classList.remove('active')); this.classList.add('active');">${em}</button>`).join("")}
+      </div>
+      <div style="font-size:11.5px;font-weight:900;color:var(--gold);margin-bottom:6px;">اختر اللون:</div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        ${bgs.map((bg, i) => `<button style="width:36px;height:36px;border-radius:11px;background:${bg};border:${i === 0 ? "2px solid var(--gold)" : "1px solid var(--border)"};cursor:pointer;" onclick="window._newProfBg='${bg}'; this.parentElement.querySelectorAll('button').forEach(b=>b.style.border='1px solid var(--border)'); this.style.border='2px solid var(--gold)';"></button>`).join("")}
+      </div>
+      <label class="parental-cat-item" style="margin-bottom:12px;">
+        <span>🧸 تفعيل وضع الأطفال (كرتون وعائلي فقط)</span>
+        <input type="checkbox" id="v3NewProfKids" />
+      </label>
+      <button class="btn-block-primary" onclick="createServProfileNow()">حفظ البروفايل</button>
+    `);
+  };
+
+  window.createServProfileNow = function () {
+    const name = (document.getElementById("v3NewProfName")?.value || "").trim();
+    if (!name) return _toast("اكتب اسم البروفايل أولاً");
+    const kids = Boolean(document.getElementById("v3NewProfKids")?.checked);
+    const id = "prof_" + Date.now();
+    profState.list.push({
+      id,
+      name: name.slice(0, 16),
+      emoji: window._newProfEmoji || "🎬",
+      bg: window._newProfBg || "linear-gradient(135deg,#064e3b,#10b981)",
+      kids,
+      data: {}
+    });
+    saveProfilesState();
+    closeModal();
+    renderProfilesScreen();
+    _toast(`تم إنشاء بروفايل «${name}»`);
+  };
+
+  window.deleteServProfile = function (id) {
+    if (id === "main") return;
+    profState.list = profState.list.filter(p => p.id !== id);
+    if (profState.activeId === id) {
+      window.selectServProfile("main");
+    } else {
+      saveProfilesState();
+      renderProfilesScreen();
+    }
+    _toast("تم حذف البروفايل");
+  };
+
+  const _origSavePrefsV3 = window.savePrefs;
+  if (typeof _origSavePrefsV3 === "function") {
+    window.savePrefs = function () {
+      _origSavePrefsV3.apply(this, arguments);
+      saveProfilesState();
+    };
+  }
+
+  /* ================= 2. تطوير مركز الكرة السعودية (ترتيب + هدافين + أحداث المباراة) ================= */
+  const TABLE_LEAGUES = [
+    { slug: "ksa.1", name: "🇸🇦 دوري روشن" },
+    { slug: "eng.1", name: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 الإنجليزي" },
+    { slug: "esp.1", name: "🇪🇸 الإسباني" },
+    { slug: "ita.1", name: "🇮🇹 الإيطالي" },
+    { slug: "ger.1", name: "🇩🇪 الألماني" }
+  ];
+
+  const TEAM_AR_EXTRA = {
+    "al hilal": "الهلال", "al-hilal": "الهلال", "al nassr": "النصر", "al-nassr": "النصر",
+    "al ittihad": "الاتحاد", "al-ittihad": "الاتحاد", "al ahli": "الأهلي", "al-ahli": "الأهلي",
+    "al ahli saudi": "الأهلي", "al shabab": "الشباب", "al-shabab": "الشباب",
+    "al qadsiah": "القادسية", "al-qadsiah": "القادسية", "al qadisiyah": "القادسية",
+    "al ettifaq": "الاتفاق", "al taawoun": "التعاون", "al taawon": "التعاون",
+    "al fateh": "الفتح", "al khaleej": "الخليج", "al riyadh": "الرياض",
+    "al feiha": "الفيحاء", "al fayha": "الفيحاء", "al raed": "الرائد",
+    "al wehda": "الوحدة", "damac": "ضمك", "al okhdood": "الأخدود", "al akhdood": "الأخدود",
+    "al orobah": "العروبة", "al kholood": "الخلود", "neom": "نيوم", "al hazem": "الحزم",
+    "al hazm": "الحزم", "al najma": "النجمة",
+    "real madrid": "ريال مدريد", "barcelona": "برشلونة", "atletico madrid": "أتلتيكو مدريد",
+    "liverpool": "ليفربول", "arsenal": "أرسنال", "manchester city": "مانشستر سيتي",
+    "manchester united": "مانشستر يونايتد", "chelsea": "تشيلسي", "tottenham hotspur": "توتنهام",
+    "newcastle united": "نيوكاسل", "aston villa": "أستون فيلا",
+    "bayern munich": "بايرن ميونخ", "borussia dortmund": "بوروسيا دورتموند", "bayer leverkusen": "باير ليفركوزن",
+    "internazionale": "إنتر ميلان", "ac milan": "ميلان", "juventus": "يوفنتوس", "napoli": "نابولي", "as roma": "روما", "atalanta": "أتالانتا"
+  };
+
+  function trTeam(raw) {
+    const s = String(raw || "").toLowerCase().replace(/\b(fc|sc|cf|ac|club|saudi)\b/g, "").replace(/\s+/g, " ").trim();
+    return TEAM_AR_EXTRA[String(raw || "").toLowerCase().trim()] || TEAM_AR_EXTRA[s] || raw || "";
+  }
+
+  const fbHubState = {
+    tab: "matches",
+    leagueSlug: "ksa.1",
+    standingsCache: {},
+    scorersCache: {}
+  };
+
+  function ensureFootballSubtabsUI() {
+    const realBox = document.getElementById("v2RealMatchesBox");
+    if (!realBox) return;
+
+    let sub = document.getElementById("v3FootballHubPanel");
+    if (!sub) {
+      sub = document.createElement("div");
+      sub.id = "v3FootballHubPanel";
+      sub.className = "v2-live-matches-box";
+      realBox.parentNode.insertBefore(sub, realBox);
+    }
+
+    sub.innerHTML = `
+      <div class="v3-league-subtabs">
+        <button class="v3-ls-btn ${fbHubState.tab === "matches" ? "active" : ""}" onclick="v3SwitchFootballTab('matches')">⚽ المباريات</button>
+        <button class="v3-ls-btn ${fbHubState.tab === "standings" ? "active" : ""}" onclick="v3SwitchFootballTab('standings')">🏆 جدول الترتيب</button>
+        <button class="v3-ls-btn ${fbHubState.tab === "scorers" ? "active" : ""}" onclick="v3SwitchFootballTab('scorers')">👟 الهدافين</button>
+      </div>
+      <div id="v3FootballExtraBody" style="display:${fbHubState.tab === "matches" ? "none" : "block"};"></div>
+    `;
+
+    realBox.style.display = fbHubState.tab === "matches" ? "block" : "none";
+
+    if (fbHubState.tab === "matches") {
+      attachDetailsButtonsToMatches();
+    } else if (fbHubState.tab === "standings") {
+      renderStandingsPanel();
+    } else if (fbHubState.tab === "scorers") {
+      renderScorersPanel();
+    }
+  }
+
+  function attachDetailsButtonsToMatches() {
+    const realBox = document.getElementById("v2RealMatchesBox");
+    if (!realBox) return;
+    realBox.querySelectorAll(".v2-match-card").forEach(card => {
+      if (card.dataset.v3DetailBound) return;
+      const watchBtn = card.querySelector("[onclick*='v2WatchRealMatch']");
+      if (!watchBtn) return;
+      const m = (watchBtn.getAttribute("onclick") || "").match(/v2WatchRealMatch\('([^']+)'\)/);
+      if (!m) return;
+      const matchId = m[1];
+      const actions = card.querySelector(".v2-mc-actions");
+      if (actions && !actions.querySelector(".v3-det-btn")) {
+        const detBtn = document.createElement("button");
+        detBtn.className = "v2-mc-btn remind v3-det-btn";
+        detBtn.textContent = "📊 تفاصيل";
+        detBtn.setAttribute("onclick", `v3OpenMatchDetails('${matchId}')`);
+        actions.insertBefore(detBtn, actions.firstChild);
+      }
+      card.dataset.v3DetailBound = "1";
+    });
+  }
+
+  window.v3SwitchFootballTab = function (tab) {
+    _haptic("light");
+    fbHubState.tab = tab;
+    ensureFootballSubtabsUI();
+    if (tab === "standings") loadLeagueStandings(fbHubState.leagueSlug);
+    if (tab === "scorers") loadLeagueScorers(fbHubState.leagueSlug);
+  };
+
+  window.v3SelectTableLeague = function (slug) {
+    _haptic("light");
+    fbHubState.leagueSlug = slug;
+    if (fbHubState.tab === "standings") loadLeagueStandings(slug);
+    if (fbHubState.tab === "scorers") loadLeagueScorers(slug);
+  };
+
+  function leaguePickerChipsHtml() {
+    return `
+      <div class="v2-lm-leagues">
+        ${TABLE_LEAGUES.map(l => `
+          <button class="v2-lm-league-chip ${fbHubState.leagueSlug === l.slug ? "active" : ""}" onclick="v3SelectTableLeague('${l.slug}')">${l.name}</button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  async function loadLeagueStandings(slug) {
+    const cached = fbHubState.standingsCache[slug];
+    if (cached && (Date.now() - cached.ts < 300000)) {
+      renderStandingsPanel();
+      return;
+    }
+    const body = document.getElementById("v3FootballExtraBody");
+    if (body) body.innerHTML = leaguePickerChipsHtml() + `<div class="v2-lm-skel" style="height:180px;"></div>`;
+    try {
+      const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${slug}/standings`, { cache: "no-store" });
+      if (!res.ok) throw new Error("fail");
+      const data = await res.json();
+      const entries = data?.children?.[0]?.standings?.entries || [];
+      const rows = entries.map((e, idx) => {
+        const stats = {};
+        (e.stats || []).forEach(st => { stats[st.name] = st.displayValue || st.value; });
+        const teamName = trTeam(e.team?.displayName || e.team?.shortDisplayName || "");
+        const logo = e.team?.logos?.[0]?.href || "";
+        return {
+          rank: Number(stats.rank || idx + 1),
+          team: teamName,
+          logo,
+          played: stats.gamesPlayed || "0",
+          wins: stats.wins || "0",
+          draws: stats.ties || "0",
+          losses: stats.losses || "0",
+          gd: stats.pointDifferential || "0",
+          pts: stats.points || "0"
+        };
+      }).sort((a, b) => a.rank - b.rank);
+      fbHubState.standingsCache[slug] = { ts: Date.now(), rows };
+    } catch (_) {
+      fbHubState.standingsCache[slug] = { ts: Date.now(), rows: [], err: true };
+    }
+    renderStandingsPanel();
+  }
+
+  function renderStandingsPanel() {
+    const body = document.getElementById("v3FootballExtraBody");
+    if (!body || fbHubState.tab !== "standings") return;
+    const data = fbHubState.standingsCache[fbHubState.leagueSlug];
+    if (!data) {
+      loadLeagueStandings(fbHubState.leagueSlug);
+      return;
+    }
+    if (!data.rows || !data.rows.length) {
+      body.innerHTML = leaguePickerChipsHtml() + `<div class="v2-lm-empty">تعذر جلب جدول الترتيب حالياً — جرّب دوري آخر أو أعد المحاولة.</div>`;
+      return;
+    }
+    const favId = safePrefs.favSaudiClub || "all";
+    const favKeysMap = { hilal: "الهلال", nassr: "النصر", ittihad: "الاتحاد", ahli: "الأهلي", shabab: "الشباب", qadsiah: "القادسية" };
+    const favAr = favKeysMap[favId] || "";
+    const total = data.rows.length;
+
+    body.innerHTML = leaguePickerChipsHtml() + `
+      <div class="v3-standings-wrap">
+        <table class="v3-st-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th style="text-align:right;">الفريق</th>
+              <th>لعب</th>
+              <th>ف</th>
+              <th>ت</th>
+              <th>خ</th>
+              <th>±</th>
+              <th>نقاط</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${data.rows.map(r => {
+              const isFav = favAr && r.team.includes(favAr);
+              const rankCls = r.rank <= 3 ? "top3" : (r.rank > total - 3 ? "rel" : "");
+              return `
+                <tr class="${isFav ? "is-fav-row" : ""}">
+                  <td><span class="v3-rank-badge ${rankCls}">${r.rank}</span></td>
+                  <td>
+                    <div class="v3-st-team-cell">
+                      ${r.logo ? `<img src="${_esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+                      <span>${isFav ? "⭐ " : ""}${_esc(r.team)}</span>
+                    </div>
+                  </td>
+                  <td>${_esc(r.played)}</td>
+                  <td>${_esc(r.wins)}</td>
+                  <td>${_esc(r.draws)}</td>
+                  <td>${_esc(r.losses)}</td>
+                  <td dir="ltr">${_esc(r.gd)}</td>
+                  <td class="v3-pts-cell">${_esc(r.pts)}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  async function loadLeagueScorers(slug) {
+    const cached = fbHubState.scorersCache[slug];
+    if (cached && (Date.now() - cached.ts < 300000)) {
+      renderScorersPanel();
+      return;
+    }
+    const body = document.getElementById("v3FootballExtraBody");
+    if (body) body.innerHTML = leaguePickerChipsHtml() + `<div class="v2-lm-skel" style="height:150px;"></div>`;
+    let scorers = [];
+    try {
+      const res = await fetch(`https://site.web.api.espn.com/apis/site/v2/sports/soccer/${slug}/leaders`, { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        const cats = data?.leaders || data?.categories || [];
+        const goalCat = cats.find(c => String(c.name || c.displayName || "").toLowerCase().includes("goal")) || cats[0];
+        const leaders = goalCat?.leaders || [];
+        scorers = leaders.slice(0, 12).map((l, i) => ({
+          rank: i + 1,
+          player: l.athlete?.displayName || l.athlete?.shortName || "لاعب",
+          team: trTeam(l.team?.displayName || l.athlete?.team?.displayName || ""),
+          goals: l.displayValue || l.value || "0",
+          headshot: l.athlete?.headshot?.href || ""
+        }));
+      }
+    } catch (_) {}
+
+    if (!scorers.length) {
+      try {
+        const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${slug}/standings`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const entries = data?.children?.[0]?.standings?.entries || [];
+          scorers = entries.map(e => {
+            const st = {};
+            (e.stats || []).forEach(x => { st[x.name] = Number(x.value || 0); });
+            return {
+              player: trTeam(e.team?.displayName || ""),
+              team: `أقوى هجوم (${st.gamesPlayed || 0} مباراة)`,
+              goals: st.pointsFor || 0,
+              headshot: e.team?.logos?.[0]?.href || "",
+              isTeamMode: true
+            };
+          }).sort((a, b) => b.goals - a.goals).slice(0, 10).map((x, i) => ({ ...x, rank: i + 1 }));
+        }
+      } catch (_) {}
+    }
+
+    fbHubState.scorersCache[slug] = { ts: Date.now(), scorers };
+    renderScorersPanel();
+  }
+
+  function renderScorersPanel() {
+    const body = document.getElementById("v3FootballExtraBody");
+    if (!body || fbHubState.tab !== "scorers") return;
+    const data = fbHubState.scorersCache[fbHubState.leagueSlug];
+    if (!data) {
+      loadLeagueScorers(fbHubState.leagueSlug);
+      return;
+    }
+    if (!data.scorers || !data.scorers.length) {
+      body.innerHTML = leaguePickerChipsHtml() + `<div class="v2-lm-empty">قائمة الهدافين غير متاحة مؤقتاً لهذا الدوري.</div>`;
+      return;
+    }
+    const isTeamMode = Boolean(data.scorers[0]?.isTeamMode);
+    body.innerHTML = leaguePickerChipsHtml() + `
+      <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:7px;">
+        ${isTeamMode ? "🔥 أقوى خطوط الهجوم في الدوري (عدد الأهداف)" : "👟 قائمة هدافي الدوري هذا الموسم"}
+      </div>
+      <div class="v3-standings-wrap">
+        ${data.scorers.map(s => `
+          <div class="v3-scorer-row">
+            <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+              <span class="v3-rank-badge ${s.rank <= 3 ? "top3" : ""}">${s.rank}</span>
+              ${s.headshot ? `<img src="${_esc(s.headshot)}" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,0.08);" onerror="this.remove()">` : ""}
+              <div style="min-width:0;">
+                <div style="font-size:12.5px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${_esc(s.player)}</div>
+                <div style="font-size:10.5px;color:var(--muted);font-weight:700;">${_esc(s.team)}</div>
+              </div>
+            </div>
+            <span class="v3-scorer-goals">⚽ ${_esc(s.goals)}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  window.v3OpenMatchDetails = async function (matchId) {
+    _haptic("light");
+    const parts = String(matchId || "").split("_");
+    const slug = parts[0];
+    const eventId = parts[1];
+    if (!slug || !eventId) return;
+
+    openModal("📊 تفاصيل وأحداث المباراة", `<div style="text-align:center;color:var(--muted);padding:26px;">جاري جلب الإحصائيات والأحداث المباشرة...</div>`);
+    try {
+      const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/summary?event=${eventId}`, { cache: "no-store" });
+      if (!res.ok) throw new Error("fail");
+      const data = await res.json();
+      const comp = data?.header?.competitions?.[0];
+      const home = comp?.competitors?.find(c => c.homeAway === "home") || comp?.competitors?.[0];
+      const away = comp?.competitors?.find(c => c.homeAway === "away") || comp?.competitors?.[1];
+      const homeName = trTeam(home?.team?.displayName || "");
+      const awayName = trTeam(away?.team?.displayName || "");
+      const venue = data?.gameInfo?.venue?.fullName || "";
+
+      const keyEvents = Array.isArray(data?.keyEvents) ? data.keyEvents : [];
+      const eventsHtml = keyEvents.length ? keyEvents.map(ev => {
+        const typeTxt = String(ev.type?.text || "").toLowerCase();
+        const icon = typeTxt.includes("goal") ? "⚽" : (typeTxt.includes("red") ? "🟥" : (typeTxt.includes("yellow") ? "🟨" : "🔄"));
+        const player = ev.participants?.[0]?.athlete?.displayName || ev.shortText || ev.text || "";
+        const clock = ev.clock?.displayValue || "";
+        return `
+          <div class="v3-event-row">
+            <span>${icon} ${_esc(player)}</span>
+            <span style="color:var(--gold);direction:ltr;">${_esc(clock)}</span>
+          </div>
+        `;
+      }).join("") : `<div style="text-align:center;font-size:12px;color:var(--muted);padding:10px 0;">لا توجد أحداث مسجّلة حتى الآن.</div>`;
+
+      const boxTeams = data?.boxscore?.teams || [];
+      const statMap = {};
+      if (boxTeams.length >= 2) {
+        (boxTeams[0].statistics || []).forEach(s => { statMap[s.name] = { label: s.label, h: s.displayValue }; });
+        (boxTeams[1].statistics || []).forEach(s => { if (statMap[s.name]) statMap[s.name].a = s.displayValue; });
+      }
+      const wantedStats = [
+        { k: "possessionPct", ar: "الاستحواذ %" },
+        { k: "totalShots", ar: "إجمالي التسديدات" },
+        { k: "shotsOnTarget", ar: "التسديدات على المرمى" },
+        { k: "wonCorners", ar: "الركنيات" }
+      ];
+      const statsHtml = wantedStats.filter(w => statMap[w.k]).map(w => {
+        const hVal = parseFloat(statMap[w.k].h) || 0;
+        const aVal = parseFloat(statMap[w.k].a) || 0;
+        const sum = Math.max(1, hVal + aVal);
+        const hPct = Math.round((hVal / sum) * 100);
+        return `
+          <div class="v3-stat-bar-row">
+            <div class="v3-stat-bar-top">
+              <span style="color:#6ee7b7;">${_esc(statMap[w.k].h)}</span>
+              <span style="color:var(--muted);">${w.ar}</span>
+              <span style="color:var(--gold);">${_esc(statMap[w.k].a)}</span>
+            </div>
+            <div class="v3-stat-bar-track">
+              <div class="v3-stat-bar-h" style="width:${hPct}%"></div>
+              <div class="v3-stat-bar-a" style="width:${100 - hPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const body = document.getElementById("modalBody");
+      if (body) {
+        body.innerHTML = `
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;text-align:center;margin-bottom:12px;">
+            <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;">
+              <div style="font-size:13.5px;font-weight:900;">${_esc(homeName)}</div>
+              <div style="font-size:22px;font-weight:900;color:var(--gold);direction:ltr;">${_esc(home?.score ?? "0")} - ${_esc(away?.score ?? "0")}</div>
+              <div style="font-size:13.5px;font-weight:900;">${_esc(awayName)}</div>
+            </div>
+            ${venue ? `<div style="font-size:11px;color:var(--muted);margin-top:6px;">🏟️ ${_esc(venue)}</div>` : ""}
+          </div>
+          ${statsHtml ? `<div style="font-size:12px;font-weight:900;color:var(--gold);margin-bottom:7px;">إحصائيات المباراة</div>${statsHtml}` : ""}
+          <div style="font-size:12px;font-weight:900;color:var(--gold);margin:10px 0 7px;">أبرز الأحداث</div>
+          ${eventsHtml}
+          <button class="btn-block-primary" style="margin-top:12px;margin-bottom:0;" onclick="closeModal(); v2WatchRealMatch('${_esc(matchId)}')">▶ تشغيل القناة الناقلة</button>
+        `;
+      }
+    } catch (_) {
+      const body = document.getElementById("modalBody");
+      if (body) body.innerHTML = `<div class="v2-lm-empty">لم تبدأ إحصائيات هذه المباراة بعد.</div>`;
+    }
+  };
+
+  /* ================= 3. مقترح السهرة الذكي + عجلة الحظ السينمائية ================= */
+  const MOOD_LIST = [
+    { id: "all", label: "✨ عشوائي", kws: [] },
+    { id: "action", label: "🔥 أكشن وحماس", kws: ["اكشن", "action", "حرب", "قتال", "جريمه", "war", "crime", "مهمه", "fast"] },
+    { id: "horror", label: "👻 رعب وإثارة", kws: ["رعب", "horror", "زومبي", "اشباح", "thriller", "غموض", "mystery", "قبر", "سكون"] },
+    { id: "comedy", label: "😂 كوميديا", kws: ["كوميدي", "comedy", "مضحك", "فكاه", "طاش", "شباب البومب"] },
+    { id: "drama", label: "🎭 دراما", kws: ["دراما", "drama", "رومانسي", "تاريخي", "قصة", "love", "romance"] },
+    { id: "family", label: "🧸 عائلي/أنمي", kws: ["انمي", "anime", "كرتون", "عائلي", "family", "ديزني", "animation", "مغامر"] }
+  ];
+
+  let nightState = { mode: "mood", type: "all", mood: "all", wheelItems: [], wheelDeg: 0, spinning: false };
+
+  function getCatalogPoolForNight() {
+    const fc = window._fullCatalog;
+    let pool = [];
+    if (fc && fc.loaded) {
+      pool = [...fc.movies.slice(0, 300), ...fc.series.slice(0, 200)];
+    } else {
+      pool = [...(xtState.sampleMovies || []), ...(xtState.sampleSeries || []), ...(safeStore.featured || [])];
+    }
+    return pool.filter(it => it && it.title && it.type !== "بث مباشر" && isAllowedForKids(it));
+  }
+
+  window.openTonightShuffle = function () {
+    _haptic("medium");
+    nightState.spinning = false;
+    openModal("✨ مقترح السهرة وعجلة الحظ", `<div id="v3NightContainer"></div>`);
+    renderNightModal();
+  };
+
+  window.v3SetNightTab = function (m) { _haptic("light"); nightState.mode = m; renderNightModal(); };
+  window.v3SetNightType = function (t) { _haptic("light"); nightState.type = t; renderNightModal(); };
+  window.v3SetNightMood = function (mood) { _haptic("light"); nightState.mood = mood; renderNightModal(); };
+
+  function renderNightModal() {
+    const wrap = document.getElementById("v3NightContainer");
+    if (!wrap) return;
+    const pool = getCatalogPoolForNight();
+    const header = `
+      <div class="v2-mode-switch" style="margin-bottom:12px;">
+        <button class="v2-mode-btn ${nightState.mode === "mood" ? "active" : ""}" onclick="v3SetNightTab('mood')">🎭 حسب مزاجك</button>
+        <button class="v2-mode-btn ${nightState.mode === "wheel" ? "active" : ""}" onclick="v3SetNightTab('wheel')">🎡 عجلة الحظ</button>
+      </div>
+    `;
+
+    if (!pool.length) {
+      wrap.innerHTML = header + `<div class="v2-lm-empty">حمّل المكتبة أولاً ليتم اقتراح أعمال سهرة من سيرفرك.</div>`;
+      return;
+    }
+
+    if (nightState.mode === "mood") {
+      const moodObj = MOOD_LIST.find(x => x.id === nightState.mood) || MOOD_LIST[0];
+      let filtered = pool.filter(it => {
+        if (nightState.type !== "all" && it.type !== nightState.type) return false;
+        if (moodObj.kws.length) {
+          const hay = _norm(`${it.title || ""} ${it.genre || ""} ${it.plot || ""}`);
+          return moodObj.kws.some(k => hay.includes(k));
+        }
+        return true;
+      });
+      if (!filtered.length) filtered = pool.filter(it => nightState.type === "all" || it.type === nightState.type);
+      const picks = filtered.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+
+      wrap.innerHTML = header + `
+        <div style="display:flex;gap:6px;margin-bottom:9px;">
+          <button class="f-chip ${nightState.type === "all" ? "active" : ""}" onclick="v3SetNightType('all')">الكل</button>
+          <button class="f-chip ${nightState.type === "فيلم" ? "active" : ""}" onclick="v3SetNightType('فيلم')">أفلام</button>
+          <button class="f-chip ${nightState.type === "مسلسل" ? "active" : ""}" onclick="v3SetNightType('مسلسل')">مسلسلات</button>
+        </div>
+        <div class="v3-mood-grid">
+          ${MOOD_LIST.map(m => `<button class="v3-mood-chip ${nightState.mood === m.id ? "active" : ""}" onclick="v3SetNightMood('${m.id}')">${m.label}</button>`).join("")}
+        </div>
+        <div class="grid-3" style="margin-bottom:12px;">
+          ${picks.map((it, i) => cardHtml(it, "سهرة الليلة", { delay: i * 0.04 })).join("")}
+        </div>
+        <button class="btn-block-primary" style="margin-bottom:0;" onclick="renderNightModal()">🎲 اقتراحات جديدة</button>
+      `;
+    } else {
+      nightState.wheelItems = pool.slice().sort(() => Math.random() - 0.5).slice(0, 8);
+      wrap.innerHTML = header + `
+        <div class="v3-wheel-stage">
+          <div class="v3-wheel-pointer"></div>
+          <canvas id="v3WheelCanvas" class="v3-wheel-canvas" width="260" height="260"></canvas>
+          <button class="v3-wheel-hub" onclick="v3SpinCinemaWheel()">لفّ</button>
+        </div>
+        <div id="v3WheelWinnerBox" style="text-align:center;min-height:28px;margin-bottom:10px;font-size:13px;font-weight:900;color:var(--gold);">
+          اضغط «لفّ العجلة» وخلّ الحظ يختار لك فيلم السهرة!
+        </div>
+        <button class="btn-block-primary" style="margin-bottom:0;" onclick="v3SpinCinemaWheel()">🎡 لفّ العجلة الآن</button>
+      `;
+      drawCinemaWheel();
+    }
+  }
+  window.renderNightModal = renderNightModal;
+
+  function drawCinemaWheel() {
+    const cv = document.getElementById("v3WheelCanvas");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    const items = nightState.wheelItems;
+    const n = items.length || 1;
+    const cx = 130, cy = 130, r = 128;
+    const arc = (2 * Math.PI) / n;
+    const colors = ["#064e3b", "#14271f", "#047857", "#1b2e25", "#065f46", "#231c0d", "#059669", "#10211a"];
+
+    ctx.clearRect(0, 0, 260, 260);
+    items.forEach((it, i) => {
+      const start = i * arc - Math.PI / 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, start + arc);
+      ctx.closePath();
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.fill();
+      ctx.strokeStyle = "rgba(232,197,104,0.45)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(start + arc / 2);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 10.5px Tajawal, sans-serif";
+      ctx.fillText(String(it.title || "").slice(0, 14), r - 12, 4);
+      ctx.restore();
+    });
+  }
+
+  window.v3SpinCinemaWheel = function () {
+    if (nightState.spinning || !nightState.wheelItems.length) return;
+    nightState.spinning = true;
+    _haptic("medium");
+    const cv = document.getElementById("v3WheelCanvas");
+    const winBox = document.getElementById("v3WheelWinnerBox");
+    const n = nightState.wheelItems.length;
+    const winIdx = Math.floor(Math.random() * n);
+    const sliceDeg = 360 / n;
+    const targetCenter = winIdx * sliceDeg + sliceDeg / 2;
+    const extraSpins = 360 * 5;
+    const desiredMod = (360 - targetCenter + 360) % 360;
+    const currentMod = nightState.wheelDeg % 360;
+    const delta = extraSpins + ((desiredMod - currentMod + 360) % 360);
+    nightState.wheelDeg += delta;
+
+    if (cv) cv.style.transform = `rotate(${nightState.wheelDeg}deg)`;
+    if (winBox) winBox.textContent = "جاري اللفّ... 🎯";
+
+    setTimeout(() => {
+      nightState.spinning = false;
+      _haptic("success");
+      const pick = nightState.wheelItems[winIdx];
+      if (!pick || !winBox) return;
+      const idx = registerItem(pick);
+      winBox.innerHTML = `
+        <div style="background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:11px;margin-top:4px;">
+          <div style="font-size:11px;color:#6ee7b7;">🎉 اختيار العجلة لسهرتك:</div>
+          <div style="font-size:15px;font-weight:900;color:#fff;margin:4px 0 9px;">${_esc(pick.title)}</div>
+          <button class="btn-block-primary" style="margin-bottom:0;padding:10px;" onclick="closeModal(); openItemByIdx(${idx}, 'عجلة الحظ')">▶ فتح ومشاهدة الآن</button>
+        </div>
+      `;
+    }, 4300);
+  };
+
+  /* ================= 4. ملخص مشاهداتك (ServTV Wrapped) ================= */
+  window.openServWrappedModal = function () {
+    _haptic("medium");
+    const hist = safePrefs.history || [];
+    const favs = safePrefs.favorites || [];
+    const ratings = safePrefs.userRatings || {};
+    const moviesWatched = hist.filter(h => h.type === "فيلم").length;
+    const epsWatched = hist.filter(h => h.type === "مسلسل").length;
+    const liveWatched = (safePrefs.recentLive || []).length;
+    const estHours = Math.max(0, Math.round(moviesWatched * 1.8 + epsWatched * 0.75 + liveWatched * 0.5));
+    const ratingCount = Object.keys(ratings).length;
+    const prof = getActiveProfile();
+
+    const clubNames = { all: "عالمي", hilal: "الهلال 💙", nassr: "النصر 💛", ittihad: "الاتحاد 🖤💛", ahli: "الأهلي 💚", shabab: "الشباب 🤍", qadsiah: "القادسية ❤️" };
+    const clubLabel = clubNames[safePrefs.favSaudiClub || "all"] || "عالمي";
+
+    const badges = [
+      { ico: "👑", label: "عضو ServTV الملكي", ok: true },
+      { ico: "🎬", label: "عاشق السينما", ok: moviesWatched >= 3 },
+      { ico: "📺", label: "ماراثون مسلسلات", ok: epsWatched >= 3 },
+      { ico: "⚽", label: "متابع دوري روشن", ok: (safePrefs.favSaudiClub && safePrefs.favSaudiClub !== "all") || (safePrefs.pinnedSports || []).length > 0 },
+      { ico: "⭐", label: "الناقد السينمائي", ok: ratingCount >= 2 },
+      { ico: "❤️", label: "صاحب قائمة ذهبية", ok: favs.length >= 5 }
+    ];
+
+    openModal("✨ ملخص مشاهداتك — ServTV Wrapped", `
+      <div class="v3-wrap-hero">
+        <div style="font-size:32px;margin-bottom:4px;">${prof.emoji}</div>
+        <div style="font-size:18px;font-weight:900;color:#fff;">إحصائيات «${_esc(prof.name)}»</div>
+        <div style="font-size:11.5px;color:var(--gold);font-weight:800;margin-top:3px;">ناديك المفضل: ${_esc(clubLabel)}</div>
+      </div>
+
+      <div class="v3-wrap-stats">
+        <div class="v3-wrap-stat"><strong>${moviesWatched}</strong><span>فيلم شاهدته</span></div>
+        <div class="v3-wrap-stat"><strong>${epsWatched}</strong><span>حلقة ومسلسل</span></div>
+        <div class="v3-wrap-stat"><strong>~${estHours} س</strong><span>ساعات مشاهدة</span></div>
+        <div class="v3-wrap-stat"><strong>${favs.length}</strong><span>في قائمتي</span></div>
+      </div>
+
+      <div style="font-size:12px;font-weight:900;color:var(--gold);margin-bottom:8px;">🏅 أوسمة VIP الخاصة بك:</div>
+      <div class="v3-badges-grid">
+        ${badges.map(b => `<span class="v3-vip-badge ${b.ok ? "" : "locked"}">${b.ico} ${b.label}</span>`).join("")}
+      </div>
+
+      <button class="btn-block-primary" style="margin-bottom:0;" onclick="copyValue('🎬 ملخصي في ServTV: شاهدت ${moviesWatched} فيلم و ${epsWatched} حلقة (~${estHours} ساعة) • ناديي المفضل: ${clubLabel}', 'ملخص المشاهدات')">📤 نسخ ومشاركة ملخصي</button>
+    `);
+  };
+
+  /* ================= 5. فحص سرعة الإنترنت وحالة السيرفر (Speed Test) ================= */
+  window.openSpeedTestModal = function () {
+    _haptic("light");
+    openModal("🚀 فحص السرعة وحالة السيرفر", `
+      <div class="v3-speed-gauge-wrap">
+        <svg class="v3-speed-svg" viewBox="0 0 200 120">
+          <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="14" stroke-linecap="round"/>
+          <path id="v3SpeedArc" d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" stroke-dasharray="252" stroke-dashoffset="252" style="transition:stroke-dashoffset 0.5s ease, stroke 0.3s ease;"/>
+        </svg>
+        <div class="v3-speed-readout">
+          <div class="v3-speed-mbps" id="v3SpeedNum">0.0</div>
+          <div class="v3-speed-unit">Mbps</div>
+        </div>
+      </div>
+
+      <div class="v3-speed-verdict" id="v3SpeedVerdict">اضغط «ابدأ الفحص» لقياس سرعة الإنترنت وتوصية الجودة المثالية</div>
+
+      <div class="v3-wrap-stats" style="margin-bottom:12px;">
+        <div class="v3-wrap-stat"><strong id="v3PingVal" style="font-size:17px;">-- ms</strong><span>الاستجابة (Ping)</span></div>
+        <div class="v3-wrap-stat"><strong id="v3SrvStatus" style="font-size:15px;color:${xtState.connected ? "#34d399" : "var(--gold)"};">${xtState.connected ? "متصل ✓" : "بانتظار الدخول"}</strong><span>حالة السيرفر</span></div>
+      </div>
+
+      <button class="btn-block-primary" id="v3StartSpeedBtn" style="margin-bottom:0;" onclick="runServSpeedTest()">⚡ ابدأ فحص السرعة الآن</button>
+    `);
+  };
+
+  window.runServSpeedTest = async function () {
+    const btn = document.getElementById("v3StartSpeedBtn");
+    const numEl = document.getElementById("v3SpeedNum");
+    const arcEl = document.getElementById("v3SpeedArc");
+    const pingEl = document.getElementById("v3PingVal");
+    const verdEl = document.getElementById("v3SpeedVerdict");
+    if (!btn || !numEl) return;
+
+    btn.disabled = true;
+    btn.textContent = "جاري قياس الاستجابة والسرعة...";
+    if (verdEl) verdEl.textContent = "جاري الفحص... يرجى الانتظار ثوانٍ";
+
+    let pingMs = 0;
+    try {
+      const t0 = performance.now();
+      await fetch(`https://speed.cloudflare.com/__down?bytes=1000&t=${Date.now()}`, { cache: "no-store" });
+      pingMs = Math.max(5, Math.round(performance.now() - t0));
+    } catch (_) {
+      try {
+        const t0 = performance.now();
+        await fetch(`${API_URL}?t=${Date.now()}`, { cache: "no-store" });
+        pingMs = Math.max(10, Math.round(performance.now() - t0));
+      } catch (_) {}
+    }
+    if (pingEl) pingEl.textContent = pingMs ? `${pingMs} ms` : "غير متاح";
+
+    let mbps = 0;
+    const testUrls = [
+      { url: `https://speed.cloudflare.com/__down?bytes=4000000&t=${Date.now()}`, expectedBytes: 4000000 },
+      { url: `${API_URL}?t=${Date.now()}`, expectedBytes: 0 }
+    ];
+
+    for (let i = 0; i < testUrls.length; i++) {
+      try {
+        const tStart = performance.now();
+        const res = await fetch(testUrls[i].url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const blob = await res.blob();
+        const secs = Math.max(0.08, (performance.now() - tStart) / 1000);
+        const bytes = blob.size || testUrls[i].expectedBytes;
+        if (bytes > 50000) {
+          mbps = (bytes * 8) / (secs * 1000000);
+          break;
+        }
+      } catch (_) {}
+    }
+
+    const finalMbps = Number(mbps.toFixed(1));
+    numEl.textContent = finalMbps > 0 ? String(finalMbps) : "—";
+    const pct = Math.min(1, finalMbps / 60);
+    if (arcEl) {
+      arcEl.style.strokeDashoffset = String(Math.round(252 * (1 - pct)));
+      arcEl.style.stroke = finalMbps >= 20 ? "#10b981" : (finalMbps >= 8 ? "#f59e0b" : "#ef4444");
+    }
+
+    if (verdEl) {
+      if (finalMbps >= 25) {
+        verdEl.innerHTML = `<span style="color:#34d399;">🟢 سرعتك ممتازة (${finalMbps} Mbps) — تدعم أفلام ومباريات 4K UHD بسلاسة!</span>`;
+      } else if (finalMbps >= 10) {
+        verdEl.innerHTML = `<span style="color:#6ee7b7;">🟢 سرعتك جيدة جداً (${finalMbps} Mbps) — مثالية لجودة 1080p FHD بدون تقطيع.</span>`;
+      } else if (finalMbps >= 4) {
+        verdEl.innerHTML = `<span style="color:var(--gold);">🟡 سرعتك متوسطة (${finalMbps} Mbps) — نوصي باختيار جودة HD 720p للمباريات.</span>`;
+      } else if (finalMbps > 0) {
+        verdEl.innerHTML = `<span style="color:#fca5a5;">🔴 الاتصال ضعيف (${finalMbps} Mbps) — يُنصح بالاقتراب من الراوتر أو اختيار جودة SD.</span>`;
+      } else {
+        verdEl.innerHTML = `<span style="color:#fca5a5;">تعذر إتمام قياس السرعة — تحقق من اتصال الإنترنت وحاول مرة أخرى.</span>`;
+      }
+    }
+
+    btn.disabled = false;
+    btn.textContent = "🔄 إعادة الفحص";
+    _haptic("success");
+  };
+
+  /* ================= 6. زر «اطلب فيلم أو مسلسل» داخل البحث الشامل ================= */
+  window.v3RequestMissingTitle = function (titleText) {
+    _haptic("medium");
+    const q = String(titleText || "").trim() || "عمل جديد";
+    const msg = `🎬 طلب إضافة محتوى — ${safeStore.app_name || "ServTV"}\nالسلام عليكم، أرجو إضافة: «${q}» إلى مكتبة التطبيق.`;
+    const waRaw = (safeStore.whatsapp_number || "").replace(/\D/g, "");
+    const waLink = waRaw ? (waRaw.startsWith("0") ? "966" + waRaw.slice(1) : waRaw) : "";
+    const tgUser = (safeStore.telegram_user || "").replace(/^@/, "");
+    if (waLink) {
+      window.open(`https://wa.me/${waLink}?text=${encodeURIComponent(msg)}`, "_blank");
+    } else if (tgUser) {
+      window.open(`https://t.me/${tgUser}?text=${encodeURIComponent(msg)}`, "_blank");
+    } else {
+      copyValue(msg, "رسالة الطلب");
+    }
+  };
+
+  const _origRunGlobalSearchV3 = window.runGlobalSearch;
+  if (typeof _origRunGlobalSearchV3 === "function") {
+    window.runGlobalSearch = function (query) {
+      _origRunGlobalSearchV3.apply(this, arguments);
+      const box = document.getElementById("globalSearchResults");
+      const q = String(query || "").trim();
+      if (!box || q.length < 2) return;
+      if (box.querySelector(".v3-req-box")) return;
+      const reqDiv = document.createElement("div");
+      reqDiv.className = "v3-req-box";
+      reqDiv.innerHTML = `
+        <p>🎬 ما لقيت «${_esc(q)}»؟ اطلبه الآن ونضيفه لك في السيرفر</p>
+        <button class="btn-block-primary" style="margin-bottom:0;padding:10px;" onclick="v3RequestMissingTitle('${jsStr(q)}')">📩 اطلب إضافة «${_esc(q)}»</button>
+      `;
+      box.appendChild(reqDiv);
+    };
+  }
+
+  /* ================= 7. تقويم الإصدارات القادمة (قريباً / Coming Soon) ================= */
+  const DEFAULT_COMING_SOON = [
+    { id: "cs_1", title: "Avengers: Doomsday", date: "ديسمبر 2026", type: "فيلم • خيال وأكشن", poster: "" },
+    { id: "cs_2", title: "Dune: Messiah", date: "ديسمبر 2026", type: "فيلم • خيال علمي", poster: "" },
+    { id: "cs_3", title: "The Odyssey (كريستوفر نولان)", date: "2026", type: "فيلم • ملحمي", poster: "" },
+    { id: "cs_4", title: "Spider-Man: Brand New Day", date: "2026", type: "فيلم • أكشن", poster: "" },
+    { id: "cs_5", title: "مسلسلات موسم رمضان 2027", date: "رمضان القادم", type: "مسلسلات عربية حصرية", poster: "" }
+  ];
+
+  let comingSoonItems = null;
+
+  async function loadComingSoonItems() {
+    if (comingSoonItems) return comingSoonItems;
+    if (Array.isArray(safeStore.coming_soon) && safeStore.coming_soon.length) {
+      comingSoonItems = safeStore.coming_soon;
+      return comingSoonItems;
+    }
+    const apiKey = (safePrefs.tmdbKey || safeStore.tmdb_api_key || "").trim();
+    if (apiKey) {
+      try {
+        const res = await fetch(`https://api.themoviedb.org/3/movie/upcoming?api_key=${encodeURIComponent(apiKey)}&language=ar-SA&page=1`);
+        if (res.ok) {
+          const data = await res.json();
+          const list = (data?.results || []).slice(0, 10).map(m => ({
+            id: `tmdb_${m.id}`,
+            title: m.title || m.original_title || "عمل قادم",
+            date: m.release_date || "قريباً",
+            type: m.vote_average ? `★ ${Number(m.vote_average).toFixed(1)} • قريباً` : "فيلم قادم",
+            poster: m.backdrop_path ? `https://image.tmdb.org/t/p/w500${m.backdrop_path}` : (m.poster_path ? `https://image.tmdb.org/t/p/w500${m.poster_path}` : "")
+          }));
+          if (list.length) {
+            comingSoonItems = list;
+            return comingSoonItems;
+          }
+        }
+      } catch (_) {}
+    }
+    comingSoonItems = DEFAULT_COMING_SOON;
+    return comingSoonItems;
+  }
+
+  window.v3ToggleUpcomingReminder = function (id, title) {
+    _haptic("success");
+    const idx = safePrefs.upcomingReminders.indexOf(id);
+    if (idx >= 0) {
+      safePrefs.upcomingReminders.splice(idx, 1);
+      _toast("تم إلغاء تذكير الإصدار");
+    } else {
+      safePrefs.upcomingReminders.push(id);
+      _toast(`🔔 سنذكّرك عند توفر «${title}»`);
+    }
+    _save();
+    renderComingSoonRail();
+  };
+
+  async function renderComingSoonRail() {
+    const homePage = document.getElementById("page-home");
+    if (!homePage) return;
+    let sec = document.getElementById("v3ComingSoonSection");
+    if (!sec) {
+      sec = document.createElement("div");
+      sec.id = "v3ComingSoonSection";
+      sec.className = "rail";
+      const liveSec = document.getElementById("liveHomeSection");
+      if (liveSec && liveSec.parentNode === homePage) homePage.insertBefore(sec, liveSec);
+      else homePage.appendChild(sec);
+    }
+
+    const list = await loadComingSoonItems();
+    sec.innerHTML = `
+      <div class="rail-head">
+        <div class="rail-title">📅 قريباً في السينما والمنصات</div>
+      </div>
+      <div class="h-scroll">
+        ${list.map(it => {
+          const rem = safePrefs.upcomingReminders.includes(it.id);
+          return `
+            <div class="v3-soon-card">
+              <div class="v3-soon-poster">
+                ${it.poster ? `<img src="${_esc(it.poster)}" alt="" loading="lazy" onerror="this.remove()">` : `<span style="font-size:32px;">🎬</span>`}
+                <span class="v3-soon-date-pill">${_esc(it.date)}</span>
+              </div>
+              <div class="v3-soon-body">
+                <div class="v3-soon-title">${_esc(it.title)}</div>
+                <div class="v3-soon-meta">${_esc(it.type)}</div>
+                <button class="v3-soon-btn ${rem ? "reminded" : ""}" onclick="v3ToggleUpcomingReminder('${jsStr(it.id)}', '${jsStr(it.title)}')">
+                  ${rem ? "🔔 تم تفعيل التذكير" : "🔔 ذكّرني عند النزول"}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  /* ================= 8. تقييم شخصي بالنجوم (1-5) + فلتر «إخفاء المكتمل» ================= */
+  function ensureStarRatingUI() {
+    const tasteRow = document.getElementById("detTasteRow") || document.querySelector("#detailsView .det-btn-row");
+    if (!tasteRow || document.getElementById("v3StarRatingBox")) return;
+    const box = document.createElement("div");
+    box.id = "v3StarRatingBox";
+    box.className = "v3-star-box";
+    box.innerHTML = `
+      <div>
+        <div style="font-size:12.5px;font-weight:900;color:var(--text);">تقييمك الشخصي</div>
+        <div id="v3StarLabel" style="font-size:10.5px;color:var(--muted);font-weight:700;">اضغط على النجوم لتقييم العمل</div>
+      </div>
+      <div class="v3-stars-row" id="v3StarsRow">
+        ${[1, 2, 3, 4, 5].map(n => `<button class="v3-star-btn" data-star="${n}" onclick="v3RateActiveItem(${n})">⭐</button>`).join("")}
+      </div>
+    `;
+    tasteRow.parentNode.insertBefore(box, tasteRow.nextSibling);
+  }
+
+  function updateStarRatingUI() {
+    ensureStarRatingUI();
+    if (!activeDetailItem) return;
+    const key = typeof getFavKey === "function" ? getFavKey(activeDetailItem) : activeDetailItem.title;
+    const val = Number(safePrefs.userRatings[key] || 0);
+    document.querySelectorAll("#v3StarsRow .v3-star-btn").forEach(btn => {
+      btn.classList.toggle("lit", Number(btn.dataset.star) <= val);
+    });
+    const lbl = document.getElementById("v3StarLabel");
+    if (lbl) lbl.textContent = val ? `قيّمته بـ ${val} من 5 نجوم ★` : "اضغط على النجوم لتقييم العمل";
+  }
+
+  window.v3RateActiveItem = function (stars) {
+    if (!activeDetailItem) return;
+    _haptic("success");
+    const key = typeof getFavKey === "function" ? getFavKey(activeDetailItem) : activeDetailItem.title;
+    safePrefs.userRatings[key] = stars;
+    _save();
+    updateStarRatingUI();
+    _toast(`تم حفظ تقييمك: ${stars}/5 ⭐`);
+  };
+
+  function isItemCompleted(item) {
+    if (!item || !item.title) return false;
+    const pct = typeof getEpisodeProgressPercent === "function" ? getEpisodeProgressPercent(item.title) : Number(item.progress || 0);
+    return pct >= 90;
+  }
+
+  function ensureHideWatchedChip() {
+    const qTabs = document.querySelector("#page-home .quick-tabs");
+    if (!qTabs) return;
+    let btn = document.getElementById("v3HideWatchedBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "v3HideWatchedBtn";
+      btn.className = "q-tab";
+      btn.setAttribute("onclick", "v3ToggleHideWatched()");
+      qTabs.appendChild(btn);
+    }
+    btn.classList.toggle("v3-hide-watched-on", Boolean(safePrefs.hideWatched));
+    btn.textContent = safePrefs.hideWatched ? "👁️ المكتمل مخفي ✓" : "👁️ إخفاء المكتمل";
+  }
+
+  window.v3ToggleHideWatched = function () {
+    _haptic("light");
+    safePrefs.hideWatched = !safePrefs.hideWatched;
+    _save();
+    ensureHideWatchedChip();
+    if (typeof renderHome === "function") renderHome();
+    _toast(safePrefs.hideWatched ? "تم إخفاء الأعمال المكتملة من الرئيسية" : "عرض جميع الأعمال بما فيها المكتملة");
+  };
+
+  /* ================= 9. ربط Wrapped و Speed Test والبروفايلات بحسابي والإعدادات ================= */
+  function injectAccountAndSettingsV3() {
+    const statsGrid = document.getElementById("v2AccStats");
+    if (statsGrid && !document.getElementById("v3WrappedCta")) {
+      const card = document.createElement("div");
+      card.id = "v3WrappedCta";
+      card.className = "v3-wrapped-card-cta";
+      card.setAttribute("onclick", "openServWrappedModal()");
+      card.innerHTML = `
+        <div>
+          <div style="font-size:13.5px;font-weight:900;color:#fff;">✨ ملخص مشاهداتك (ServTV Wrapped)</div>
+          <div style="font-size:11px;color:#fde68a;font-weight:700;margin-top:2px;">ساعات مشاهدتك وأوسمة VIP الخاصة بك</div>
+        </div>
+        <span class="trial-badge-pill">عرض ›</span>
+      `;
+      statsGrid.parentNode.insertBefore(card, statsGrid.nextSibling);
+    }
+
+    const setBody = document.querySelector("#servSettingsScreen .v2-set-body");
+    if (setBody && !document.getElementById("v3SetSpeedRow")) {
+      const cards = setBody.querySelectorAll(".v2-set-card");
+      const streamCard = cards[1] || cards[0];
+      if (streamCard) {
+        const speedRow = document.createElement("div");
+        speedRow.id = "v3SetSpeedRow";
+        speedRow.className = "v2-set-row";
+        speedRow.setAttribute("onclick", "closeServSettingsScreen(); openSpeedTestModal();");
+        speedRow.innerHTML = `
+          <div class="v2-set-row-main">
+            <div class="v2-set-ico">🚀</div>
+            <div class="v2-set-txt">
+              <strong>فحص سرعة الإنترنت وحالة السيرفر</strong>
+              <span>اعرف هل اتصالك يدعم 4K أو FHD أو HD</span>
+            </div>
+          </div>
+          <span class="v2-set-val">فحص ›</span>
+        `;
+        streamCard.appendChild(speedRow);
+
+        const profRow = document.createElement("div");
+        profRow.id = "v3SetProfRow";
+        profRow.className = "v2-set-row";
+        profRow.setAttribute("onclick", "closeServSettingsScreen(); openProfilesScreen();");
+        profRow.innerHTML = `
+          <div class="v2-set-row-main">
+            <div class="v2-set-ico gold">👥</div>
+            <div class="v2-set-txt">
+              <strong>إدارة البروفايلات ووضع الأطفال</strong>
+              <span>تبديل أو إنشاء بروفايل مستقل للعائلة والأطفال</span>
+            </div>
+          </div>
+          <span class="v2-set-val">إدارة ›</span>
+        `;
+        streamCard.appendChild(profRow);
+      }
+    }
+  }
+
+  /* ================= 10. الربط الآمن مع الدوال الحالية ================= */
+  const _origCardHtmlV3 = window.cardHtml;
+  if (typeof _origCardHtmlV3 === "function") {
+    window.cardHtml = function (item, catLabel, opts) {
+      if (safePrefs.hideWatched && catLabel !== "سجل المشاهدة" && catLabel !== "قائمتي المفضلة" && isItemCompleted(item)) {
+        return "";
+      }
+      if (isKidsProfileActive() && catLabel !== "سجل المشاهدة" && !isAllowedForKids(item)) {
+        return "";
+      }
+      return _origCardHtmlV3.apply(this, arguments);
+    };
+  }
+
+  const _origOpenDetailsV3 = window.openDetailsView;
+  if (typeof _origOpenDetailsV3 === "function") {
+    window.openDetailsView = async function () {
+      const out = await _origOpenDetailsV3.apply(this, arguments);
+      updateStarRatingUI();
+      return out;
+    };
+  }
+
+  const _origRenderHomeV3 = window.renderHome;
+  if (typeof _origRenderHomeV3 === "function") {
+    window.renderHome = function () {
+      const out = _origRenderHomeV3.apply(this, arguments);
+      updateTopProfileButton();
+      ensureHideWatchedChip();
+      renderComingSoonRail();
+      return out;
+    };
+  }
+
+  const _origRenderAccountV3 = window.renderAccountInfo;
+  if (typeof _origRenderAccountV3 === "function") {
+    window.renderAccountInfo = function () {
+      const out = _origRenderAccountV3.apply(this, arguments);
+      injectAccountAndSettingsV3();
+      return out;
+    };
+  }
+
+  const _origOpenSettingsV3 = window.openServSettingsScreen;
+  if (typeof _origOpenSettingsV3 === "function") {
+    window.openServSettingsScreen = function () {
+      const out = _origOpenSettingsV3.apply(this, arguments);
+      injectAccountAndSettingsV3();
+      return out;
+    };
+  }
+
+  const _origRenderMatchesV3 = window.renderMatchesPage;
+  if (typeof _origRenderMatchesV3 === "function") {
+    window.renderMatchesPage = function () {
+      const out = _origRenderMatchesV3.apply(this, arguments);
+      ensureFootballSubtabsUI();
+      return out;
+    };
+  }
+
+  const matchesObsTarget = document.getElementById("page-matches");
+  if (matchesObsTarget && typeof MutationObserver !== "undefined") {
+    new MutationObserver(() => {
+      if (fbHubState.tab === "matches") attachDetailsButtonsToMatches();
+    }).observe(matchesObsTarget, { childList: true, subtree: true });
+  }
+
+  updateTopProfileButton();
+  ensureHideWatchedChip();
+  injectAccountAndSettingsV3();
+  renderComingSoonRail();
+  ensureFootballSubtabsUI();
+})();
+
+</script>
+<!-- ==================== END SECTION 9 ==================== -->
 </body>
 </html>
