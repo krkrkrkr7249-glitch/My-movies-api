@@ -13767,10 +13767,16 @@ html[data-theme="light"] .v3-profile-btn {
   cursor: pointer;
 }
 
+#modalBox.open {
+  z-index: 940 !important;
+}
+.toast {
+  z-index: 985 !important;
+}
 .v3-profiles-screen {
   position: fixed;
   inset: 0;
-  z-index: 910;
+  z-index: 820;
   background: radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.25), rgba(232, 197, 104, 0.08) 42%, var(--bg) 76%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -14441,19 +14447,186 @@ html[data-theme="light"] .v3-league-subtabs {
   }
 
   const KIDS_ALLOW_WORDS = [
-    "انمي", "anime", "كرتون", "cartoon", "اطفال", "kids", "family", "عائلي",
+    "انمي", "anime", "كرتون", "cartoon", "اطفال", "kids", "kid", "family", "عائلي",
     "انميشن", "animation", "ديزني", "disney", "pixar", "بيكسار", "سبيستون",
-    "spacetoon", "ماجد", "براعم", "mbc3", "mbc 3", "tom", "توم", "دريمووركس", "dreamworks"
+    "spacetoon", "ماجد", "براعم", "mbc3", "mbc 3", "tom", "توم", "دريمووركس",
+    "dreamworks", "children", "toon", "nick", "nickelodeon", "مدبلج"
+  ];
+  const KIDS_CAT_PRIORITY = [
+    "ديزني", "disney", "بيكسار", "pixar", "انميشن", "animation",
+    "اطفال", "kids", "كرتون", "cartoon", "سبيستون", "spacetoon",
+    "انمي", "anime", "عائلي", "family"
   ];
   const KIDS_BLOCK_WORDS = [
-    "18+", "+18", "adult", "رعب", "horror", "جريمه", "crime", "دموي", "slasher", "للكبار", "thriller"
+    "18+", "+18", "adult", "xxx", "رعب", "horror", "جريمه", "crime", "دموي", "slasher", "للكبار", "thriller"
   ];
+
+  xtState.kidsMovies = xtState.kidsMovies || [];
+  xtState.kidsSeries = xtState.kidsSeries || [];
+  xtState.kidsLive = xtState.kidsLive || [];
+  xtState.kidsLoaded = Boolean(xtState.kidsLoaded);
+  xtState.kidsLoading = false;
+
+  const KIDS_SNAP_KEY = "servtv_kids_snap_v1";
+
+  function isKidsCategoryName(catName) {
+    const hay = _norm(catName || "");
+    if (!hay) return false;
+    if (KIDS_BLOCK_WORDS.some(w => hay.includes(w))) return false;
+    return KIDS_CAT_PRIORITY.some(w => hay.includes(w)) || hay.includes("براعم") || hay.includes("ماجد") || hay.includes("mbc3") || hay.includes("mbc 3");
+  }
+
+  function scoreKidsCat(catName) {
+    const hay = _norm(catName || "");
+    if (!hay || KIDS_BLOCK_WORDS.some(w => hay.includes(w))) return 0;
+    let sc = 0;
+    if (hay.includes("ديزني") || hay.includes("disney")) sc += 30;
+    if (hay.includes("بيكسار") || hay.includes("pixar")) sc += 25;
+    if (hay.includes("انميشن") || hay.includes("animation")) sc += 24;
+    if (hay.includes("اطفال") || hay.includes("kids")) sc += 22;
+    if (hay.includes("كرتون") || hay.includes("cartoon")) sc += 20;
+    if (hay.includes("عائلي") || hay.includes("family")) sc += 15;
+    if (hay.includes("انمي") || hay.includes("anime")) sc += 12;
+    if (hay.includes("مدبلج")) sc += 8;
+    return sc;
+  }
 
   function isAllowedForKids(item) {
     if (!isKidsProfileActive() || !item) return true;
     const hay = _norm(`${item.title || ""} ${item.genre || ""} ${item.category_name || ""}`);
     if (KIDS_BLOCK_WORDS.some(w => hay.includes(w))) return false;
+    if (item._isKidsSafe) return true;
     return KIDS_ALLOW_WORDS.some(w => hay.includes(w));
+  }
+
+  function restoreKidsSnapshot() {
+    try {
+      const snap = JSON.parse(localStorage.getItem(KIDS_SNAP_KEY) || "null");
+      if (!snap || !snap.ts || (Date.now() - snap.ts > 12 * 60 * 60 * 1000)) return false;
+      if (Array.isArray(snap.m) && snap.m.length) {
+        xtState.kidsMovies = snap.m.map(x => ({ ...x, _isKidsSafe: true }));
+        xtState.kidsSeries = (snap.s || []).map(x => ({ ...x, _isKidsSafe: true }));
+        xtState.kidsLive = (snap.l || []).map(x => ({ ...x, _isKidsSafe: true }));
+        xtState.kidsLoaded = true;
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function saveKidsSnapshot() {
+    try {
+      localStorage.setItem(KIDS_SNAP_KEY, JSON.stringify({
+        ts: Date.now(),
+        m: (xtState.kidsMovies || []).slice(0, 36),
+        s: (xtState.kidsSeries || []).slice(0, 24),
+        l: (xtState.kidsLive || []).slice(0, 20)
+      }));
+    } catch (_) {}
+  }
+
+  async function ensureKidsLibraryLoaded(force) {
+    if (!safePrefs.xtream || !safePrefs.xtream.url) return;
+    if (xtState.kidsLoading) return;
+    if (!force && xtState.kidsLoaded && (xtState.kidsMovies.length || xtState.kidsSeries.length)) return;
+
+    if (!force && restoreKidsSnapshot()) {
+      if (isKidsProfileActive() && typeof renderHome === "function") renderHome();
+      return;
+    }
+
+    xtState.kidsLoading = true;
+    if (isKidsProfileActive() && typeof renderHome === "function") renderHome();
+
+    try {
+      // تأكد من وجود قوائم التصنيفات أولاً
+      if (!xtState.vodCats.length || !xtState.seriesCats.length || !xtState.liveCats.length) {
+        const [vc, sc, lc] = await Promise.all([
+          xtState.vodCats.length ? Promise.resolve(xtState.vodCats) : xtreamFetch("get_vod_categories").catch(() => []),
+          xtState.seriesCats.length ? Promise.resolve(xtState.seriesCats) : xtreamFetch("get_series_categories").catch(() => []),
+          xtState.liveCats.length ? Promise.resolve(xtState.liveCats) : xtreamFetch("get_live_categories").catch(() => [])
+        ]);
+        if (Array.isArray(vc) && vc.length) xtState.vodCats = vc;
+        if (Array.isArray(sc) && sc.length) xtState.seriesCats = sc;
+        if (Array.isArray(lc) && lc.length) xtState.liveCats = lc;
+      }
+
+      const pickTopCats = (cats, maxN) => (cats || [])
+        .map(c => ({ c, sc: scoreKidsCat(c.category_name || c.name || "") }))
+        .filter(x => x.sc > 0)
+        .sort((a, b) => b.sc - a.sc)
+        .slice(0, maxN)
+        .map(x => x.c);
+
+      const kidsVodCats = pickTopCats(xtState.vodCats, 3);
+      const kidsSerCats = pickTopCats(xtState.seriesCats, 2);
+      const kidsLiveCats = pickTopCats(xtState.liveCats, 2);
+
+      const vodPromises = kidsVodCats.map(c =>
+        xtreamFetch("get_vod_streams", `&category_id=${encodeURIComponent(c.category_id)}`).catch(() => [])
+      );
+      const serPromises = kidsSerCats.map(c =>
+        xtreamFetch("get_series", `&category_id=${encodeURIComponent(c.category_id)}`).catch(() => [])
+      );
+      const livePromises = kidsLiveCats.map(c =>
+        xtreamFetch("get_live_streams", `&category_id=${encodeURIComponent(c.category_id)}`).catch(() => [])
+      );
+
+      const [vodGroups, serGroups, liveGroups] = await Promise.all([
+        Promise.all(vodPromises),
+        Promise.all(serPromises),
+        Promise.all(livePromises)
+      ]);
+
+      const dedupPush = (groups, mapper, limit) => {
+        const out = [];
+        const seen = new Set();
+        groups.forEach(arr => {
+          if (!Array.isArray(arr)) return;
+          arr.slice(0, 30).forEach(raw => {
+            const item = mapper(raw);
+            if (!item || !item.title) return;
+            const hay = _norm(item.title);
+            if (KIDS_BLOCK_WORDS.some(w => hay.includes(w))) return;
+            if (seen.has(item.title)) return;
+            seen.add(item.title);
+            item._isKidsSafe = true;
+            out.push(item);
+          });
+        });
+        return out.slice(0, limit);
+      };
+
+      let kMovies = dedupPush(vodGroups, mapXtreamVod, 48);
+      let kSeries = dedupPush(serGroups, mapXtreamSeries, 36);
+      let kLive = dedupPush(liveGroups, mapXtreamLive, 28);
+
+      // بديل احتياطي إذا لم يجد تصنيفات أطفال مسمّاة: يفحص الكتالوج الشامل
+      if (!kMovies.length && window._fullCatalog && window._fullCatalog.loaded) {
+        kMovies = window._fullCatalog.movies.filter(it => {
+          const h = _norm(it.title || "");
+          return !KIDS_BLOCK_WORDS.some(w => h.includes(w)) && KIDS_ALLOW_WORDS.some(w => h.includes(w));
+        }).slice(0, 36).map(x => ({ ...x, _isKidsSafe: true }));
+      }
+
+      xtState.kidsMovies = kMovies;
+      xtState.kidsSeries = kSeries;
+      xtState.kidsLive = kLive;
+      xtState.kidsLoaded = true;
+      if (kMovies.length || kSeries.length) saveKidsSnapshot();
+    } catch (_) {
+    } finally {
+      xtState.kidsLoading = false;
+      if (isKidsProfileActive()) {
+        if (typeof renderHome === "function") renderHome();
+        if (document.getElementById("page-movies")?.classList.contains("active") && typeof renderMovieCategories === "function") {
+          renderMovieCategories(document.getElementById("movieCatSearchInput")?.value || "");
+        }
+        if (document.getElementById("page-series")?.classList.contains("active") && typeof renderSeriesCategories === "function") {
+          renderSeriesCategories(document.getElementById("seriesCatSearchInput")?.value || "");
+        }
+      }
+    }
   }
 
   function updateTopProfileButton() {
@@ -14565,13 +14738,22 @@ html[data-theme="light"] .v3-league-subtabs {
     saveProfilesState();
     closeProfilesScreen();
     updateTopProfileButton();
+    if (target.kids) {
+      ensureKidsLibraryLoaded(false);
+    }
     if (typeof renderHome === "function") renderHome();
     if (typeof renderAccountInfo === "function") renderAccountInfo();
+    if (typeof renderMovieCategories === "function" && document.getElementById("page-movies")?.classList.contains("active")) {
+      renderMovieCategories(document.getElementById("movieCatSearchInput")?.value || "");
+    }
+    if (typeof renderSeriesCategories === "function" && document.getElementById("page-series")?.classList.contains("active")) {
+      renderSeriesCategories(document.getElementById("seriesCatSearchInput")?.value || "");
+    }
     if (typeof renderMatchesPage === "function" && document.getElementById("page-matches")?.classList.contains("active")) {
       renderMatchesPage("");
     }
     _haptic("success");
-    _toast(`مرحباً ${target.name} ${target.emoji}`);
+    _toast(target.kids ? `🧸 وضع الأطفال مفعّل — جاري عرض أفلام ديزني والكرتون` : `مرحباً ${target.name} ${target.emoji}`);
   };
 
   window.openAddProfileModal = function () {
@@ -15044,6 +15226,9 @@ html[data-theme="light"] .v3-league-subtabs {
   let nightState = { mode: "mood", type: "all", mood: "all", wheelItems: [], wheelDeg: 0, spinning: false };
 
   function getCatalogPoolForNight() {
+    if (isKidsProfileActive() && (xtState.kidsMovies.length || xtState.kidsSeries.length)) {
+      return [...xtState.kidsMovies, ...xtState.kidsSeries];
+    }
     const fc = window._fullCatalog;
     let pool = [];
     if (fc && fc.loaded) {
@@ -15626,6 +15811,105 @@ html[data-theme="light"] .v3-league-subtabs {
     };
   }
 
+  const _origGetHeroSlidesV3 = window.getHeroSlides;
+  if (typeof _origGetHeroSlidesV3 === "function") {
+    window.getHeroSlides = function () {
+      if (isKidsProfileActive()) {
+        const kSlides = [...(xtState.kidsMovies || []).slice(0, 4), ...(xtState.kidsSeries || []).slice(0, 2)];
+        if (kSlides.length) return kSlides.slice(0, 6);
+      }
+      return _origGetHeroSlidesV3.apply(this, arguments);
+    };
+  }
+
+  function applyKidsHomeView() {
+    const kidsActive = isKidsProfileActive();
+    const t10Title = document.querySelector("#top10Section .rail-title");
+    const recTitle = document.querySelector("#moviesHomeSection .rail-title");
+    const serTitle = document.querySelector("#seriesHomeSection .rail-title");
+    const liveTitle = document.querySelector("#liveHomeSection .rail-title");
+    const wideTitle = document.querySelector("#wideFeaturedSection .rail-title");
+
+    if (!kidsActive) {
+      if (t10Title) t10Title.textContent = "أفضل 10 أعمال اليوم";
+      if (recTitle) recTitle.textContent = "أحدث الأفلام";
+      if (serTitle) serTitle.textContent = "مسلسلات مختارة";
+      if (liveTitle) liveTitle.textContent = "قنوات البث المباشر";
+      if (wideTitle) wideTitle.textContent = "مختارات الأسبوع (عرض سينمائي)";
+      const liveSlot = document.getElementById("v2HomeLiveSlot");
+      if (liveSlot) liveSlot.style.display = "";
+      const csSec = document.getElementById("v3ComingSoonSection");
+      if (csSec) csSec.style.display = "";
+      return;
+    }
+
+    // إخفاء قسم المباريات والرياضة في وضع الأطفال
+    const mSec = document.getElementById("matchesHomeSection");
+    if (mSec) mSec.style.display = "none";
+    const liveSlot = document.getElementById("v2HomeLiveSlot");
+    if (liveSlot) liveSlot.style.display = "none";
+    const csSec = document.getElementById("v3ComingSoonSection");
+    if (csSec) csSec.style.display = "none";
+
+    if (t10Title) t10Title.textContent = "🧸 أفضل 10 أفلام ديزني وكرتون";
+    if (recTitle) recTitle.textContent = "🎬 أفلام الأطفال والأنميشن";
+    if (serTitle) serTitle.textContent = "📺 مسلسلات كرتون وأنمي";
+    if (liveTitle) liveTitle.textContent = "📡 قنوات الأطفال المباشرة";
+    if (wideTitle) wideTitle.textContent = "✨ مختارات ديزني والعائلة";
+
+    const kMovies = xtState.kidsMovies || [];
+    const kSeries = xtState.kidsSeries || [];
+    const kLive = xtState.kidsLive || [];
+
+    const top10Row = document.getElementById("homeTop10");
+    const wideSec = document.getElementById("wideFeaturedSection");
+    const wideRow = document.getElementById("homeWideFeatured");
+    const recRow = document.getElementById("homeRecent");
+    const recSec = document.getElementById("moviesHomeSection");
+    const serRow = document.getElementById("homeSeries");
+    const serSec = document.getElementById("seriesHomeSection");
+    const lRow = document.getElementById("homeLiveStrip");
+    const lSec = document.getElementById("liveHomeSection");
+
+    if (xtState.kidsLoading && !kMovies.length && !kSeries.length) {
+      const sk = Array(6).fill(`<div class="m-card"><div class="m-poster-box skeleton"></div></div>`).join("");
+      if (top10Row) top10Row.innerHTML = sk;
+      if (recRow) recRow.innerHTML = `<div style="font-size:12px;color:var(--gold);padding:10px 4px;font-weight:800;">🧸 جاري جلب أفلام ديزني والكرتون من السيرفر...</div>`;
+      return;
+    }
+
+    if (top10Row) {
+      top10Row.innerHTML = kMovies.length
+        ? kMovies.slice(0, 10).map((it, i) => cardHtml(it, "أفلام أطفال", { topNum: i + 1, delay: i * 0.04 })).join("")
+        : `<div style="font-size:12px;color:var(--muted);padding:12px 4px;">جاري تجهيز مكتبة الأطفال — اضغط «تحديث» أو تصفح تبويب الأفلام.</div>`;
+    }
+
+    if (wideSec && wideRow) {
+      const widePool = [...kMovies.slice(2, 10), ...kSeries.slice(0, 4)];
+      if (widePool.length) {
+        wideSec.style.display = "block";
+        wideRow.innerHTML = widePool.slice(0, 10).map((it, i) => wideCardHtml(it, "مختارات ديزني", i)).join("");
+      } else {
+        wideSec.style.display = "none";
+      }
+    }
+
+    if (recSec && recRow) {
+      recSec.style.display = kMovies.length ? "block" : "none";
+      recRow.innerHTML = kMovies.slice(0, 24).map((it, i) => cardHtml(it, "أفلام أطفال", { delay: i * 0.03 })).join("");
+    }
+
+    if (serSec && serRow) {
+      serSec.style.display = kSeries.length ? "block" : "none";
+      serRow.innerHTML = kSeries.slice(0, 20).map((it, i) => cardHtml(it, "كرتون وأنمي", { delay: i * 0.03 })).join("");
+    }
+
+    if (lSec && lRow) {
+      lSec.style.display = kLive.length ? "block" : "none";
+      lRow.innerHTML = kLive.slice(0, 18).map((ch, i) => liveTileHtml(ch, i)).join("");
+    }
+  }
+
   const _origRenderHomeV3 = window.renderHome;
   if (typeof _origRenderHomeV3 === "function") {
     window.renderHome = function () {
@@ -15633,7 +15917,60 @@ html[data-theme="light"] .v3-league-subtabs {
       updateTopProfileButton();
       ensureHideWatchedChip();
       renderComingSoonRail();
+      applyKidsHomeView();
       return out;
+    };
+  }
+
+  // فلترة قوائم التصنيفات تلقائياً لتصنيفات الأطفال/ديزني/كرتون عند تفعيل وضع الأطفال
+  function wrapKidsCategoryFilter(fnName, kind, gridId, getCats) {
+    const orig = window[fnName];
+    if (typeof orig !== "function") return;
+    window[fnName] = function (query = "") {
+      orig(query);
+      if (!isKidsProfileActive()) return;
+      const q = _norm(query);
+      const cats = (getCats() || []).filter(c => {
+        const name = c.category_name || c.name || "";
+        if (!isKidsCategoryName(name)) return false;
+        if (q && !_norm(name).includes(q)) return false;
+        return true;
+      });
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      grid.innerHTML = cats.length
+        ? cats.map((c, i) => {
+            const name = c.category_name || c.name || "أطفال";
+            const cid = c.category_id || c.id || "";
+            return genreCardHtml(name, `openXtreamCategory('${kind}', '${jsStr(cid)}', '${jsStr(name)}')`, i);
+          }).join("")
+        : `<div style="grid-column:span 2;text-align:center;font-size:12.5px;color:var(--muted);padding:20px 0;">🧸 لم يتم العثور على تصنيفات أطفال مطابقة.</div>`;
+    };
+  }
+  wrapKidsCategoryFilter("renderMovieCategories", "vod", "movieCategoriesGrid", () => xtState.vodCats);
+  wrapKidsCategoryFilter("renderSeriesCategories", "series", "seriesCategoriesGrid", () => xtState.seriesCats);
+  wrapKidsCategoryFilter("renderLiveCategories", "live", "liveCategoriesGrid", () => xtState.liveCats.length ? xtState.liveCats : safeStore.live_categories);
+
+  // ضمان وسم كل العناصر المفتوحة من تصنيف أطفال بأنها آمنة للأطفال حتى لو لم يذكر اسم ديزني بالعنوان
+  const _origPopulateSheetV3 = window.populateCategorySheet;
+  if (typeof _origPopulateSheetV3 === "function") {
+    window.populateCategorySheet = function (title, items) {
+      if (isKidsProfileActive() && isKidsCategoryName(title) && Array.isArray(items)) {
+        items = items.map(it => ({ ...it, _isKidsSafe: true }));
+      }
+      return _origPopulateSheetV3.call(this, title, items);
+    };
+  }
+
+  // جلب مكتبة الأطفال تلقائياً بعد اتصال السيرفر إذا كان بروفايل الأطفال نشطاً
+  const _origLoadXtreamV3 = window.loadXtreamLibrary;
+  if (typeof _origLoadXtreamV3 === "function") {
+    window.loadXtreamLibrary = async function () {
+      const res = await _origLoadXtreamV3.apply(this, arguments);
+      if (isKidsProfileActive()) {
+        ensureKidsLibraryLoaded(true);
+      }
+      return res;
     };
   }
 
@@ -15676,6 +16013,9 @@ html[data-theme="light"] .v3-league-subtabs {
   injectAccountAndSettingsV3();
   renderComingSoonRail();
   ensureFootballSubtabsUI();
+  if (isKidsProfileActive()) {
+    ensureKidsLibraryLoaded(false);
+  }
 })();
 
 </script>
