@@ -1,0 +1,319 @@
+/* ============================================================================
+   ServTV — iPad & Tablet Responsive Layout Pack (Portrait + Landscape)
+   يُفعّل تلقائياً على شاشات الآيباد والتابلت فقط (min-width: 700px)
+   بدون أي تأثير على تصميم الآيفون أو الجوالات.
+   ============================================================================ */
+
+@media (min-width: 700px) {
+  :root {
+    --safe-top: env(safe-area-inset-top, 24px);
+    --safe-bottom: env(safe-area-inset-bottom, 18px);
+  }
+
+  body {
+    padding-bottom: calc(var(--safe-bottom) + 114px);
+  }
+
+  /* 1. الشريط العلوي المتوازن */
+  .top-bar {
+    padding: calc(var(--safe-top) + 10px) 28px 12px !important;
+  }
+
+  .brand-icon {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 14px !important;
+  }
+
+  .brand-title {
+    font-size: 20px !important;
+  }
+
+  /* 2. البانر السينمائي للآيباد — محتوى مرتّب بدون تمدّد مزعج */
+  .cinema-hero {
+    height: clamp(500px, 60vh, 640px) !important;
+    padding: calc(var(--safe-top) + 84px) 34px 28px !important;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+  }
+
+  .hero-bg-layer {
+    background-position: center 22% !important;
+  }
+
+  .hero-inner {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .hero-heading {
+    font-size: 36px !important;
+    line-height: 1.2 !important;
+  }
+
+  .hero-desc {
+    font-size: 14.5px !important;
+    max-width: 580px;
+    -webkit-line-clamp: 3;
+  }
+
+  /* 3. الصفوف الأفقية وحجم البطاقات على الآيباد */
+  .rail-head {
+    padding: 0 28px 12px !important;
+  }
+
+  .rail-title {
+    font-size: 19px !important;
+  }
+
+  .h-scroll {
+    gap: 15px !important;
+    padding: 4px 28px 14px !important;
+  }
+
+  .quick-tabs {
+    padding: 10px 28px 14px !important;
+    gap: 10px !important;
+  }
+
+  .q-tab {
+    padding: 8px 18px !important;
+    font-size: 13px !important;
+  }
+
+  .m-card {
+    width: 152px !important;
+  }
+
+  .m-card.top10-card {
+    width: 184px !important;
+    padding-right: 30px !important;
+  }
+
+  .top10-num {
+    font-size: 80px !important;
+  }
+
+  .wide-card {
+    width: 296px !important;
+  }
+
+  .match-card {
+    min-width: 275px !important;
+    max-width: 295px !important;
+  }
+
+  .live-tile {
+    min-width: 185px !important;
+  }
+
+  .v2-home-live-pill,
+  .trial-countdown-bar,
+  .expiry-alert-bar,
+  .next-ep-banner,
+  .v3-kids-banner {
+    max-width: 920px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* 4. الشريط السفلي الزجاجي العائم — متمركز بحجم أنيق بدل التمدّد الكامل */
+  .bottom-dock {
+    width: min(560px, calc(100% - 48px)) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    padding: 8px 10px !important;
+    border-radius: 28px !important;
+    bottom: calc(var(--safe-bottom) + 12px) !important;
+  }
+
+  .dock-item {
+    font-size: 11.5px !important;
+    padding: 8px 10px !important;
+  }
+
+  .dock-item svg.ic {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  /* 5. الصفحات الفرعية (المباريات، الأفلام، المسلسلات، المباشر، حسابي) */
+  .sub-wrap {
+    padding: calc(var(--safe-top) + 74px) 28px 28px !important;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  #page-account.sub-wrap {
+    max-width: 780px !important;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .genre-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  /* بطاقات المباريات الحقيقية بنظام عمودين مريح على الآيباد */
+  .v2-lm-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .plans-mini-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  /* 6. صفحة تفاصيل الفيلم والمسلسل */
+  .det-banner {
+    height: clamp(380px, 46vh, 480px) !important;
+  }
+
+  .det-body {
+    max-width: 920px;
+    margin: -155px auto 0 !important;
+    padding: 0 28px !important;
+  }
+
+  .det-poster-frame {
+    width: 158px !important;
+  }
+
+  .det-title {
+    font-size: 30px !important;
+  }
+
+  .det-plot-txt {
+    font-size: 14.5px !important;
+  }
+
+  .ep-list-netflix {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 13px !important;
+  }
+
+  /* 7. شاشة التصنيفات (Category Sheet) */
+  .cat-sheet-head {
+    padding: calc(var(--safe-top) + 12px) 28px 12px !important;
+  }
+
+  .cat-sheet-body {
+    padding: 18px 28px calc(var(--safe-bottom) + 90px) !important;
+    max-width: 1240px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* 8. النوافذ المنبثقة (Modals) وشاشة الإعدادات والبروفايلات — متمركزة بأسلوب iPadOS */
+  .modal {
+    align-items: center !important;
+    padding: 28px !important;
+  }
+
+  .modal-panel {
+    max-width: 640px !important;
+    max-height: 82vh !important;
+    border-radius: 28px !important;
+    padding: 22px !important;
+  }
+
+  #globalSearchResults.grid-3 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .v2-ch-sheet-backdrop {
+    align-items: center !important;
+    padding: 24px;
+  }
+
+  .v2-ch-sheet {
+    max-width: 560px !important;
+    border-radius: 26px !important;
+    border: 1.5px solid rgba(232, 197, 104, 0.42) !important;
+    padding: 20px !important;
+  }
+
+  .v2-set-body {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 24px calc(var(--safe-bottom) + 90px) !important;
+  }
+
+  .v2-themes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .v2-themes-grid .v2-theme-pill[data-theme="light"] {
+    grid-column: span 4 !important;
+  }
+
+  .v3-prof-grid {
+    max-width: 620px !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  .lock-box {
+    max-width: 480px !important;
+    padding: 26px 24px !important;
+  }
+}
+
+/* شاشات الآيباد بالوضع الأفقي (Landscape) والآيباد برو 11/12.9 بوصة */
+@media (min-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+
+  .genre-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .m-card {
+    width: 164px !important;
+  }
+
+  .m-card.top10-card {
+    width: 196px !important;
+  }
+
+  .wide-card {
+    width: 324px !important;
+  }
+
+  .cinema-hero {
+    height: clamp(520px, 64vh, 680px) !important;
+    padding: calc(var(--safe-top) + 90px) 44px 34px !important;
+  }
+
+  .rail-head {
+    padding: 0 40px 12px !important;
+  }
+
+  .h-scroll {
+    padding: 4px 40px 14px !important;
+  }
+
+  .quick-tabs {
+    padding: 10px 40px 14px !important;
+  }
+
+  .sub-wrap {
+    max-width: 1320px;
+    padding: calc(var(--safe-top) + 78px) 40px 30px !important;
+  }
+
+  #globalSearchResults.grid-3 {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
